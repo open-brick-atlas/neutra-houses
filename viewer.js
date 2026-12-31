@@ -7,9 +7,12 @@ const colors={
  28:0xbb9161,47:0x8bc1c5,70:0x854932,71:0xc2c3bd,72:0x6a7074,288:0x22513d,330:0x9aa052,378:0x839863,
  308:0x48291b,320:0x862f2a
 };
-const names={base:'Sockel',garden:'Garten',interior:'Einrichtung',shelf:'Regal und Sofa',plants:'Bepflanzung',bridge:'Brücke',
+const en=document.documentElement.lang==='en';
+const tr=(de,english)=>en?english:de;
+const names=en?{base:'Base',garden:'Garden',interior:'Furniture',shelf:'Bookcase and sofa',plants:'Plants',bridge:'Bridge',
+ walls:'Walls and windows',floor:'Floor',hearth:'Fireplace',cabinet:'Divider',beams:'Structure',roof:'Flat roof',lights:'Skylight',chimney:'Chimney'}:{cabinet:'Schrankwand',base:'Sockel',garden:'Garten',interior:'Einrichtung',shelf:'Regal und Sofa',plants:'Bepflanzung',bridge:'Brücke',
  walls:'Wände und Fenster',floor:'Boden',hearth:'Kamin',beams:'Tragwerk',roof:'Flachdach',lights:'Oberlicht',chimney:'Schornstein'};
-const fmt=n=>n.toLocaleString('de-DE'), enabled=id=>$('#'+id).getAttribute('aria-pressed')==='true';
+const fmt=n=>n.toLocaleString(en?'en-US':'de-DE'), enabled=id=>$('#'+id).getAttribute('aria-pressed')==='true';
 const setOn=(id,on)=>$('#'+id).setAttribute('aria-pressed',String(on));
 const lid=p=>['roof','chimney','lights'].includes(p.group);
 let mode='lift',joint,courses;
@@ -18,11 +21,12 @@ const lift=()=>assembly()&&mode==='lift'?Number($('#height').value):0;
 const level=p=>p.z+(lid(p)?lift():0);
 const course=()=>courses[Number($('#step').value)-1];
 const shelf=p=>p.group==='shelf';
-const furniture=p=>shelf(p)||p.group==='interior';
+const furniture=p=>shelf(p)||p.group==='cabinet'||p.group==='interior';
 const behindShelf=p=>p.group==='walls'&&p.y===30&&p.x>=12&&p.x+p.w<=26;
 const behindHearth=p=>p.group==='walls'&&p.x===11&&p.y>=21&&p.y+p.d<=31;
 const builtIn=p=>shelf(p)||p.group==='hearth';
-const detailView=()=>view==='shelf'||view==='hearth';
+const divider=()=>view==='cabinet';
+const detailView=()=>divider()||view==='shelf'||view==='hearth';
 const building=()=>detailView()&&mode==='steps';
 const levels={};
 const detailCourse=()=>levels[view][Number($('#detailStep').value)-1];
@@ -35,12 +39,15 @@ const presets={
  front:[Math.PI,0,21.5,24,5,1.27],east:[0,0,21.5,24,5,1.27],base:[-.42,.84,22,28,0,1],
  shelf:[Math.PI+.14,.17,19,29.4,4.55,1],shelfSteps:[Math.PI+.31,.55,19,28.5,3.2,1],
  hearth:[1.89,.23,13.4,25,4.6,1],hearthSteps:[2.08,.41,13.4,25,4.6,1],
+ cabinet:[-1.36,.135,36,23,4.6,1],kitchen:[1.37,.135,36,23,4.6,1],
+ cabinetSteps:[1.98,.37,36,23,4.6,1],
  corner:[2.25,.31,18.5,26,4.6,1],
  lift:[-2.56,.36,22,27,17,1.08],pads:[0,Math.PI/2,22,25,0,1.07],deck:[0,1.25,22,25,9,1.16]
 };
 let view='garden',az,el,cx,cy,cz,zoom,px,W,H,parts,renderer,pick,display,point,frame=0;
-const labels=[['Schlafen',5.5,7],['Bad 1',4,17],['Bad 2',4,23.5],['Atelier',6,32],['Wohnen',21,25],
- ['Essen',31,23],['Küche',39,23],['Carport',36,42],['Terrasse',21,15],['Brücke',17,52]];
+const labels=en?[['Bedroom',5.5,7],['Bath 1',4,17],['Bath 2',4,23.5],['Studio',6,32],['Living',21,25],
+ ['Dining',31,23],['Kitchen',39,23],['Carport',36,42],['Terrace',21,15],['Bridge',17,52],['Utility',35,31]]:[['Schlafen',5.5,7],['Bad 1',4,17],['Bad 2',4,23.5],['Atelier',6,32],['Wohnen',21,25],
+ ['Essen',31,23],['Küche',39,23],['Carport',36,42],['Terrasse',21,15],['Brücke',17,52],['HWR',35,31]];
 const tags=labels.map(([s,x,y])=>{
  const node=document.createElement('span');node.textContent=s;$('#tags').append(node);
  return {node,pos:new T.Vector3(x,3,y)};
@@ -48,6 +55,7 @@ const tags=labels.map(([s,x,y])=>{
 const visible=p=>view==='base'?p.group==='base'&&p.z<Number($('#layer').value):
  building()?p.group===view&&p.z<=detailCourse():
  mode==='corner'?builtIn(p)||behindHearth(p)||behindShelf(p):
+ divider()?p.group==='cabinet':
  view==='hearth'?p.group==='hearth':
  view==='shelf'?shelf(p)||behindShelf(p):
  assembly()?(mode==='deck'?lid(p)&&p.z<=course():mode==='pads'?!lid(p)&&p.group!=='plants':true):
@@ -67,21 +75,31 @@ function dataPanel(r){
  const heights=filter=>[...new Set(parts.filter(filter).map(p=>p.z))].sort((a,b)=>a-b);
  courses=heights(lid);
  for(const g of ['shelf','hearth'])levels[g]=heights(p=>p.group===g);
+ levels.cabinet=r.cabinet.step_ends;
  $('#step').max=courses.length;
  const row=(s,v)=>'<div><dt>'+s+'</dt><dd>'+v+'</dd></div>';
- $('#modules').innerHTML=row('Haus und Garten',fmt(house.parts)+' Teile')+
-   row('Dach mit Oberlichtern und Kamin',fmt(roof.parts)+' Teile')+
-   row('Tragende Platten im Dach',fmt(core.parts))+
-   row('Klemmverbindung',joint.pads.length+' × 2 Noppen');
- $('#joint').textContent='Der Hubweg hat im Raster eine Noppe Abstand zur Baumkrone. Ob sich das Dach ohne Verbiegen oder Lösen einzelner Steine abheben lässt, muss ein Probebau zeigen.';
- $('#anchors').textContent=joint.pads.length+' Halteplatten · '+joint.studs+' Noppen';
- $('#metrics').innerHTML=row('Gebäuderaster ohne Dachüberstand','43 × 51 Noppen')+
- row('Höhe bis Dachfläche','20 Platten · 64 mm')+row('Modell mit Gelände','44,8 × 57,6 cm')+
- row('Teile · Positionen der Liste',fmt(r.parts)+' · '+fmt(r.bom_lines))+
- row('Nur auf Fliesen aufliegende Dachplatten¹',fmt(joint.resting_only)+' von '+fmt(joint.lower_plates))+
- row('Teile mit nur einer Kontaktnoppe',fmt(r.single_stud))+
- row('Überbrückte Fugen am Sockel',fmt(r.bond.bridged_joints)+' von '+fmt(r.bond.bridged_joints+r.bond.coincident_joints));
- $('#method').textContent='¹ Jede dieser Platten ist im Dach von oben verbunden. Die untere Dachlage liegt auf insgesamt '+fmt(joint.bearing_cells)+' Rasterfeldern auf. Der Sockel verwendet '+r.bond.parts+' Platten. Durch den Versatz in der mittleren Lage sinkt die Zahl deckungsgleicher Fugenabschnitte von '+r.aligned.coincident_joints+' auf '+r.bond.coincident_joints+'. Über das ganze Modell bleiben '+fmt(r.coincident_joints)+' deckungsgleiche Abschnitte.';
+ const of=tr(' von ',' of '),unit=tr(' Noppen',' studs'),total=tr(' Teile',' parts');
+ const walls=parts.filter(p=>p.group==='walls'),base=parts.filter(p=>p.group==='base');
+ const span=(set,k,d)=>Math.max(...set.map(p=>p[k]+p[d]))-Math.min(...set.map(p=>p[k]));
+ const size=(set,f)=>fmt(span(set,'x','w')*f)+' × '+fmt(span(set,'y','d')*f);
+ const high=Math.max(...parts.filter(p=>p.group==='roof').map(p=>p.z+p.h))-Math.min(...walls.map(p=>p.z));
+ $('#modules').innerHTML=row(tr('Haus und Garten','House and garden'),fmt(house.parts)+total)+
+   row(tr('Dach mit Oberlichtern und Kamin','Roof, skylights and chimney'),fmt(roof.parts)+total)+
+   row(tr('Tragende Platten im Dach','Roof core plates'),fmt(core.parts))+
+   row(tr('Klemmverbindung','Attachment'),joint.pads.length+' × 2'+unit);
+ $('#joint').textContent=tr('Der Hubweg hat im Raster eine Noppe Abstand zur Baumkrone. Ob sich das Dach ohne Verbiegen oder Lösen einzelner Steine abheben lässt, muss ein Probebau zeigen.',
+  'The roof clears the tree by one stud on the grid. A physical build is needed to check for bending and loose parts when lifting it.');
+ $('#anchors').textContent=joint.pads.length+tr(' Halteplatten · ',' pads · ')+joint.studs+unit;
+ $('#metrics').innerHTML=row(tr('Gebäuderaster ohne Dachüberstand','Building grid excluding eaves'),size(walls,1)+unit)+
+ row(tr('Höhe bis Dachfläche','Height to roof surface'),high+tr(' Platten · ',' courses · ')+fmt(high*3.2)+' mm')+
+ row(tr('Modell mit Gelände','Model with site'),size(base,.8)+' cm')+
+ row(tr('Teile · Positionen der Liste','Parts · inventory lines'),fmt(r.parts)+' · '+fmt(r.bom_lines))+
+ row(tr('Nur auf Fliesen aufliegende Dachplatten¹','Roof plates resting only on tiles¹'),fmt(joint.resting_only)+of+fmt(joint.lower_plates))+
+ row(tr('Teile mit nur einer Kontaktnoppe','Parts attached by a single stud'),fmt(r.single_stud))+
+ row(tr('Überbrückte Fugen am Sockel','Bridged joints in the base'),fmt(r.bond.bridged_joints)+of+fmt(r.bond.bridged_joints+r.bond.coincident_joints));
+ $('#method').textContent=tr(
+  `¹ Jede dieser Platten ist im Dach von oben verbunden. Die untere Dachlage liegt auf insgesamt ${joint.bearing_cells} Rasterfeldern auf. Der Sockel verwendet ${r.bond.parts} Platten. Durch den Versatz in der mittleren Lage sinkt die Zahl deckungsgleicher Fugenabschnitte von ${r.aligned.coincident_joints} auf ${r.bond.coincident_joints}. Über das ganze Modell bleiben ${fmt(r.coincident_joints)} deckungsgleiche Abschnitte.`,
+  `¹ Each of these plates connects to the layer above. The roof bears on ${joint.bearing_cells} grid cells. The base uses ${r.bond.parts} plates. Offsetting its middle layer reduces aligned joint segments from ${r.aligned.coincident_joints} to ${r.bond.coincident_joints}. The complete model has ${fmt(r.coincident_joints)} aligned segments.`);
 }
 
 // Give each brick a small fillet and flat faces. Barrels and sockets underneath
@@ -125,7 +143,7 @@ function world(context,canvas){
  const boxes=new Map();
  function add(p,k,geom,xyz,scale,cAlpha=false,color=colors[p.color]){
    // Each instance in a batch must share the same visibility in every view.
-   const group=builtIn(p)?p.group+p.z:behindShelf(p)?'windowWall':behindHearth(p)?'southWall':
+   const group=builtIn(p)||p.group==='cabinet'?p.group+p.z:behindShelf(p)?'windowWall':behindHearth(p)?'southWall':
      p.group==='base'?'base'+p.z:lid(p)?'deck'+p.z:p.group;
    const id=group+'|'+k+'|'+cAlpha;
    if(!batches.has(id))batches.set(id,{geo:geom(),alpha:cAlpha,stud:k==='stud',inst:[]});
@@ -158,7 +176,7 @@ function world(context,canvas){
    } else box(p,[x,z,y],w,h,d,p.color===47);
    if(p.top)for(let i=p.x;i<p.x+p.w;i++)for(let j=p.y;j<p.y+p.d;j++){
      const up=covered.get([i,j,p.z+p.h].join());
-     if(up&&!lid(p)&&!builtIn(p)&&p.group!=='base'&&up.color!==47&&
+     if(up&&!lid(p)&&!builtIn(p)&&p.group!=='cabinet'&&p.group!=='base'&&up.color!==47&&
         (p.group===up.group||(!lid(up)&&up.group!=='beams'&&up.group!=='plants'&&!furniture(up))))continue;
      add(p,'stud',()=>stud,[i+.5,(p.z+p.h)*.4+.091,j+.5],[1,1,1],p.color===47);
    }
@@ -238,28 +256,35 @@ function software(canvas){
    const index=(x,y,z)=>((z*96+y+10)*64+x+8);
    for(const p of active)for(let i=0;i<p.w;i++)for(let j=0;j<p.d;j++)
      for(let z=level(p);z<level(p)+p.h;z++)occ.set(index(p.x+i,p.y+j,z),p);
-   const clear=(x,y,z)=>{
+   const exposureAt=(x,y,z)=>{
      const q=occ.get(index(x,y,z));
-     return !q||q.color===47||round(q);
+     return !q||q.color===47?1:round(q)?2:0;
    };
    for(const p of active){
      const {x,y,w,d,h}=p,z=level(p),top=z+h,cap=[],sides=[];
      for(let i=0;i<w;i++)for(let j=0;j<d;j++)
-       if(clear(x+i,y+j,top))cap.push([x+i+.5,y+j+.5]);
+       if(exposureAt(x+i,y+j,top))cap.push([x+i+.5,y+j+.5]);
      if(!round(p))for(const dx of [-1,1]){
        for(const vertical of [false,true]){
          const len=vertical?d:w,side=vertical?x+(dx>0?w:0):y+(dx>0?d:0);
-         // Compress adjacent visible cells to a single face.
-         let start=-1;
-         for(let u=0;u<=len;u++){
-           const v=side+(dx<0?-1:0);
-           const free=u<len&&Array.from({length:h},(_,j)=>j).some(j=>
-             vertical?clear(v,y+u,z+j):clear(x+u,v,z+j));
-           if(free&&start<0)start=u;
-           if(!free&&start>=0){
-             const edge=t=>vertical?[side,y+t]:[x+t,side];
-             sides.push({a:edge(start),b:edge(u),vertical,dx});start=-1;
+         // Do not paint a tall back panel over the shelf and dishes in front of it.
+         // Keep continuous faces intact, splitting only at changes of exposure.
+         const v=side+(dx<0?-1:0);
+         const edge=t=>vertical?[side,y+t]:[x+t,side];
+         const exposure=j=>Array.from({length:len},(_,u)=>
+           vertical?exposureAt(v,y+u,z+j):exposureAt(x+u,v,z+j)).join('');
+         for(let j=0;j<h;j++){
+           const mask=exposure(j);
+           let end=j+1;
+           // Round pieces leave the back panel visible in the corners of each course.
+           while(end<h&&!mask.includes('2')&&exposure(end)===mask)end++;
+           for(const match of mask.matchAll(/[12]+/g)){
+             const face={a:edge(match.index),b:edge(match.index+match[0].length),vertical,dx,
+                         bottom:z+j,top:z+end};
+             if(end===h)sides.push(face);
+             else (layers[z+end]??=[]).push({p,cap:[],sides:[face]});
            }
+           j=end-1;
          }
        }
      }
@@ -295,7 +320,8 @@ function software(canvas){
          const grad=ctx.createLinearGradient(u-r,v,u+r,v);
          grad.addColorStop(0,shade(c,.52));grad.addColorStop(.7,shade(c,.86));grad.addColorStop(1,shade(c,.59));
          fill(p,path,grad);
-       }else for(const {a,b,vertical,dx} of sides){
+       }else for(const {a,b,vertical,dx,bottom,top} of sides){
+         const z=bottom*.4,t=top*.4;
          if(dx*(vertical?dir.x:dir.z)<=0)continue;
          const path=polygon([[a[0],z,a[1]],[b[0],z,b[1]],[b[0],t,b[1]],[a[0],t,a[1]]]);
          ctx.globalAlpha=p.color===47 ? .64 : 1;
@@ -333,11 +359,11 @@ function draw(){
  px=Math.min((W-(tall?27:100))/width,(H-(tall?135:68))/height)*zoom;
  if(detailView()){
    // Keep the frame fixed as the courses rise, including the projecting ledge.
-   const [w,d,h]=mode==='corner'?[15,10,6]:view==='hearth'?[3,8,6]:
+   const [w,d,h]=mode==='corner'?[15,10,6]:divider()?[2,6,6]:view==='hearth'?[3,8,6]:
      building()?[14,3,3.2]:[14,4,6];
    const span=w*Math.abs(Math.cos(az))+d*Math.abs(Math.sin(az));
    const rise=h*Math.cos(el)+(w*Math.abs(Math.sin(az))+d*Math.abs(Math.cos(az)))*Math.sin(el);
-   const margin=tall?(building()&&view==='hearth'?108:40):140;
+   const margin=tall?(building()&&(view==='hearth'||divider())?108:divider()?86:40):140;
    px=Math.min((W-margin)/span,Math.max(90,H-198)/rise)*zoom;
  }
  if(assembly()&&tall)px=Math.min(px,(H-160)/height*zoom);
@@ -400,48 +426,76 @@ function resize(){
  else{canvas.width=W;canvas.height=H}
  draw();
 }
+const finishes={
+ 0:['Schwarz','Black'],1:['Blau','Blue'],2:['Grün','Green'],3:['Dunkeltürkis','Dark turquoise'],14:['Gelb','Yellow'],
+ 15:['Weiß','White'],19:['Beige','Tan'],28:['Dunkelbeige','Dark tan'],47:['Transparent','Clear'],70:['Rotbraun','Reddish brown'],
+ 71:['Hellblaugrau','Light bluish grey'],72:['Dunkelblaugrau','Dark bluish grey'],288:['Dunkelgrün','Dark green'],
+ 308:['Dunkelbraun','Dark brown'],320:['Dunkelrot','Dark red'],323:['Aqua','Light aqua'],330:['Olivgrün','Olive green'],378:['Sandgrün','Sand green']
+};
+const kind=p=>round(p)?tr('Rundteil','Round part'):['87552','59349','4215b'].includes(p.id)?tr('Paneel','Panel'):
+ !p.top?tr('Fliese','Tile'):p.h===1?tr('Platte','Plate'):tr('Stein','Brick');
+const quantity=n=>fmt(n)+(n===1?tr(' Teil',' part'):tr(' Teile',' parts'));
+const progress=(slider,n)=>tr('Schritt ','Step ')+slider.value+' / '+slider.max+' · '+quantity(n);
 function choose(p){
  point(p);$('#detail').hidden=!p;
  if(p){
-  $('#partTitle').textContent=names[p.group]+' · '+p.id;
-  $('#partText').textContent=p.w+' × '+p.d+' · '+p.h+' Lagen · Farbe '+p.color+' (LDraw)';
+  $('#partTitle').textContent=names[p.group]+' · '+kind(p)+' '+p.id;
+  $('#partText').textContent=p.w+' × '+p.d+' · '+tr(...finishes[p.color])+' (LDraw '+p.color+')';
  }
  redraw();
 }
 function refresh(){
  choose(null);
- $('#count').textContent=fmt(parts.filter(visible).length)+' von '+fmt(parts.length)+' Teilen sichtbar';
+ $('#count').textContent=fmt(parts.filter(visible).length)+tr(' von ',' of ')+fmt(parts.length)+tr(' Teilen sichtbar',' parts visible');
  $('#layerText').value=$('#layer').value;
  $('#levels').hidden=view!=='base';$('.options').hidden=view==='base'||assembly()||detailView();
  $('#detailControls').hidden=!detailView();$('#detailBuild').hidden=!building();
  $('#stage').classList.toggle('fitting',detailView());
- setOn('detailView',mode==='wall');setOn('detailSteps',building());setOn('corner',mode==='corner');
+ setOn('detailView',mode==='wall');setOn('detailSteps',building());setOn('corner',mode==='corner'||mode==='kitchen');
  if(building()){
    const n=parts.filter(visible).length;
-   const msg='Schritt '+$('#detailStep').value+' / '+$('#detailStep').max+' · '+n+(n===1?' Teil':' Teile');
+   const msg=progress($('#detailStep'),n);
    $('#detailProgress').value=msg;$('#detailStep').setAttribute('aria-valuetext',msg);
  }
  $('#assembly').hidden=!assembly();$('#stage').classList.toggle('assembly',assembly());
  $('#heightControl').hidden=mode!=='lift';$('#stepControl').hidden=mode!=='deck';$('#anchors').hidden=mode!=='pads';
  $('#mm').value=fmt(Math.round(lift()*32)/10)+' mm';
  $('#height').setAttribute('aria-valuetext',$('#mm').value);
- $('#course').value='Schritt '+$('#step').value+' / '+courses.length+' · '+fmt(parts.filter(visible).length)+' Teile';
+ $('#course').value=progress($('#step'),parts.filter(visible).length);
  $('#stage').classList.toggle('deck',assembly()&&mode==='deck');
  $$('[data-mode]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.mode===mode)));
  $$('[data-view]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.view===view)));
  draw();
 }
+// Preserve old German links and accept both spellings in either edition.
+const urls={garden:['garten','garden'],entry:['eingang','entry'],plan:['grundriss','plan'],base:['sockel','base'],
+ lift:['dach','roof'],pads:['auflager','pads'],deck:['dachbau','deck'],east:['ost','east'],front:['west','west'],
+ shelf:['regal','shelf'],hearth:['kamin','fireplace'],corner:['wohnecke','corner'],cabinet:['schrank','cabinet'],kitchen:['kueche','kitchen']};
+let ready=false;
+function share(){
+ if(!ready||params.has('test'))return;
+ const dest=new URL(location.href);
+ const key=assembly()||mode==='corner'||mode==='kitchen'?mode:view;
+ dest.searchParams.delete(en?'ansicht':'view');
+ dest.searchParams.set(en?'view':'ansicht',urls[key][en?1:0]);
+ if(building())dest.searchParams.set('step',$('#detailStep').value);
+ else dest.searchParams.delete('step');
+ dest.hash='';
+ history.replaceState(null,'',dest);
+ window.dispatchEvent(new Event('atlasview'));
+}
 function preset(v,sub='lift'){
- view=v==='corner'?'hearth':v;
- mode=v==='corner'?'corner':detailView()&&sub==='lift'?'wall':sub;
- const key=assembly()||mode==='corner'?mode:building()?view+'Steps':view;
+ view=v==='corner'?'hearth':v==='kitchen'?'cabinet':v;
+ mode=v==='corner'||v==='kitchen'?v:detailView()&&sub==='lift'?'wall':sub;
+ const key=assembly()||mode==='corner'||mode==='kitchen'?mode:building()?view+'Steps':view;
  [az,el,cx,cy,cz,zoom]=presets[key];
  if(detailView()){
-   $('#detailView').textContent=view==='hearth'?'Kamin allein':'Mit Ostfenster';
-   $('#detailSteps').textContent=levels[view].length+' Schritte';
+   $('#detailView').textContent=divider()?tr('Esszimmer','Dining'):view==='hearth'?tr('Kamin allein','Fireplace'):tr('Mit Ostfenster','East window');
+   $('#corner').textContent=divider()?tr('Küche','Kitchen'):tr('Wohnecke','Room corner');
+   $('#detailSteps').textContent=levels[view].length+tr(' Schritte',' steps');
    const slider=$('#detailStep');
    slider.max=levels[view].length;slider.value=1;
-   slider.setAttribute('aria-label',view==='hearth'?'Bauschritt des Kamins':'Bauschritt des Bücherregals');
+   slider.setAttribute('aria-label',divider()?tr('Bauschritt der Schrankwand','Divider assembly step'):view==='hearth'?tr('Bauschritt des Kamins','Fireplace assembly step'):tr('Bauschritt des Bücherregals','Bookcase assembly step'));
  }
  if(assembly()){
    $('#height').value=60;$('#step').value=1;
@@ -451,7 +505,7 @@ function preset(v,sub='lift'){
  }
  if(W<580&&['garden','entry'].includes(v)){zoom=1.015;el+=.19;az=v==='garden'?-2.79:.39}
  setOn('roof',view!=='plan');setOn('plants',!['plan','front','east'].includes(v));setOn('inside',true);
- $('#layer').value='3';refresh();
+ $('#layer').value='3';refresh();share();
 }
 function magnify(n){zoom=T.MathUtils.clamp(zoom*n,.55,4.2);redraw()}
 function orbit(x,y){
@@ -473,8 +527,9 @@ function wire(){
  });
  for(const key of ['plants','inside','roof'])$('#'+key).onclick=()=>{setOn(key,!enabled(key));refresh()};
  for(const id of ['layer','height','step','detailStep'])$('#'+id).oninput=refresh;
+ $('#detailStep').oninput=()=>{refresh();share()};
  $('#detailView').onclick=()=>preset(view);
- $('#corner').onclick=()=>preset(view,'corner');
+ $('#corner').onclick=()=>preset(view,divider()?'kitchen':'corner');
  $('#detailSteps').onclick=()=>preset(view,'steps');
  $$('[data-mode]').forEach(b=>b.onclick=()=>preset('lift',b.dataset.mode));
  $$('[data-study]').forEach(b=>b.onclick=()=>{
@@ -491,13 +546,16 @@ function wire(){
     ArrowDown:()=>orbit(0,-.1),'+':()=>magnify(1.2),'-':()=>magnify(1/1.2),Home:()=>preset(view,mode)}[e.key];
   if(op){op();e.preventDefault()}
  };
- vp.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0012))};
+ vp.onwheel=e=>{if(!e.ctrlKey&&!e.metaKey&&document.activeElement!==vp)return;e.preventDefault();magnify(Math.exp(-e.deltaY*.0012))};
  vp.oncontextmenu=e=>e.preventDefault();
  const touches=new Map();let start=null;
  const gesture=()=>{
    const [a,b]=[...touches.values()];return b?[(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])]:[...a,0];
  };
+ vp.onclick=()=>vp.classList.add('active');
+ vp.onblur=()=>vp.classList.remove('active');
  vp.onpointerdown=e=>{
+   if(e.pointerType==='touch'&&!vp.classList.contains('active'))return;
    vp.setPointerCapture(e.pointerId);touches.set(e.pointerId,[e.clientX,e.clientY]);start=touches.size===1?gesture():null;
  };
  vp.onpointermove=e=>{
@@ -526,7 +584,7 @@ function selftest(){
  assert(cpu?state.renderer==='canvas':renderer&&renderer.info.render.triangles>1000,'Geometrie');
  assert(W>200&&H>200&&document.body.scrollWidth<=innerWidth+2,'Layout');
  const sheets=$$('#sheets a');
- assert(sheets.length===6,'Planregister');
+ assert(sheets.length===7,'Planregister');
  for(const tab of [...sheets,sheets[0]]){
    tab.click();
    assert(tab.matches('[aria-current=true]')&&$('#sheet').src===tab.href&&$('#svgFile').href===tab.href,'Planwechsel');
@@ -539,11 +597,15 @@ function selftest(){
  assert(!$('#lightbox').open,'Planlupe schließen');
  $('#openCase').click();
  assert($('#lightbox').open&&$('#largeSheet').src===sheets[4].href&&
-   $('#largeSheet').alt.includes('Ledersofa'),'Regalblatt öffnen');
+   $('#largeSheet').alt.includes(tr('Ledersofa','leather sofa')),'Regalblatt öffnen');
  $('#closeBox').click();
  $('#openFire').click();
  assert($('#lightbox').open&&$('#largeSheet').src===sheets[5].href&&
-   $('#largeSheet').alt.includes('Gaskamin'),'Kaminblatt öffnen');
+   $('#largeSheet').alt.includes(tr('Gaskamin','Gas fireplace')),'Kaminblatt öffnen');
+ $('#closeBox').click();
+ $('#openCabinet').click();
+ assert($('#lightbox').open&&$('#largeSheet').src===sheets[6].href&&
+   $('#largeSheet').alt.includes(tr('Durchreiche','serving hatch')),'Schrankblatt öffnen');
  $('#closeBox').click();
  let buffer;
  if(cpu){
@@ -577,7 +639,7 @@ function selftest(){
    parts.filter(visible).length===5&&parts.filter(visible).every(shelf),'Einbau beginnen');
  for(const [i,n] of [5,11,25,27,31,33,44,46].entries()){
    $('#detailStep').value=i+1;$('#detailStep').dispatchEvent(new Event('input'));
-   assert(parts.filter(visible).length===n&&$('#detailProgress').value.includes(n+' Teile'),'Einbau Schritt '+(i+1));
+   assert(parts.filter(visible).length===n&&$('#detailProgress').value.includes(quantity(n)),'Einbau Schritt '+(i+1));
  }
  assert(facadePick(17.5,29,11.5)?.id==='6636','Deckfliese');
  $('#detailView').click();
@@ -592,12 +654,26 @@ function selftest(){
  assert($('#detailStep').max==='9'&&parts.filter(visible).length===1,'Kaminsockel');
  for(const [i,n] of [1,4,9,10,12,15,16,17,18].entries()){
    $('#detailStep').value=i+1;$('#detailStep').dispatchEvent(new Event('input'));
-   assert(parts.filter(visible).length===n&&$('#detailProgress').value.includes(n+' Teil'),'Kamin Schritt '+(i+1));
+   assert(parts.filter(visible).length===n&&$('#detailProgress').value.includes(quantity(n)),'Kamin Schritt '+(i+1));
  }
  assert(facadePick(14,23,17)?.id==='3001','Kaminhaube');
  $('#corner').click();
  assert(enabled('corner')&&!$('#detailBuild').getClientRects().length&&
    facadePick(13,27.5,7.5)?.id==='3004','Zurück zur Wohnecke');
+ $('[data-elevation=cabinet]').click();
+ assert(parts.filter(visible).length===38&&facadePick(35,24,13.5)?.color===19&&
+    !facadePick(36,24.5,10),'Schrankwand Esszimmer');
+ $('#corner').click();
+ assert(enabled('corner')&&facadePick(37,25,13.5)?.color===15&&
+    facadePick(37,23.5,13.5)?.id==='3023'&&facadePick(37,23.5,16.5)?.id==='4073'&&
+    !facadePick(36,24.5,10),'Küchenseite');
+ $('#detailSteps').click();
+ for(const [i,n] of [1,10,14,18,19,28,37,38].entries()){
+   $('#detailStep').value=i+1;$('#detailStep').dispatchEvent(new Event('input'));
+   assert(parts.filter(visible).length===n&&$('#detailProgress').value.includes(quantity(n)),'Schrankwand Schritt '+(i+1));
+ }
+ $('#detailView').click();
+ assert(enabled('detailView')&&facadePick(35,23.5,13.5)?.color===19,'Esszimmer');
  $('[data-view=plan]').click();$('#inside').click();
  assert(!parts.filter(visible).some(furniture),'Einbauten ausblenden');
  preset('garden');
@@ -626,21 +702,34 @@ function selftest(){
  state.test='passed';
 }
 async function start(){
- const r=await fetch('./cytron.json');if(!r.ok)throw Error('Modell fehlt');
+ const r=await fetch('./cytron.json');if(!r.ok)throw Error(tr('Modell fehlt','Missing model'));
  const doc=await r.json();parts=doc.parts;dataPanel(doc.report);
- const canvas=document.createElement('canvas');vp.append(canvas);
- const gl=params.has('canvas')?null:canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:params.has('test')});
- if(gl)world(gl,canvas);else software(canvas);
- state.renderer=gl?'webgl':'canvas';
  W=vp.clientWidth;H=vp.clientHeight;
- if(renderer)renderer.setSize(W,H,false);else{canvas.width=W;canvas.height=H}
- const deepLink=({dach:'lift',auflager:'pads',dachbau:'deck'})[params.get('ansicht')];
- const elevation=({ost:'east',west:'front',regal:'shelf',kamin:'hearth',wohnecke:'corner'})[params.get('ansicht')];
- if(typeof deepLink==='string')preset('lift',deepLink);
- else preset(typeof elevation==='string'?elevation:'garden');
+ let canvas=document.createElement('canvas');vp.append(canvas);
+ function fallback(){
+   renderer=null;
+   const fresh=document.createElement('canvas');
+   canvas.replaceWith(fresh);canvas=fresh;
+   canvas.width=W;canvas.height=H;
+   software(canvas);state.renderer='canvas';
+ }
+ try{
+   const gl=params.has('canvas')?null:canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:params.has('test')});
+   if(gl){
+     world(gl,canvas);renderer.setSize(W,H,false);state.renderer='webgl';
+     canvas.addEventListener('webglcontextlost',()=>{fallback();refresh()},{once:true});
+   }else fallback();
+ }catch{fallback()}
+ const target=params.get('ansicht')||params.get('view');
+ const selected=Object.keys(urls).find(key=>urls[key].includes(target));
+ const isStep=['shelf','hearth','cabinet'].includes(selected)&&params.has('step');
+ if(['lift','pads','deck'].includes(selected))preset('lift',selected);
+ else preset(selected||'garden',isStep?'steps':'lift');
+ if(isStep){$('#detailStep').value=params.get('step');refresh()}
+ ready=true;
  wire();
  $('#status').hidden=true;
- if((typeof deepLink==='string'||typeof elevation==='string')&&!location.hash)$('#stage').scrollIntoView({block:'center'});
+ if(selected&&!location.hash)$('#stage').scrollIntoView({block:'center'});
  if(params.has('test'))selftest();
 }
-start().catch(e=>{state.test='failed';$('#status').hidden=false;$('#status').textContent='Ansicht konnte nicht geladen werden. '+e.message;console.error(e)});
+start().catch(e=>{state.test='failed';$('#status').hidden=false;$('#status').textContent=tr('Ansicht konnte nicht geladen werden. ','Could not load view. ')+e.message;console.error(e)});

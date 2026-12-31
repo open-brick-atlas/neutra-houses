@@ -1,0 +1,63 @@
+/* Specific to the scale study. Paper, ink and typography come from atlas.css. */
+body{max-width:1220px}
+header .model-link{margin-left:auto;white-space:nowrap}
+header .languages{display:flex;align-items:center;margin:0;gap:0;flex:0 0 auto;order:0}
+.languages a{display:grid;place-items:center;min-height:44px;min-width:42px;font-size:14px}
+.languages a[aria-current]{color:var(--red);text-decoration:underline;text-underline-offset:.35em}
+.languages span{color:#78817e}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+small{font:12px/1.5 "Courier New",monospace;text-transform:uppercase;letter-spacing:.06em}
+th{font:600 14px/1.5 "Courier New",monospace}
+.study-frame{display:grid;grid-template-columns:37% 61%;gap:2%;align-items:center;padding:32px 0}
+h1{font-size:clamp(40px,5.55vw,71px);letter-spacing:-.055em;margin:10px 0 10px -.04em}
+h2{font-size:32px;margin:0}
+p{margin:0 0 20px;max-width:55ch}
+.author{font-size:22px;font-style:italic;letter-spacing:-.03em;margin-bottom:24px}
+label{display:block;font-weight:bold}
+input,button{color:inherit;background:transparent;font:inherit;border:1px solid var(--line);border-radius:0}
+input{width:5.5em;padding:3px 7px;font-size:23px;border-color:var(--ink)}
+input[aria-invalid=true]{border:2px solid var(--red)}
+button{padding:7px 10px;font-size:14px;min-height:44px;white-space:nowrap}
+button:hover{background:#e5ebe3}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.presets{display:flex;gap:5px;flex-wrap:wrap;margin:14px 0}
+#warning{color:var(--red);font-size:14px}
+#unit,aside,footer{font-size:14px}
+#unit{margin:6px 0}
+#unit span{font-variant-numeric:tabular-nums;font-weight:bold}
+figure svg{width:100%;display:block}
+figcaption{justify-content:center;text-align:center;border:0;padding:0}
+section{border-top:1px solid var(--ink);padding:22px 0}
+#ratio{white-space:nowrap}
+table{width:100%;margin:16px 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 0}
+td:first-child,th:first-child{text-align:left}
+td:last-child{color:var(--red);font-family:monospace}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+aside p{margin:0}
+footer{padding-top:18px;flex-wrap:wrap}
+footer a{padding:5px 0}
+@media(max-width:970px){
+ button{padding:7px 5px}
+}
+@media(max-width:850px){
+ .study-frame{display:block;padding:24px 0 16px}
+ h1{font-size:54px}
+ .author{margin-bottom:16px}
+ figure{max-width:570px;margin:auto}
+ aside{display:block}aside p{margin-bottom:10px}
+}
+@media(max-width:560px){
+ header .model-link{flex-basis:100%;order:1;padding:4px 0}
+ header{row-gap:0;padding:6px 0}
+ header .brand{gap:7px;font-size:17px}
+ header .languages{margin-left:auto}
+ figcaption small{font-size:12px;letter-spacing:.02em}
+ #frame text{font-size:28px}
+ h1{font-size:46px}h2{font-size:clamp(20px,6.3vw,26px)}
+ table{font-size:13px}th{font-size:11px;letter-spacing:0}
+ td:nth-child(2),th:nth-child(2){display:none}
+ td:nth-child(4){width:6ch}td+td,th+th{padding-left:7px}
+ button{padding:5px 6px;flex-grow:1}
+}

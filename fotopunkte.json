@@ -29,6 +29,29 @@
     "main_x": [219, 324, 438, 553],
     "secondary_x": [253, 361, 474]
   },
+  "cabinet": {
+    "dining_wide": {
+      "source": "https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-4.jpg",
+      "size": [1000, 811],
+      "top_underside_counter_doors_y": [283, 372, 402, 451],
+      "estimated_floor_y": 457,
+      "upper_edges_x": [395, 502]
+    },
+    "dining_close": {
+      "source": "https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-5.jpg",
+      "size": [811, 1000],
+      "upper_edges_x": [349, 482, 609, 742],
+      "top_underside_counter_y": [169, 488, 586],
+      "visible_opening_x": [546, 684],
+      "visible_opening_y": [519, 568]
+    },
+    "kitchen": {
+      "source": "https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-7.jpg",
+      "size": [1000, 805],
+      "slider_and_shelves_x": [216, 378, 445],
+      "sample_y": [182, 389]
+    }
+  },
   "west": {
     "source": "https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-10.jpg",
     "size": [768, 614],

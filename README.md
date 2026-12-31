@@ -26,7 +26,7 @@ Die [Richard and Dion Neutra Papers der UCLA](https://www.library.ucla.edu/colle
 
 ## Reproduzieren und prüfen
 
-Python ab 3.10, für den Browsertest Chrome oder Chromium. Der WebGL-Viewer verwendet eine lokale Kopie von Three.js r170 mit [MIT-Lizenz](three-license.md). Keine externen Skripte oder Dienste zur Anzeige erforderlich.
+Python ab 3.10, für den Browsertest Chrome oder Chromium. Der Viewer läuft mit WebGL oder, wenn der Browser kein WebGL 2 unterstützt, mit einer vereinfachten Canvas-Projektion. Er verwendet eine lokale Kopie von Three.js r170 mit [MIT-Lizenz](three-license.md). Keine externen Skripte oder Dienste zur Anzeige erforderlich.
 
 ```sh
 python3 -m unittest -v
@@ -41,6 +41,6 @@ Der vorhandene GitHub-Actions-Workflow startet bei Push, Pull Request und manuel
 - [Geometrie und Verbund](test_audit.py) einschließlich Prüffällen mit Kollision, Luftspalt, glatter Fliese, unverbundener Fundamentinsel und fehlerhafter Teileliste.
 - Vollständige Neuberechnung aller drei Exportdateien, Rückvergleich jeder LDraw-Platzierung und unabhängiges Nachzählen der CSV. Ein Negativtest entfernt alle 1×8-Platten aus der Liste.
 - Sockel ohne deckungsgleiche Fugenabschnitte. Kein Teil oberhalb der ersten Lage ohne Kontakt von unten. Die Zahlen zu Teilen und Einzelkontakten sind Grenzen dieses Entwurfs und bei Änderungen zu begründen.
-- [WebGL-Test](test_viewer.py) in zwei Fenstergrößen mit tatsächlicher Pixelprobe, Dachschalter, Grundriss, Teileauswahl und Sockellagen. Die CI verlangt Chrome. Lokal ist alternativ Playwright mit `CHROME_HEADLESS_SHELL` nutzbar. Ohne Browser wird der lokale Webtest ausgewiesen und übersprungen.
+- [WebGL- und Canvas-Tests](test_viewer.py) in zwei Fenstergrößen mit tatsächlicher Pixelprobe, Dachschalter, Grundriss, Teileauswahl und Sockellagen. Die CI verlangt Chrome. Lokal ist alternativ Playwright mit `CHROME_HEADLESS_SHELL` nutzbar. Ohne Browser wird der lokale Webtest ausgewiesen und übersprungen.
 
 Die [Auswertung](cytron.json) steht im Feld `report`. Die Prüfungen erkennen Fehler in der digitalen Konstruktion. Aussagen zu Klemmkraft, Durchbiegung, Farblieferbarkeit und Montagefolge erfordern zusätzliche Nachweise. Die Liste ist keine Bestellfreigabe. Die historischen Zeichnungen und Fotografien verbleiben bei den jeweiligen Sammlungen.

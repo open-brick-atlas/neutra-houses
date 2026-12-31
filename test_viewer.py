@@ -1,4 +1,4 @@
-"""Prüft die veröffentlichte Web-App mit Chromes Software-WebGL auf localhost."""
+"""Prüft die veröffentlichte Web-App mit WebGL und Canvas auf localhost."""
 import os
 import re
 import shutil
@@ -27,6 +27,12 @@ def browser():
 
 class ViewerTest(unittest.TestCase):
     def test_webgl(self):
+        self.exercise("")
+
+    def test_canvas(self):
+        self.exercise("&canvas=1")
+
+    def exercise(self, query):
         chrome = browser()
         if not chrome and os.environ.get("CI"):
             self.fail("Chrome oder Chromium für den WebGL-Test fehlt")
@@ -36,7 +42,7 @@ class ViewerTest(unittest.TestCase):
 
         handler = partial(StaticFiles, directory=Path(__file__).resolve().parent)
         with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
-            url = f"http://127.0.0.1:{server.server_port}/index.html?test=1"
+            url = f"http://127.0.0.1:{server.server_port}/index.html?test=1{query}"
             thread = Thread(target=server.serve_forever, daemon=True)
             thread.start()
             try:
@@ -67,7 +73,7 @@ class ViewerTest(unittest.TestCase):
                         # Nur das echte Wurzelelement gilt, kein Treffer im Skripttext.
                         root = re.search(r"<html\b[^>]*>", result.stdout)
                         self.assertIn(' data-test="passed"', root[0] if root else "",
-                                      f"WebGL-Selbsttest bei {size} fehlgeschlagen\n{result.stderr[-1500:]}")
+                                      f"Viewer-Selbsttest bei {size} fehlgeschlagen\n{result.stderr[-1500:]}")
             finally:
                 server.shutdown()
                 thread.join()

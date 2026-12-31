@@ -42,12 +42,15 @@ class ViewerTest(unittest.TestCase):
 
         handler = partial(StaticFiles, directory=Path(__file__).resolve().parent)
         with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
-            url = f"http://127.0.0.1:{server.server_port}/index.html?test=1{query}"
+            base = f"http://127.0.0.1:{server.server_port}/"
             thread = Thread(target=server.serve_forever, daemon=True)
             thread.start()
             try:
-                for size in ("390,844", "1440,960"):
-                    with self.subTest(window=size), tempfile.TemporaryDirectory() as profile:
+                for size, language in (("390,844","de"), ("1440,960","en"),
+                                       ("390,844","en"), ("1440,960","de")):
+                    page_name = "index" if language == "de" else "en"
+                    url = f"{base}{page_name}.html?lang={language}&test=1{query}"
+                    with self.subTest(window=size, language=language), tempfile.TemporaryDirectory() as profile:
                         if not chrome:
                             # Optional local fallback. CI uses the preinstalled Chrome.
                             from playwright.sync_api import sync_playwright

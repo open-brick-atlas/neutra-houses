@@ -4,13 +4,22 @@
  const byId = id => document.getElementById(id);
  const dialog = byId('lightbox'), preview = byId('sheet'), image = byId('largeSheet');
  const pane = dialog.querySelector('.scroll');
- const descriptions = [
+ const descriptions = document.documentElement.lang==='en'?[
+  'Rooms, section lines and overall dimensions with north to the right',
+  'Roof planes, three skylights, chimney and path from the creek',
+  'Garden and entrance elevations with heights above the floor',
+  'Sections through the living room and two bathrooms with skylights',
+  'Bookcase at the east window, leather sofa and model elevation',
+  'Gas fireplace, two cabinet fronts and section through the projecting ledge',
+  'Dining room divider with a serving hatch, viewed from both sides'
+ ]:[
   'Räume, Schnittlinien und Außenmaße mit Norden rechts',
   'Dachflächen, drei Oberlichter, Schornstein und Weg vom Bach',
   'Garten- und Eingangsseite mit Höhen über dem Fußboden',
   'Schnitte durch den Wohnraum und die beiden Bäder mit Oberlichtern',
   'Regal unter dem Ostfenster mit Ledersofa, Bücherreihen und Vergleich zum Modell',
-  'Gaskamin, zwei Schrankfronten und ein Schnitt durch die vorspringende Platte'
+  'Gaskamin, zwei Schrankfronten und ein Schnitt durch die vorspringende Platte',
+  'Schrankwand mit Durchreiche vom Esszimmer und von der Küche aus'
  ];
  choices.forEach((choice, index) => {
   choice.onclick = event => {
@@ -71,7 +80,11 @@
 {
  const variants = document.querySelectorAll('#variants a');
  const drawing = document.getElementById('elevationDrawing');
- const captions = [
+ const captions = document.documentElement.lang==='en'?[
+  'Photo study with three narrow and three wide panes. Estimated sill height about 53 percent.',
+  'First model with a wood strip beside the door and six plate courses below the window, or 40 percent.',
+  drawing.alt
+ ]:[
   'Fotostudie mit drei schmalen und drei breiten Scheiben. Geschätzte Brüstungshöhe rund 53 Prozent.',
   'Erster Entwurf mit Holzstreifen vor der Tür und sechs Plattenlagen Brüstung, entsprechend 40 Prozent.',
   drawing.alt

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Open Brick Atlas">
+ <style>
+  .frame{fill:#17282d}
+  .brick{fill:#b74122}
+  @media (prefers-color-scheme: dark) {
+   .frame{fill:#f6f3e9}
+   .brick{fill:#fa7959}
+  }
+ </style>
+ <g transform="translate(5.5 8)">
+  <path class="frame" d="M0 0H25V6H6V25H0ZM12 26H31V7H37V32H12Z"/>
+  <path class="brick" d="M12 12H25V20H12Z"/>
+ </g>
+</svg>

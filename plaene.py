@@ -1,6 +1,6 @@
 """Eigenzeichnungen zum Cytron House. Blattmaße in Millimetern, Ursprung oben links.
 
-python3 plaene.py         schreibt sechs A3-Blätter sowie regal.svg und kamin.svg (Standardbibliothek)
+python3 plaene.py         schreibt sieben A3-Blätter sowie regal.svg, kamin.svg und schrank.svg (Standardbibliothek)
 python3 plaene.py --pdf   zusätzlich die druckbare Mappe (ReportLab 4.4.10)
 """
 from math import sin, cos, pi
@@ -13,13 +13,14 @@ from ansichten import ansichten
 from cytron import FLOOR, GLASS, WOOD, LEATHER
 from regalblatt import innenansicht, modellansicht
 import kaminblatt
+import schrankblatt
 
 ROOT=Path(__file__).parent
 BLUE={'ink':'#fcfbeb','soft':'#cce2ed','dim':'#88aec8','bg':'#113e64','shade':'#2a587b','none':'none'}
 DOSSIER='https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page='
 INSTITUTE='https://neutra.org/project/mr-and-mrs-leo-cytron-house/'
 GETTY='https://www.getty.edu/research/collections/component/10TYB6'
-TITLES=['Grundriss','Dach und Garten','West und Ost','Schnitte A und B','Innenansicht · Bücherregal','Kamin und Schränke']
+TITLES=['Grundriss','Dach und Garten','West und Ost','Schnitte A und B','Innenansicht · Bücherregal','Kamin und Schränke','Schrankwand']
 NAMES=[f'cytron-a0{i}.svg' for i in range(1,len(TITLES)+1)]
 PDF='Cytron-House-Plaene-A3.pdf'
 
@@ -31,6 +32,7 @@ def num(x):
 class Sheet:
     def __init__(self,index,scale):
         self.index,self.scale,self.items,self.links=index,scale,[],[]
+        self.title=TITLES[index-1]
         self.rect(0,0,420,297,'bg','none')
     def line(self,x1,y1,x2,y2,w=.22,c='ink',dash=None):
         self.items.append(('line',(x1,y1,x2,y2),'none',c,w,dash))
@@ -46,7 +48,7 @@ class Sheet:
         self.links.append((len(self.items),x,y,string,url))
         self.text(x,y,string,3.05,c='soft')
     def svg(self,view=None,description=None):
-        title=f'Cytron House · A–0{self.index} · {TITLES[self.index-1]}'
+        title=f'Cytron House · A–0{self.index} · {self.title}'
         size=f'viewBox="{view}"' if view else 'width="420mm" height="297mm" viewBox="0 0 420 297"'
         desc=description or 'Open Brick Atlas · Eigenzeichnung nach dem gerasterten Modell. Blattmaß A3 bei 100 %.'
         a=[f'<svg xmlns="http://www.w3.org/2000/svg" {size} role="img"><title>{title}</title>',
@@ -97,7 +99,7 @@ def frame(s,notes,sources):
             s.text(294,y+6.6+j*5.45,t,3.42,c='soft')
     s.text(294,196,'QUELLEN    /    DIREKTLINKS',3.15,mono=True,space=.25)
     for j,(label,url) in enumerate(sources):
-        s.link(294,203.5+j*6.25,label,url)
+        s.link(294,201.5+j*5.7 if len(sources)>3 else 203.5+j*6.25,label,url)
     s.text(294,232,'EIGENZEICHNUNG    /    2026',3.15,mono=True,space=.25)
     s.text(294,240,'Rekonstruktion nach dem 1:50-Modell.',3.4)
     s.text(294,246,'Maße in Metern aus dem Modellraster.',3.4)
@@ -167,6 +169,15 @@ def plan(s,parts):
                 for v in (b,b+d):line(a,v,a+1,v,.5)
         else:
             box(a,b,w,d,'ink','ink',.07)
+    # Die Arbeitsplatte reicht bis ans Fenster. Der obere Schrank
+    # beginnt erst zwei Noppen weiter östlich und ist im Schnitt sichtbar.
+    for p in parts:
+        if p['group']!='cabinet':continue
+        if p['z']==FLOOR+4:
+            box(p['x'],p['y'],p['w'],p['d'],'shade','dim',.23)
+        elif p['z']<=cut<p['z']+p['h']:
+            box(p['x'],p['y'],p['w'],p['d'],'ink','ink',.07)
+    s.text(X(36.23),Y(24),'A–07',2.52,'middle','bg',mono=True,rotate=-90,space=.15)
     # Show the east window band and bathroom clerestories above the cut.
     for p in parts:
         if p['group']!='walls' or p['color']!=GLASS or p['z']<=cut:continue
@@ -189,9 +200,10 @@ def plan(s,parts):
     box(20,23,5,2,'shade','soft',.28)
     for v in (21,22):
         for u in (40.6,41.45):s.circle(X(u),Y(v),1.12,'none','soft')
+    box(16.7,14.15,4.6,1.05,'shade','none')
     for a,b,word in [(6.2,2.65,'SCHLAFEN'),(2.85,19.3,'BAD 1'),(2.85,25.65,'BAD 2'),
-                     (6,31.9,'ATELIER'),(20.3,21.85,'WOHNEN'),(31,23.25,'ESSEN'),(38.45,25,'KÜCHE'),
-                     (35,31.8,'HWR'),(36,42.4,'CARPORT'),(20.1,14.95,'TERRASSE')]:
+                     (6,31.9,'ATELIER'),(19.25,21.85,'WOHNEN'),(31,23.25,'ESSEN'),(38.45,25,'KÜCHE'),
+                     (35,31.8,'HWR'),(36,42.4,'CARPORT'),(19,14.95,'TERRASSE')]:
         size=2.55 if word in ['KÜCHE','ESSEN','BAD 1','BAD 2'] else 2.98
         s.text(X(a),Y(b),word,size,'middle',bold=True,space=.15)
     for u,lo,hi,name in [(21.5,10,39,'A'),(4.5,9,29,'B')]:
@@ -208,7 +220,7 @@ def plan(s,parts):
             s.poly([(X(label)+3.6,Y(v)-1.4),(X(label)+6.3,Y(v)),(X(label)+3.6,Y(v)+1.4)],'ink','none')
     for u,v in [(0,0),(12,0),(29,19),(43,19)]:s.line(X(u),Y(v)-1,X(u),24,.15,'dim')
     dim(s,X(0),X(43),26,'17,20')
-    for a,b,t in [(0,12,'4,80'),(12,29,'6,80'),(29,43,'5,60')]:dim(s,X(a),X(b),33,t)
+    for a,b,t in [(0,12,'4,80'),(12,29,'6,80'),(29,43,'5,60')]:dim(s,X(a),X(b),38,t)
     for u,v in [(0,0),(0,37),(29,51)]:s.line(X(u)-1,Y(v),31,Y(v),.15,'dim')
     dim(s,Y(0),Y(37),40,'14,80',True)
     dim(s,Y(37),Y(51),40,'5,60',True)
@@ -219,9 +231,12 @@ def plan(s,parts):
     for u,v,name in [(27.3,45,'EINGANG'),(36,51.5,'ZUFAHRT')]:
         line(u,v+1.2,u,v-3,.34)
         s.poly([(X(u),Y(v-3.1)),(X(u)-1.5,Y(v-1.9)),(X(u)+1.5,Y(v-1.9))],'ink','none')
-        s.text(X(u),Y(v+2.4),name,2.9,'middle',mono=True)
+        if name=='EINGANG':
+            s.text(X(u-1),Y(v+1.2),name,2.9,'end',mono=True)
+        else:
+            s.text(X(u),Y(v+2.4),name,2.9,'middle',mono=True)
     north(s,252,44)
-    s.text(188,63,'WESTGARTEN',3.4,'middle','soft',mono=True,space=.65)
+    s.text(200,63,'WESTGARTEN',3.4,'middle','soft',mono=True,space=.65)
     s.text(135,226,'OSTGARTEN',3.4,'middle','soft',mono=True,space=.65)
     frame(s,[
       (95,'Grundriss in 1,12 m Höhe',[
@@ -307,6 +322,8 @@ def site(s,parts):
         line(a,b,u,v,.24)
         s.circle(X(u),Y(v),4.15,'bg','ink',.3)
         s.text(X(u),Y(v)+1.08,t,3.15,'middle',mono=True)
+    s.rect(53,246,24,5.5,'shade','none')
+    s.rect(192,259,24,5.5,'bg','none')
     s.text(65,250,'BACH',2.92,'middle',mono=True,space=.75)
     s.text(204,263,'ZUFAHRT',2.92,'middle',mono=True,space=.5)
     north(s,253,42)
@@ -530,8 +547,8 @@ def hearth(s,parts):
 
 def sheets():
     parts=json.loads((ROOT/'cytron.json').read_text(encoding='utf-8'))['parts']
-    for i,paint in enumerate((plan,site,elevations,sections,shelf,hearth),1):
-        s=Sheet(i,(100,100,100,50,25,25)[i-1])
+    for i,paint in enumerate((plan,site,elevations,sections,shelf,hearth,schrankblatt.schrank),1):
+        s=Sheet(i,(100,100,100,50,25,25,25)[i-1])
         paint(s,parts)
         yield s
 
@@ -540,21 +557,22 @@ def fingerprint(drawings):
     return sha256(''.join(s.svg() for s in drawings).encode()).hexdigest()
 
 
-def pdf(drawings,filename):
+def pdf(drawings,filename, *, title='Cytron House | Sieben Modellzeichnungen',
+        subject='Eigenzeichnungen nach dem Modell im Maßstab 1:50. A3 quer, Druck bei 100 %.'):
     from reportlab.pdfgen.canvas import Canvas
     from reportlab.lib.units import mm
     from reportlab.lib.colors import HexColor
     from reportlab.pdfbase.pdfmetrics import stringWidth
     canvas=Canvas(str(filename),pagesize=(420*mm,297*mm),invariant=True, pageCompression=1)
     canvas.setCreator('Open Brick Atlas')
-    canvas.setSubject('Eigenzeichnungen nach dem Modell im Maßstab 1:50. A3 quer, Druck bei 100 %.')
-    canvas.setTitle('Cytron House | Sechs Modellzeichnungen')
+    canvas.setSubject(subject)
+    canvas.setTitle(title)
     canvas.setAuthor('Open Brick Atlas')
     canvas.setKeywords(fingerprint(drawings))
     for s in drawings:
         key=f'A-0{s.index}'
         canvas.bookmarkPage(key)
-        canvas.addOutlineEntry(key+'   '+TITLES[s.index-1],key)
+        canvas.addOutlineEntry(key+'   '+s.title,key)
         canvas.scale(mm,mm)
         for tag,p,fill,stroke,w,opt in s.items:
             if fill!='none':canvas.setFillColor(HexColor(BLUE[fill]))
@@ -597,6 +615,7 @@ if __name__=='__main__':
         (ROOT/name).write_bytes(drawing.svg().encode())
     (ROOT/'regal.svg').write_bytes(study_svg().encode())
     (ROOT/'kamin.svg').write_bytes(kamin_svg().encode())
+    (ROOT/'schrank.svg').write_bytes(schrankblatt.study_svg().encode())
     if '--pdf' in sys.argv:
         import os
         from reportlab import rl_config

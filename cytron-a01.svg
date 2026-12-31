@@ -117,10 +117,9 @@
 <rect x="191.28" y="131.28" width="7.44" height="3.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
 <rect x="179.28" y="143.28" width="7.44" height="3.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
 <rect x="179.28" y="123.28" width="7.44" height="3.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
-<rect x="203.28" y="123.28" width="15.44" height="7.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
+<rect x="207.28" y="123.28" width="11.44" height="7.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
 <rect x="219.28" y="123.28" width="7.44" height="23.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
 <rect x="219.28" y="147.28" width="7.44" height="3.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
-<rect x="203.28" y="131.28" width="3.44" height="15.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
 <rect x="219.28" y="151.28" width="7.44" height="23.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
 <rect x="191.28" y="155.28" width="15.44" height="7.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
 <rect x="179.28" y="155.28" width="7.44" height="7.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
@@ -200,8 +199,6 @@
 <rect x="207" y="171" width="4" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <rect x="179" y="175" width="32" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <rect x="219" y="175" width="8" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
-<rect x="199" y="127" width="4" height="16" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
-<rect x="199" y="143" width="4" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <rect x="175" y="179" width="4" height="32" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <rect x="175" y="211" width="4" height="32" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <rect x="175" y="243" width="4" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
@@ -210,6 +207,12 @@
 <rect x="107" y="127" width="8" height="16" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <rect x="131" y="163" width="32" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <rect x="107" y="163" width="24" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
+<rect x="199" y="123" width="8" height="8" fill="#2a587b" stroke="#88aec8" stroke-width="0.23"/>
+<rect x="199" y="131" width="8" height="8" fill="#2a587b" stroke="#88aec8" stroke-width="0.23"/>
+<rect x="199" y="139" width="8" height="4" fill="#2a587b" stroke="#88aec8" stroke-width="0.23"/>
+<rect x="199" y="143" width="8" height="4" fill="#2a587b" stroke="#88aec8" stroke-width="0.23"/>
+<rect x="199" y="131" width="8" height="16" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
+<text font-family="Courier New,monospace" font-size="2.52" fill="#113e64" text-anchor="middle" letter-spacing="0.15" transform="translate(203.92 139) rotate(-90)">A–07</text>
 <line x1="107.8" y1="165" x2="114.2" y2="165" stroke-dasharray="2.6 1.2" fill="none" stroke="#113e64" stroke-width="0.4"/>
 <line x1="115.8" y1="165" x2="122.2" y2="165" stroke-dasharray="2.6 1.2" fill="none" stroke="#113e64" stroke-width="0.4"/>
 <line x1="123.8" y1="165" x2="130.2" y2="165" stroke-dasharray="2.6 1.2" fill="none" stroke="#113e64" stroke-width="0.4"/>
@@ -249,16 +252,17 @@
 <circle cx="224.8" cy="127" r="1.12" fill="none" stroke="#cce2ed" stroke-width="0.22"/>
 <circle cx="221.4" cy="131" r="1.12" fill="none" stroke="#cce2ed" stroke-width="0.22"/>
 <circle cx="224.8" cy="131" r="1.12" fill="none" stroke="#cce2ed" stroke-width="0.22"/>
+<rect x="125.8" y="99.6" width="18.4" height="4.2" fill="#2a587b" stroke="none" stroke-width="0.22"/>
 <text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(83.8 53.6) rotate(0)">SCHLAFEN</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="2.55" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(70.4 120.2) rotate(0)">BAD 1</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="2.55" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(70.4 145.6) rotate(0)">BAD 2</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(83 170.6) rotate(0)">ATELIER</text>
-<text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(140.2 130.4) rotate(0)">WOHNEN</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(136 130.4) rotate(0)">WOHNEN</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="2.55" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(183 136) rotate(0)">ESSEN</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="2.55" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(212.8 143) rotate(0)">KÜCHE</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(199 170.2) rotate(0)">HWR</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(203 212.6) rotate(0)">CARPORT</text>
-<text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(139.4 102.8) rotate(0)">TERRASSE</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(135 102.8) rotate(0)">TERRASSE</text>
 <line x1="145" y1="83" x2="145" y2="199" stroke-dasharray="4 1 1 1" fill="none" stroke="#88aec8" stroke-width="0.18"/>
 <circle cx="145" cy="83" r="3.4" fill="#113e64" stroke="#fcfbeb" stroke-width="0.3"/>
 <text font-family="Arial,Helvetica,sans-serif" font-size="3.2" fill="#fcfbeb" text-anchor="middle" font-weight="bold" transform="translate(145 84.16) rotate(0)">A</text>
@@ -285,24 +289,24 @@
 <line x1="231" y1="24.4" x2="231" y2="27.6" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
 <line x1="230" y1="27" x2="232" y2="25" fill="none" stroke="#fcfbeb" stroke-width="0.47"/>
 <text font-family="Courier New,monospace" font-size="3.05" fill="#fcfbeb" text-anchor="middle" transform="translate(145 24.35) rotate(0)">17,20</text>
-<line x1="58" y1="33" x2="108" y2="33" fill="none" stroke="#cce2ed" stroke-width="0.18"/>
-<line x1="59" y1="31.4" x2="59" y2="34.6" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
-<line x1="58" y1="34" x2="60" y2="32" fill="none" stroke="#fcfbeb" stroke-width="0.47"/>
-<line x1="107" y1="31.4" x2="107" y2="34.6" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
-<line x1="106" y1="34" x2="108" y2="32" fill="none" stroke="#fcfbeb" stroke-width="0.47"/>
-<text font-family="Courier New,monospace" font-size="3.05" fill="#fcfbeb" text-anchor="middle" transform="translate(83 31.35) rotate(0)">4,80</text>
-<line x1="106" y1="33" x2="176" y2="33" fill="none" stroke="#cce2ed" stroke-width="0.18"/>
-<line x1="107" y1="31.4" x2="107" y2="34.6" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
-<line x1="106" y1="34" x2="108" y2="32" fill="none" stroke="#fcfbeb" stroke-width="0.47"/>
-<line x1="175" y1="31.4" x2="175" y2="34.6" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
-<line x1="174" y1="34" x2="176" y2="32" fill="none" stroke="#fcfbeb" stroke-width="0.47"/>
-<text font-family="Courier New,monospace" font-size="3.05" fill="#fcfbeb" text-anchor="middle" transform="translate(141 31.35) rotate(0)">6,80</text>
-<line x1="174" y1="33" x2="232" y2="33" fill="none" stroke="#cce2ed" stroke-width="0.18"/>
-<line x1="175" y1="31.4" x2="175" y2="34.6" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
-<line x1="174" y1="34" x2="176" y2="32" fill="none" stroke="#fcfbeb" stroke-width="0.47"/>
-<line x1="231" y1="31.4" x2="231" y2="34.6" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
-<line x1="230" y1="34" x2="232" y2="32" fill="none" stroke="#fcfbeb" stroke-width="0.47"/>
-<text font-family="Courier New,monospace" font-size="3.05" fill="#fcfbeb" text-anchor="middle" transform="translate(203 31.35) rotate(0)">5,60</text>
+<line x1="58" y1="38" x2="108" y2="38" fill="none" stroke="#cce2ed" stroke-width="0.18"/>
+<line x1="59" y1="36.4" x2="59" y2="39.6" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
+<line x1="58" y1="39" x2="60" y2="37" fill="none" stroke="#fcfbeb" stroke-width="0.47"/>
+<line x1="107" y1="36.4" x2="107" y2="39.6" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
+<line x1="106" y1="39" x2="108" y2="37" fill="none" stroke="#fcfbeb" stroke-width="0.47"/>
+<text font-family="Courier New,monospace" font-size="3.05" fill="#fcfbeb" text-anchor="middle" transform="translate(83 36.35) rotate(0)">4,80</text>
+<line x1="106" y1="38" x2="176" y2="38" fill="none" stroke="#cce2ed" stroke-width="0.18"/>
+<line x1="107" y1="36.4" x2="107" y2="39.6" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
+<line x1="106" y1="39" x2="108" y2="37" fill="none" stroke="#fcfbeb" stroke-width="0.47"/>
+<line x1="175" y1="36.4" x2="175" y2="39.6" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
+<line x1="174" y1="39" x2="176" y2="37" fill="none" stroke="#fcfbeb" stroke-width="0.47"/>
+<text font-family="Courier New,monospace" font-size="3.05" fill="#fcfbeb" text-anchor="middle" transform="translate(141 36.35) rotate(0)">6,80</text>
+<line x1="174" y1="38" x2="232" y2="38" fill="none" stroke="#cce2ed" stroke-width="0.18"/>
+<line x1="175" y1="36.4" x2="175" y2="39.6" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
+<line x1="174" y1="39" x2="176" y2="37" fill="none" stroke="#fcfbeb" stroke-width="0.47"/>
+<line x1="231" y1="36.4" x2="231" y2="39.6" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
+<line x1="230" y1="39" x2="232" y2="37" fill="none" stroke="#fcfbeb" stroke-width="0.47"/>
+<text font-family="Courier New,monospace" font-size="3.05" fill="#fcfbeb" text-anchor="middle" transform="translate(203 36.35) rotate(0)">5,60</text>
 <line x1="58" y1="43" x2="31" y2="43" fill="none" stroke="#88aec8" stroke-width="0.15"/>
 <line x1="58" y1="191" x2="31" y2="191" fill="none" stroke="#88aec8" stroke-width="0.15"/>
 <line x1="174" y1="247" x2="31" y2="247" fill="none" stroke="#88aec8" stroke-width="0.15"/>
@@ -341,7 +345,7 @@
 <text font-family="Courier New,monospace" font-size="3.05" fill="#fcfbeb" text-anchor="middle" transform="translate(247.35 213) rotate(-90)">6,80</text>
 <line x1="168.2" y1="227.8" x2="168.2" y2="211" fill="none" stroke="#fcfbeb" stroke-width="0.34"/>
 <polygon points="168.2 210.6 166.7 215.4 169.7 215.4" fill="#fcfbeb" stroke="none" stroke-width="0.22"/>
-<text font-family="Courier New,monospace" font-size="2.9" fill="#fcfbeb" text-anchor="middle" transform="translate(168.2 232.6) rotate(0)">EINGANG</text>
+<text font-family="Courier New,monospace" font-size="2.9" fill="#fcfbeb" text-anchor="end" transform="translate(164.2 227.8) rotate(0)">EINGANG</text>
 <line x1="203" y1="253.8" x2="203" y2="237" fill="none" stroke="#fcfbeb" stroke-width="0.34"/>
 <polygon points="203 236.6 201.5 241.4 204.5 241.4" fill="#fcfbeb" stroke="none" stroke-width="0.22"/>
 <text font-family="Courier New,monospace" font-size="2.9" fill="#fcfbeb" text-anchor="middle" transform="translate(203 258.6) rotate(0)">ZUFAHRT</text>
@@ -350,7 +354,7 @@
 <polygon points="247 41.75 263 44 247 46.25 250 44" fill="#113e64" stroke="#fcfbeb" stroke-width="0.22"/>
 <polygon points="247 41.75 263 44 250 44" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.22"/>
 <text font-family="Arial,Helvetica,sans-serif" font-size="4" fill="#fcfbeb" text-anchor="start" font-weight="bold" transform="translate(266 45.5) rotate(0)">N</text>
-<text font-family="Courier New,monospace" font-size="3.4" fill="#cce2ed" text-anchor="middle" letter-spacing="0.65" transform="translate(188 63) rotate(0)">WESTGARTEN</text>
+<text font-family="Courier New,monospace" font-size="3.4" fill="#cce2ed" text-anchor="middle" letter-spacing="0.65" transform="translate(200 63) rotate(0)">WESTGARTEN</text>
 <text font-family="Courier New,monospace" font-size="3.4" fill="#cce2ed" text-anchor="middle" letter-spacing="0.65" transform="translate(135 226) rotate(0)">OSTGARTEN</text>
 <rect x="10" y="10" width="400" height="277" fill="none" stroke="#fcfbeb" stroke-width="0.42"/>
 <line x1="286" y1="10" x2="286" y2="287" fill="none" stroke="#fcfbeb" stroke-width="0.55"/>

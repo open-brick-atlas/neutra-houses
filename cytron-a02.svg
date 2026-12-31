@@ -646,6 +646,8 @@
 <line x1="128" y1="246" x2="100" y2="254" fill="none" stroke="#fcfbeb" stroke-width="0.24"/>
 <circle cx="100" cy="254" r="4.15" fill="#113e64" stroke="#fcfbeb" stroke-width="0.3"/>
 <text font-family="Courier New,monospace" font-size="3.15" fill="#fcfbeb" text-anchor="middle" transform="translate(100 255.08) rotate(0)">06</text>
+<rect x="53" y="246" width="24" height="5.5" fill="#2a587b" stroke="none" stroke-width="0.22"/>
+<rect x="192" y="259" width="24" height="5.5" fill="#113e64" stroke="none" stroke-width="0.22"/>
 <text font-family="Courier New,monospace" font-size="2.92" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.75" transform="translate(65 250) rotate(0)">BACH</text>
 <text font-family="Courier New,monospace" font-size="2.92" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.5" transform="translate(204 263) rotate(0)">ZUFAHRT</text>
 <circle cx="253" cy="42" r="6" fill="none" stroke="#cce2ed" stroke-width="0.28"/>

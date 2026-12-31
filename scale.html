@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3e9">
+<title>Cytron House · Scale calculator | Open Brick Atlas</title>
+<meta name="description" content="How closely does Richard Neutra’s Cytron House fit a brick grid? Compare model dimensions, stud counts and rounding errors at different scales.">
+<meta name="apple-mobile-web-app-title" content="Cytron House">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cytron House · Scale calculator">
+<meta property="og:description" content="How closely does Richard Neutra’s Cytron House fit a brick grid? Compare model dimensions, stud counts and rounding errors at different scales.">
+<meta property="og:url" content="https://open-brick-atlas.github.io/neutra-houses/scale.html">
+<meta property="og:image" content="https://open-brick-atlas.github.io/neutra-houses/cytron-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cytron House, 1961. Drawing of the west terrace and bedroom wing.">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="alternate" hreflang="de" href="https://open-brick-atlas.github.io/neutra-houses/massstab.html?lang=de">
+<link rel="alternate" hreflang="en" href="https://open-brick-atlas.github.io/neutra-houses/scale.html">
+<link rel="alternate" hreflang="x-default" href="https://open-brick-atlas.github.io/neutra-houses/massstab.html">
+<script src="language.js"></script>
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="scale.css">
+<script src="scale.js" defer></script>
+</head>
+<body>
+<header>
+ <a href="en.html" class="brand"><svg width="37" height="32" viewBox="0 0 37 32" aria-hidden="true"><path fill="currentColor" d="M0 0H25V6H6V25H0ZM12 26H31V7H37V32H12Z"/><path fill="#b74122" d="M12 12H25V20H12Z"/></svg>Open Brick Atlas</a>
+ <a class="model-link" href="en.html#modell">View 3D model →</a>
+ <nav class="languages" aria-label="Language">
+  <a data-lang="de" href="massstab.html?lang=de" lang="de" hreflang="de" aria-label="Deutsch">DE</a><span aria-hidden="true">|</span><a data-lang="en" href="scale.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a>
+ </nav>
+</header>
+<main>
+ <div class="study-frame">
+  <div>
+   <div class="label">Los Angeles &nbsp; / &nbsp; 1961</div>
+   <h1>Cytron House</h1>
+   <p class="author">Richard J. Neutra</p>
+   <p>How closely does the house fit a brick grid? The frame shows the length, width and height from the building permit application. The floor plan is S-shaped.</p>
+   <div id="controls" hidden>
+    <div class="row"><label for="scale">Scale</label><span>1 ∶ <input id="scale" inputmode="decimal" value="50" maxlength="7" aria-describedby="warning" autocomplete="off" data-error="Enter a number from 10 to 250 with up to three decimal places. The last valid result stays visible."></span></div>
+    <div class="presets" role="group" aria-label="Scale presets"><button data-scale="25">1 ∶ 25</button><button data-scale="38.1">1 ∶ 38.1</button><button data-scale="50">1 ∶ 50</button><button data-scale="75">1 ∶ 75</button><button data-scale="100">1 ∶ 100</button></div>
+    <div id="warning" role="alert"></div>
+    <p id="unit">One stud represents <span id="stud"></span>&nbsp;mm and one plate course represents <span id="plate"></span>&nbsp;mm.</p>
+    <p class="fine">At 1 ∶ 38.1 one stud represents exactly one foot (304.8 mm).</p>
+   </div>
+   <noscript><p>The table shows the 1 ∶ 50 model. Enable JavaScript to see the drawing and compare other scales.</p></noscript>
+  </div>
+  <figure id="diagram" hidden>
+   <svg id="frame" viewBox="0 0 720 510" role="img" aria-label="Isometric dimension frame" data-label="{x} by {y} studs, {z} plate courses high" data-studs="studs" data-plates="plates"></svg>
+   <figcaption><small>Permit dimensions · base excluded</small></figcaption>
+  </figure>
+ </div>
+ <section>
+  <div class="row"><h2>From plan to grid</h2><small id="ratio">1 ∶ 50</small></div>
+  <table aria-label="Model dimensions and rounding errors">
+   <thead><tr><th>Axis</th><th>Permit</th><th>Target (mm)</th><th>Grid</th><th>Actual (mm)</th><th>Δ (mm)</th></tr></thead>
+   <tbody id="results" aria-live="polite">
+    <tr><td>W–E</td><td>67′</td><td>408.432</td><td>51 studs</td><td>408</td><td>−0.432</td></tr>
+    <tr><td>S–N</td><td>56′ 5″</td><td>343.916</td><td>43 studs</td><td>344</td><td>+0.084</td></tr>
+    <tr><td>Z</td><td>10′ 6″</td><td>64.008</td><td>20 plates</td><td>64</td><td>−0.008</td></tr>
+   </tbody>
+  </table>
+  <aside>
+   <p>All three axes use the same scale. The horizontal stud spacing is 8 mm and a plate course is 3.2 mm high. A positive Δ means the model exceeds the target dimension.</p>
+   <p>The building permit application gives overall dimensions of 67′ × 56′ 5″ and a height of 10′ 6″. The long axis runs west to east. The calculator changes only the frame. The 3D model stays at 1&nbsp;∶&nbsp;50.</p>
+  </aside>
+ </section>
+</main>
+<footer>
+ <small>City of Los Angeles · PDF</small>
+ <a href="https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=47">Site plan · 47</a>
+ <a href="https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=48">Bedroom wing · 48</a>
+ <a href="https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=49">Living area · 49</a>
+ <a href="https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=54">Permit application · 54</a>
+ <a href="https://neutra.org/project/mr-and-mrs-leo-cytron-house/">Neutra Institute</a>
+</footer>
+</body>
+</html>

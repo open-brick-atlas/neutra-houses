@@ -12,7 +12,8 @@ SVG = '{http://www.w3.org/2000/svg}'
 PHOTO = 'https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-{}.jpg'
 SOURCES = ((47, 48, 49), (47, 39, plaene.INSTITUTE),
            (3, plaene.INSTITUTE, plaene.GETTY), (48, 49, 54), (PHOTO.format(3), 35, 47),
-           (PHOTO.format(2), PHOTO.format(3), 35))
+           (PHOTO.format(2), PHOTO.format(3), 35),
+           (PHOTO.format(4), PHOTO.format(5), PHOTO.format(7), 35))
 
 
 def links(i):
@@ -26,8 +27,8 @@ class Plaene(unittest.TestCase):
         cls.drawings = list(plaene.sheets())
 
     def test_svg_blattmass_und_quellen(self):
-        self.assertEqual(len(self.drawings), 6)
-        for i, (sheet, scale) in enumerate(zip(self.drawings, (100, 100, 100, 50, 25, 25), strict=True)):
+        self.assertEqual(len(self.drawings), 7)
+        for i, (sheet, scale) in enumerate(zip(self.drawings, (100, 100, 100, 50, 25, 25, 25), strict=True)):
             name = f'cytron-a0{i+1}.svg'
             with self.subTest(blatt=name):
                 data = (plaene.ROOT/name).read_bytes()
@@ -59,7 +60,8 @@ class Plaene(unittest.TestCase):
                 self.assertIn(url[1:], ids)
             elif url.startswith("?"):
                 self.assertIn(url, ("?ansicht=ost", "?ansicht=west", "?ansicht=regal",
-                                    "?ansicht=kamin", "?ansicht=wohnecke"))
+                                    "?ansicht=kamin", "?ansicht=wohnecke",
+                                    "?ansicht=schrank", "?ansicht=kueche"))
             elif not url.startswith("https://"):
                 self.assertTrue((plaene.ROOT/urlsplit(url).path).exists(), url)
         for page in [3, 34, 47, 48, 49, 54, 56, 79]:
@@ -71,16 +73,17 @@ class Plaene(unittest.TestCase):
         data = (plaene.ROOT/plaene.PDF).read_bytes()
         self.assertTrue(data.startswith(b'%PDF-') and data.rstrip().endswith(b'%%EOF'))
         self.assertIn(b'/Keywords (' + plaene.fingerprint(self.drawings).encode() + b')', data)
-        self.assertEqual(len(re.findall(rb'/Type\s*/Page\b', data)), 6)
+        self.assertEqual(len(re.findall(rb'/Type\s*/Page\b', data)), 7)
         boxes = re.findall(rb'/MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)\s*\]', data)
-        self.assertEqual(len(boxes), 6)
+        self.assertEqual(len(boxes), 7)
         for box in boxes:
             self.assertEqual([round(float(n)*25.4/72, 2) for n in box], [420, 297])
         self.assertEqual(re.findall(rb'/URI\s*\((https:[^)]+)\)', data),
-                         [url.encode() for i in range(6) for url in links(i)])
+                         [url.encode() for i in range(7) for url in links(i)])
 
     def test_innenstudie(self):
-        for name, generator, i in [('regal.svg', plaene.study_svg, 4), ('kamin.svg', plaene.kamin_svg, 5)]:
+        for name, generator, i in [('regal.svg', plaene.study_svg, 4), ('kamin.svg', plaene.kamin_svg, 5),
+                                    ('schrank.svg', plaene.schrankblatt.study_svg, 6)]:
             with self.subTest(datei=name):
                 data = (plaene.ROOT/name).read_bytes()
                 self.assertEqual(data, generator().encode())
@@ -91,6 +94,39 @@ class Plaene(unittest.TestCase):
                 self.assertIn(name, (plaene.ROOT/'index.html').read_text(encoding='utf-8'))
                 # Dasselbe Linienbild steht über den bemaßten Ansichten.
                 self.assertIn('\n'.join(data.decode().splitlines()[3:-1]), self.drawings[i].svg())
+
+    def test_schrankwand(self):
+        plan = ET.fromstring(self.drawings[0].svg())
+        self.assertIn('A–07', [t.text for t in plan.iter(SVG+'text')])
+        self.assertTrue(any([r.get(k) for k in ('x','y','width','height','fill')] ==
+                            ['199','131','8','16',plaene.BLUE['ink']] for r in plan.iter(SVG+'rect')))
+        drawing = ET.fromstring(self.drawings[6].svg())
+        faces = [(float(r.get('x')),float(r.get('y')),float(r.get('width')),float(r.get('height')))
+                 for r in drawing.iter(SVG+'rect') if 160<=float(r.get('y'))<256]
+        # Eine Noppe entspricht 16 mm. Eine Lage entspricht 6,4 mm.
+        # Die Durchreiche wechselt im Gegenblick von rechts nach links.
+        sides = [(x,y,w) for x,y,w,h in faces if y in (211.2,217.6)]
+        self.assertCountEqual(sides, [(x,y,w) for y in (211.2,217.6)
+                                      for x,w in [(59,32),(107,16),(162,16),(194,32)]])
+        dining = [(x,y,w) for x,y,w,h in faces if x<124 and h==19.2 and y<205]
+        self.assertCountEqual(dining, [(x,y,w) for y in (166.4,185.6)
+                                       for x,w in [(59,16),(75,32),(107,16)]])
+        # Drei Fächer mit acht Rundplatten, geschlossener Schieber links.
+        dishes = [(x,y) for x,y,w,h in faces if (w,h)==(16,4.5)]
+        self.assertCountEqual(dishes, [(x,y) for x in (194,210)
+                                       for y in (166.4,172.8,185.6,198.4)])
+        white = [r for r in drawing.iter(SVG+'rect') if r.get('fill')==plaene.BLUE['soft']
+                 and r.get('x')=='162' and r.get('width')=='32' and r.get('height')=='19.2']
+        self.assertCountEqual([r.get('y') for r in white], ['166.4','185.6'])
+
+    def test_schrift_am_dachrand(self):
+        # A–01. Dachkante auf y=31 bzw. x=171. Freiraum auch über
+        # und rechts neben der Schrift, entsprechend der Ankerposition.
+        labels = {text:(x,y,opt[0]) for tag,(x,y,*_),_,text,w,opt in self.drawings[0].items
+                  if tag=='text'}
+        self.assertGreater(labels['4,80'][1], 35)
+        self.assertEqual(labels['EINGANG'][2], 'end')
+        self.assertLess(labels['EINGANG'][0], 170)
 
     def test_kaminquerschnitt(self):
         drawing = ET.fromstring(self.drawings[5].svg())

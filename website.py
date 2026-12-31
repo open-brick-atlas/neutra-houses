@@ -1,0 +1,48 @@
+"""Generate the static English edition from the German page and its text catalogue."""
+import json
+from html import escape, unescape
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).parent
+# Static template, one text node per translatable passage. Exclude script and style bodies.
+TOKENS = re.compile(r'<(?:script|style)\b[^>]*>.*?</(?:script|style)>|<[^>]*>|[^<]+', re.S)
+ATTR = re.compile(r'((?:alt|aria-label|title|data-description)=")([^"]+)(")')
+ASSET = re.compile(r'\b(cytron-a0[1-7]|ost-(?:foto|alt|neu))\.svg')
+VIEWS = {'regal':'shelf','kamin':'fireplace','wohnecke':'corner','schrank':'cabinet',
+         'kueche':'kitchen','ost':'east','west':'west'}
+
+
+def english(table):
+    def phrase(raw):
+        key = unescape(raw).strip()
+        if not re.search('[a-zA-ZäöüÄÖÜß]',key):
+            return raw
+        return unescape(raw).replace(key,escape(table[key],quote=True))
+
+    def convert(match):
+        tag = match[0]
+        if not tag.startswith('<'):
+            return phrase(tag)
+        if tag.startswith(('<script','<style')):
+            return tag
+        if tag == '<html lang="de">':
+            return '<html lang="en">'
+        if tag.startswith('<meta') and ('"description"' in tag or '"og:description"' in tag):
+            return re.sub('content="([^"]+)"',lambda m:'content="'+phrase(m[1])+'"',tag)
+        if 'data-lang="de"' in tag:
+            return tag.replace(' aria-current="page"', '')
+        if 'data-lang="en"' in tag:
+            return tag.replace('href="en.html"', 'href="en.html" aria-current="page"')
+        tag = ATTR.sub(lambda m:m[1]+phrase(m[2])+m[3],tag)
+        tag = ASSET.sub(r'\1-en.svg',tag)
+        tag = tag.replace('Cytron-House-Plaene-A3.pdf','Cytron-House-Plans-A3.pdf')
+        tag = tag.replace('href="massstab.html"','href="scale.html"')
+        return re.sub(r'\?ansicht=([a-z]+)',lambda m:'?view='+VIEWS[m[1]],tag)
+
+    return TOKENS.sub(convert,(ROOT/'index.html').read_text(encoding='utf-8'))
+
+
+if __name__ == '__main__':
+    words = json.loads((ROOT/'english_site.json').read_text(encoding='utf-8'))
+    (ROOT/'en.html').write_bytes(english(words).encode())

@@ -152,7 +152,6 @@ class Build:
         wall(30,33,8,1)
         self.part('2454b',GLASS,38,33,4,False,True)
         wall(40,33,2,1)
-        wall(35,21,1,5,WOOD,h=12)
         # Screen toward the path. Open on the driveway and at the north side.
         wall(29,34,1,17)
         wall(42,49,1,1,STONE)
@@ -221,7 +220,41 @@ class Build:
         self.part('6636',WOOD,12,29,11)
         self.part('4162',WOOD,18,29,11)
 
+    def cabinet(self):
+        """Two-sided dining room divider. See schrank.md and photos 04, 05, 07."""
+        self.g='cabinet'
+        self.part('3795',CHAR,35,20,4,True)
+        # Three doors to the dining room. Three drawer courses to the kitchen.
+        for y in (20,22,24):
+            self.part('3004',CREAM,35,y,5,True)
+        for z in (5,6,7):
+            for y in (20,23):
+                self.part('3623',CREAM,36,y,z,True)
+        # Dark counter. Smooth exposed areas on both sides of the divider.
+        self.part('3068b',CHAR,35,20,8)
+        self.part('3022',CHAR,35,22,8)
+        self.part('3069b',CHAR,35,24,8)
+        self.part('3023',CHAR,35,25,8)
+        for z in (9,10):
+            self.part('3022',CREAM,35,22,z)
+            self.part('3023',CREAM,35,25,z)
+        # Span y=24. The serving hatch is clear through both rows.
+        self.part('3020',CREAM,35,22,11,True)
+        for z in (12,15):
+            for y in (22,25):
+                self.part('3005',CREAM,35,y,z)
+            self.part('3004',CREAM,35,23,z,True)
+            self.part('3004',WHITE,36,24,z,True)
+        # The white slider is parked to the east. Studs represent crockery.
+        for z in (12,14,16,17):
+            for y in (22,23):
+                self.part('4073',WHITE,36,y,z)
+        for z in (13,15):
+            self.part('3023',CREAM,36,22,z,True)
+        self.part('87079',CREAM,35,22,18,True)
+
     def furnish(self):
+        self.cabinet()
         self.bookcase()
         self.g='interior'
         def cabinet(x,y,w,d,c=WOOD,high=2,finish=CREAM):
@@ -249,9 +282,8 @@ class Build:
         self.smooth(CREAM,29,21,4,4,9)
         for x,y in [(27,22),(33,22),(30,25),(30,20)]:
             cabinet(x,y,2,1,STONE,1,WOOD)
-        cabinet(36,20,4,2,WOOD,2,WHITE)
+        cabinet(37,20,3,2,WOOD,2,WHITE)
         cabinet(40,20,2,7,WOOD,2)
-        cabinet(36,22,1,4,WOOD,2,STONE)
         cabinet(40,27,2,6,WHITE,2,WHITE)
         cabinet(33,28,4,2,CORK,2)
 
@@ -320,7 +352,7 @@ class Build:
             self.box(WOOD,x,33,1,4,19)
             self.box(WOOD,x,37,1,12,19)
         self.box(WOOD,29,49,14,2,19)
-        points=region([(p['x'],p['y'],p['w'],p['d']) for p in self.parts if p['z']+p['h']==19])
+        points=region([(p['x'],p['y'],p['w'],p['d']) for p in self.parts if p['z']+p['h']==19 and p['top']])
         beams=region([(p['x'],p['y'],p['w'],p['d']) for p in self.parts if p['group']=='beams'])
         # Keep the existing five-stud bearing line over the four-stud hood.
         # The last 2×2 bears on one row and projects one stud to the east.
@@ -415,13 +447,13 @@ def build():
     b.planting()
     return sorted(b.parts,key=lambda p:p['z'])
 
-def ldraw(parts, name='cytron.ldr', steps=False):
+def ldraw(parts, name='cytron.ldr', steps=False, step_ends=None):
     rotations=['1 0 0 0 1 0 0 0 1','0 0 -1 0 1 0 1 0 0',
                '-1 0 0 0 1 0 0 0 -1','0 0 1 0 1 0 -1 0 0']
     lines=['0 Cytron House 1961 - 1:50 - study 01','0 Name: '+name,'0 Author: Open Brick Atlas']
     last=None
     for p in parts:
-        if steps and last is not None and last!=p['z']:
+        if steps and last is not None and last!=p['z'] and (step_ends is None or last in step_ends):
             lines.append('0 STEP')
         last=p['z']
         x=10*(2*p['x']+p['w'])
@@ -467,11 +499,15 @@ def outputs():
     report=check(parts,csv)
     house,flat,report['modules']=modules(parts)
     details={}
-    for group,name in [('shelf','cytron-regal'),('hearth','cytron-kamin')]:
+    for group,name in [('shelf','cytron-regal'),('hearth','cytron-kamin'),('cabinet','cytron-schrank')]:
         items=detail_parts(house,group)
         details[name+'.csv']=inventory(items)
-        details[name+'.ldr']=ldraw(items,name+'.ldr',steps=True)
+        # Group drawer and shelf courses into meaningful assembly steps.
+        ends=[0,3,4,6,7,10,13,14] if group=='cabinet' else None
+        details[name+'.ldr']=ldraw(items,name+'.ldr',steps=True,step_ends=ends)
         report[group]=check(items,details[name+'.csv'])
+        if ends:
+            report[group]['step_ends']=[FLOOR+z for z in ends]
     if report['hanging']!=report['modules']['interface']['resting_only']:
         raise ValueError('Unerwartete Teile ohne unteren Noppenkontakt')
     for offset in [(0,0),(2,12)]:

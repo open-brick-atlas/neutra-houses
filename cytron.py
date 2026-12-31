@@ -5,7 +5,7 @@ import json
 from collections import Counter
 from pathlib import Path
 from itertools import product
-from audit import check
+from audit import check, lift_interface
 
 WHITE, CHAR, STONE, SILVER, CREAM, CORK, WOOD, GLASS = 15, 0, 72, 71, 19, 28, 70, 47
 GREEN, PINE, OLIVE, LEAF, WATER, BLUE = 2, 288, 330, 378, 3, 1
@@ -38,7 +38,11 @@ OUTLINE = ROOMS | rect(*CARPORT)
 SITE = rect(-6,-8,56,72)
 SOUTH = rect(0,-3,14,43)
 ROOF = SOUTH | rect(14,16,30,18) | rect(28,34,16,18)
-SKY = [(4,15),(4,22),(37,23)]
+SKY = [(3,15),(3,22),(36,23)]
+DECK = 21
+LID = {'roof','lights','chimney'}
+# Each pair of studs sits on a beam, full-height wall or the hearth.
+PADS = [(0,5,1,2),(0,29,1,2),(12,22,2,1),(42,23,1,2),(29,43,1,2),(42,49,1,2)]
 
 def inventory(parts):
     counts=Counter((p['id'],p['color']) for p in parts)
@@ -100,7 +104,8 @@ class Build:
             self.part('59349',GLASS,x,y,4,v,back)
         def band(x,y,n=1,back=False):
             wall(x,y,4*n,1,WOOD,h=6)
-            for i in range(n): self.part('4215b',GLASS,x+4*i,y,10,False,back)
+            # The 4215b face is at local +Z, the 59349 face at −Z.
+            for i in range(n): self.part('4215b',GLASS,x+4*i,y,10,False,not back)
         # South wing. Glazed end walls, studio, two bathrooms, hall.
         panel(0,0); panel(6,0)
         wall(0,1,1,12)
@@ -111,7 +116,7 @@ class Build:
         wall(0,26,1,8)
         self.part('2454b',GLASS,0,34,4,True)
         band(0,36,3,True)
-        panel(11,1,True,True)
+        panel(11,1,True)
         wall(11,7,1,12)
         wall(11,21,1,10)
         self.part('4215b',GLASS,11,31,10,True,True)
@@ -201,7 +206,7 @@ class Build:
         self.fill(CORK,ROOMS & studs,3)
         for cells,c in [(rect(0,0,12,13),CREAM),(rect(0,13,8,14),SILVER),(ROOMS,CORK)]:
             area=(ROOMS & cells)-studs
-            self.fill(c,area,3,TILES)
+            self.fill(c,area,3,TILES,axis=1)
             studs |= area
         self.g='garden'
         path=region([(0,-6,17,6),(12,0,5,19),(17,11,10,8),(-2,33,2,7),
@@ -211,10 +216,10 @@ class Build:
         creek={(x,y) for x in range(-6,29) for y in range(48+(0,1,2,2,1,0,0,1,1,0,2,3)[(x+6)//3],56+(0,-1,-1,0,0,0,0,0,0,1,1,0)[(x+6)//3])}
         glints=region([(-5,50,4,1),(3,52,4,1),(9,50,3,1),(22,53,4,1),(6,54,4,1)]) & creek
         self.fill(323,glints,3,TILES)
-        self.fill(WATER,creek-glints,3,TILES)
+        self.fill(WATER,creek-glints,3,TILES,axis=1)
         anchors=region([(x,y,2,1) for x in (13,19) for y in (46,57)])
         self.fill(SILVER,anchors,3)
-        self.fill(SILVER,path-OUTLINE-creek-anchors,3,TILES)
+        self.fill(SILVER,path-OUTLINE-creek-anchors,3,TILES,axis=1,reverse=True)
         self.fill(STONE,drive & studs,3)
         self.fill(STONE,drive-studs,3,TILES)
         lawn=SITE-ROOMS-drive-path-creek
@@ -227,36 +232,53 @@ class Build:
 
     def roof(self):
         self.g='beams'
-        # Exposed red-brown rafters. The middle roof is tied together above.
+        # Exposed rafters stay on the house. The cross beam ties the two
+        # sides of the carport at the level of the posts.
         for x in (18,23,28,33,38):
             if x==38:
                 self.box(WOOD,x,15,1,8,19)
                 self.box(WOOD,x,23,1,12,19)
-                self.box(WOOD,x,15,1,20,20)
             else:
-                self.box(WOOD,x,15,1,20 if x<=28 else 19,19,2)
+                self.box(WOOD,x,15,1,20 if x<=28 else 19,19)
         for x in (0,5,11):
-            self.box(WOOD,x,-3,1,44,19,2)
+            self.box(WOOD,x,-3,1,44,19)
         for x in (29,42):
-            self.box(WOOD,x,34,1,18,19)
-            self.box(WOOD,x,34,1,15,20)
-        self.box(WOOD,29,49,14,2,20)
-        # Fill head of walls including thin white fascia at the eaves.
+            self.box(WOOD,x,33,1,4,19)
+            self.box(WOOD,x,37,1,12,19)
+        self.box(WOOD,29,49,14,2,19)
         points=region([(p['x'],p['y'],p['w'],p['d']) for p in self.parts if p['z']+p['h']==19])
         beams=region([(p['x'],p['y'],p['w'],p['d']) for p in self.parts if p['group']=='beams'])
-        for z in (19,20):
-            self.fill(WHITE,points-beams,z,axis=z%2,reverse=z==20)
+        self.fill(WHITE,points-beams,19,axis=1)
+        # Flush tiles at the separation plane, apart from six locating plates.
+        pads=region(PADS)
+        for x,y,w,d in PADS:
+            self.part('3023',WHITE,x,y,20,w<d)
+        self.fill(WOOD,beams-pads,20,TILES,axis=1,reverse=True)
+        self.fill(WHITE,points-beams-pads,20,TILES)
+
         self.g='roof'
         lights=region([(x,y,2,2) for x,y in SKY])
         flue=rect(12,21,2,3)
-        for z in (21,22):
-            self.fill(WHITE,ROOF-lights,z,axis=z%2,reverse=z==21)
-            self.fill(GLASS,lights,z)
-        self.fill(STONE,SOUTH-lights-flue,23,TILES,axis=1)
+        # Keep at least two bearing cells on every lower plate. Divide
+        # the deck around the three openings, along the wings and the rafters.
+        fields=[(0,-3,14,18),(0,15,3,2),(0,17,6,5),(0,22,3,2),
+                (5,15,1,2),(5,22,1,2),(6,15,8,9),(0,24,14,16),
+                (14,16,14,18),(28,16,8,36),(36,16,8,7),(38,23,6,2),
+                (36,25,8,1),(36,26,8,6),(36,32,8,4),(36,36,8,16)]
+        for field in fields:
+            self.fill(WHITE,rect(*field),21,axis=1)
+        # A pair of clear plates bridges each aperture, overlapping the
+        # solid deck on both sides. No opaque curb in the optical path.
+        windows=region([(x,y-1,2,4) for x,y in SKY])
+        cross=rect(28,44,16,8)
+        self.fill(WHITE,cross,22)
+        self.fill(WHITE,ROOF-windows-cross,22,axis=1,reverse=True)
+        self.fill(GLASS,windows,22,limit=2)
+        self.fill(STONE,SOUTH-lights-flue,23,TILES)
         self.fill(SILVER,ROOF-SOUTH-lights,23,TILES)
         self.g='lights'
         for x,y in SKY:
-            self.part('4032a',WHITE,x,y,23)
+            self.part('4032a',GLASS,x,y,23)
             self.part('14769',GLASS,x,y,24)
         self.g='chimney'
         self.box(WHITE,12,21,2,3,23,6)
@@ -264,14 +286,14 @@ class Build:
 
     def planting(self):
         self.g='plants'
-        def crown(x,y,z,c):
+        def crown(x,y,z,c,compact=False):
             self.box(c,x-1,y-1,4,4,z)
-            self.box(c,x-2,y,6,2,z+1)
-            for i in (-1,2):
+            self.box(c,x-1 if compact else x-2,y,4 if compact else 6,2,z+1)
+            for i in (-1,1 if compact else 2):
                 self.part('4032a',OLIVE if i<0 else LEAF,x+i,y,z+2)
             self.box(GREEN,x,y-1,2,4,z+3)
             self.part('4032a',OLIVE,x,y,z+4)
-        def tree(x,y,n):
+        def tree(x,y,n,trim=False):
             for i in range(n): self.part('3941',WOOD,x,y,4+3*i)
             z=4+3*n
             self.box(WOOD,x-4,y,10,2,z)
@@ -281,8 +303,8 @@ class Build:
                 base=z+1+(i>=2)
                 for k in range(num):
                     self.part('3941',WOOD if not k else c,x+dx,y+dy,base+k*3)
-                crown(x+dx,y+dy,base+num*3,c)
-        tree(19,38,8)
+                crown(x+dx,y+dy,base+num*3,c,compact=trim and bool(dx))
+        tree(20,40,8,trim=True)
         tree(37,2,4)
         for x,y,n in [(-4,7,3),(-4,14,2),(-4,28,3),(5,43,2),(24,38,3),
                       (21,6,2),(28,9,3),(44,12,2),(45,27,3),(45,36,2),
@@ -293,7 +315,7 @@ class Build:
             self.part('4032a',OLIVE,x+1,y,5+n*3)
             self.part('4073',OLIVE,x,y,6+n*3)
         for x,y in [(-5,17),(-5,21),(44,4),(43,7),(35,11),(26,4),(27,1),(43,45),
-                    (0,42),(21,40),(23,36),(1,60),(-4,57),(-5,45),(8,47),(24,48)]:
+                    (0,42),(22,40),(23,36),(1,60),(-4,57),(-5,45),(8,47),(24,48)]:
             self.box(PINE,x,y,4,2,4)
             self.part('3941',GREEN,x,y,5)
             self.part('4032a',LEAF,x+2,y,5)
@@ -314,28 +336,61 @@ def build():
     b.planting()
     return sorted(b.parts,key=lambda p:p['z'])
 
-def ldraw(parts):
+def ldraw(parts, name='cytron.ldr', steps=False):
     rotations=['1 0 0 0 1 0 0 0 1','0 0 -1 0 1 0 1 0 0',
                '-1 0 0 0 1 0 0 0 -1','0 0 1 0 1 0 -1 0 0']
-    lines=['0 Cytron House 1961 - 1:50 - study 01','0 Name: cytron.ldr','0 Author: Open Brick Atlas']
+    lines=['0 Cytron House 1961 - 1:50 - study 01','0 Name: '+name,'0 Author: Open Brick Atlas']
+    last=None
     for p in parts:
+        if steps and last is not None and last!=p['z']:
+            lines.append('0 STEP')
+        last=p['z']
         x=10*(2*p['x']+p['w'])
         y=-8*(p['z']+p['h'])
         z=10*(2*p['y']+p['d'])
         lines.append(f"1 {p['color']} {x} {y} {z} {rotations[p['rotation']]} {p['id']}.dat")
     return '\n'.join(lines)+'\n'
 
+def multipart(house, roof):
+    # The roof submodel is built flat at z=0. LDraw's vertical axis points down.
+    identity='1 0 0 0 1 0 0 0 1'
+    blocks=['0 FILE cytron.mpd','0 Cytron House 1961 - 1:50','0 Name: cytron.mpd',
+            '0 Author: Open Brick Atlas',f'1 16 0 0 0 {identity} haus.ldr','0 STEP',
+            f'1 16 0 {-8*DECK} 0 {identity} dach.ldr']
+    for name,parts in [('haus.ldr',house),('dach.ldr',roof)]:
+        blocks.extend(['0 FILE '+name,ldraw(parts,name,steps=True).rstrip()])
+    return '\n'.join(blocks+['0 NOFILE',''])
+
+
+def modules(parts):
+    house=[p for p in parts if p['group'] not in LID]
+    roof=[p for p in parts if p['group'] in LID]
+    interface=lift_interface(house,roof,DECK,region(PADS))
+    flat=[{**p,'z':p['z']-DECK} for p in roof]
+    core=[p for p in flat if p['z']<2]
+    stats={key:check(items,inventory(items)) for key,items in
+           [('house',house),('roof',flat),('core',core)]}
+    if any(r['hanging'] for r in stats.values()):
+        raise ValueError('Fehlender Unterkontakt innerhalb einer Baugruppe')
+    stats['interface']={**interface,'pads':PADS}
+    return house,flat,stats
+
+
 def outputs():
     parts=build()
     csv=inventory(parts)
     report=check(parts,csv)
+    house,flat,report['modules']=modules(parts)
+    if report['hanging']!=report['modules']['interface']['resting_only']:
+        raise ValueError('Unerwartete Teile ohne unteren Noppenkontakt')
     for offset in [(0,0),(2,12)]:
         b=Build()
         b.foundation(offset)
         summary=check(b.parts,inventory(b.parts))
         report['bond' if offset!=(0,0) else 'aligned']=summary
     return {'cytron.json': json.dumps(dict(scale=50,parts=parts,report=report),separators=(',',':'))+'\n',
-            'cytron.csv':csv,'cytron.ldr':ldraw(parts)}
+            'cytron.csv':csv,'cytron.ldr':ldraw(parts),'cytron.mpd':multipart(house,flat),
+            'cytron-haus.csv':inventory(house),'cytron-dach.csv':inventory(flat)}
 
 if __name__=='__main__':
     files=outputs()

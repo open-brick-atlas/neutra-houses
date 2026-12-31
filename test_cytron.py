@@ -31,11 +31,13 @@ class House(unittest.TestCase):
         for key, value in report.items():
             self.assertEqual(value, self.doc['report'][key])
         self.assertEqual(report['components'], 1)
-        self.assertEqual(report['hanging'], 0)
+        # Only the 20 roof plates resting on tiles lack clutch from below.
+        self.assertEqual(report['hanging'], 20)
+        self.assertEqual(report['hanging'], self.doc['report']['modules']['interface']['resting_only'])
         # Re-evaluate these budgets explicitly for new design stages.
-        self.assertLessEqual(report['single_stud'], 60)
-        self.assertLessEqual(report['coincident_joints'], 1215)
-        self.assertLessEqual(report['parts'], 1646)
+        self.assertLessEqual(report['single_stud'], 59)
+        self.assertLessEqual(report['coincident_joints'], 1084)
+        self.assertLessEqual(report['parts'], 1639)
 
     def test_omitted_inventory_line(self):
         rows = read('cytron.csv').splitlines()
@@ -66,6 +68,25 @@ class House(unittest.TestCase):
             self.assertEqual((a*i-c*g,a*a+g*g,c*c+i*i,a*c+g*i),(1,1,1,0))
             self.assertEqual([(1,0),(0,1),(-1,0),(0,-1)][p['rotation']],(a,g))
 
+    def test_ldraw_panel_faces(self):
+        # Local face normals in the official LDraw files are opposite.
+        # The third matrix column maps local +Z into the plan's X,Y axes.
+        signs = {'59349': -1, '4215b': 1}
+        lines = [s.split() for s in read('cytron.ldr').splitlines() if s.startswith('1 ')]
+        actual = []
+        for p,t in zip(self.parts, lines, strict=True):
+            if p['id'] in signs:
+                sign = signs[p['id']]
+                self.assertEqual(t[1], '47')
+                actual.append((p['id'], p['x'], p['y'], sign*int(t[7]), sign*int(t[13])))
+        expected = [('59349',11,1,1,0), ('4215b',11,31,1,0)]
+        for part, y, xs, direction in [
+                ('59349',0,[0,6],-1), ('59349',19,[12,18,24],-1),
+                ('4215b',19,[30,34,38],-1), ('4215b',30,[12,16,20],1),
+                ('4215b',36,[0,4,8],1)]:
+            expected.extend((part,x,y,0,direction) for x in xs)
+        self.assertCountEqual(actual, expected)
+
     def test_trace_and_scale(self):
         # LA CHC application p. 54, field 10. Axes follow the orientation of p. 47.
         self.assertEqual(self.doc['scale'],50)
@@ -91,10 +112,21 @@ class House(unittest.TestCase):
         for x in range(30,42):
             for y in range(34,51): self.assertNotIn((x,y),wall)
         for y in (19,20): self.assertNotIn((11,y),wall)
-        self.assertEqual({(p['x'],p['y']) for p in self.parts if p['group']=='lights' and p['color']==47},
-                         {(4,15),(4,22),(37,23)})
         self.assertEqual({p['x'] for p in self.parts if p['group']=='beams' and p['y']==15 and p['z']==19},
                          {18,23,28,33,38})
+
+    def test_skylight_clearance(self):
+        openings = {(3,15), (3,22), (36,23)}
+        self.assertEqual({(p['x'],p['y']) for p in self.parts if p['group']=='lights'}, openings)
+        # Every vertical ray through each 2x2 opening must encounter exactly
+        # the transparent bridge plate, round plate and tile above the walls.
+        for x,y in openings:
+            for u,v in rect(x,y,2,2):
+                column = [(z,p['id'],p['color']) for p in self.parts
+                          if p['x'] <= u < p['x']+p['w'] and p['y'] <= v < p['y']+p['d']
+                          for z in range(max(19,p['z']),p['z']+p['h'])]
+                self.assertEqual(sorted(column), [(22,'3022',47),(23,'4032a',47),(24,'14769',47)],
+                                 f'Oberlicht bei {(u,v)}')
 
     def test_foundation_bond(self):
         base=[p for p in self.parts if p['group']=='base']

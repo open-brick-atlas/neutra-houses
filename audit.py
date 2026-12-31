@@ -104,3 +104,39 @@ def check(parts, csv_text):
                 single_stud=sum(below[i] + above[i] == 1 for i in seen),
                 single_stud_below=sum(n == 1 for n in below.values()),
                 bridged_joints=bridged, coincident_joints=coincident)
+
+
+def lift_interface(fixed, roof, level, pads, clearance=1):
+    """Check a horizontal split after check() on the combined model.
+
+    The minimum z of the moving assembly defines the bottom of the swept
+    volume. Include the apertures in a conservative clearance envelope.
+    Studs intended to release at the interface are counted separately.
+    """
+    def footprint(p):
+        return {(x, y) for x in range(p['x'], p['x'] + p['w'])
+                       for y in range(p['y'], p['y'] + p['d'])}
+
+    if not roof or min(p['z'] for p in roof) != level:
+        raise ValueError('Falsche Trennebene')
+    projection = set().union(*(footprint(p) for p in roof))
+    envelope = {(x+dx, y+dy) for x, y in projection
+                for dx in range(-clearance, clearance+1)
+                for dy in range(-clearance, clearance+1)}
+    for p in fixed:
+        if p['z'] + p['h'] > level and footprint(p) & envelope:
+            raise ValueError(f'Hubweg blockiert oder Reserve unterschritten: {p}')
+
+    support = {xy: p for p in fixed if p['z'] + p['h'] == level for xy in footprint(p)}
+    plates = [footprint(p) for p in roof if p['z'] == level]
+    bearing = [len(cells & support.keys()) for cells in plates]
+    if min(bearing) < 2:
+        raise ValueError('Dachplatte mit weniger als zwei Auflagefeldern')
+    face = set().union(*plates)
+    engaged = {xy for xy in face if xy in support and support[xy]['top']}
+    if engaged != pads:
+        raise ValueError(f'Abweichende Haltepunkte: {sorted(engaged ^ pads)}')
+    return dict(level=level, clearance=clearance, studs=len(engaged),
+                bearing_cells=sum(bearing), min_bearing=min(bearing),
+                resting_only=sum(not cells & engaged for cells in plates),
+                lower_plates=len(plates))

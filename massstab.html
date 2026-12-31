@@ -5,7 +5,7 @@
 <title>Cytron House · Maßstabsstudie | Open Brick Atlas</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#193f39;--red:#a43f21;--line:#bdc9bc;--paper:#faf9f2}
+:root{--ink:#17282d;--red:#af3d20;--line:#bdc9bc;--paper:#f6f3e9}
 body{max-width:1220px;margin:auto;padding:0 5% 2rem;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif}
 header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 header{padding:22px 0;border-bottom:1px solid var(--ink)}
@@ -14,10 +14,10 @@ header svg{vertical-align:middle;margin-right:10px}
 small,.tag,th{font:12px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:.08em}
 .tag{color:var(--red);font-weight:bold}
 main{display:grid;grid-template-columns:37% 61%;gap:2%;align-items:center;padding:32px 0}
-h1,h2{font:normal clamp(40px,5.55vw,71px)/1.07 Georgia,serif;letter-spacing:-.048em;margin:10px 0}
+h1,h2{font:bold clamp(40px,5.55vw,71px)/1.07 Arial,sans-serif;letter-spacing:-.048em;margin:10px 0}
 h2{font-size:32px;margin:0}
 p{margin:0 0 20px;max-width:55ch}
-.author{font:italic 22px Georgia,serif;margin-bottom:28px}
+.author{font:italic 22px Arial,sans-serif;margin-bottom:28px}
 label{display:block;font-weight:bold}
 input,button{color:inherit;background:transparent;font:inherit;border:1px solid var(--line);border-radius:3px}
 input{width:5.5em;padding:3px 7px;font-size:23px;border-color:var(--ink)}
@@ -61,8 +61,8 @@ a:hover{color:var(--red)}
 }
 </style>
 <header>
-<b><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 9 16 2 30 9 16 16Z M2 9V23L16 30 30 23V9M16 16V30M2 16L16 23 30 16"/></svg>Open Brick Atlas</b>
-<a href="./">Zum 3D-Modell →</a>
+<b><svg width="37" height="32" viewBox="0 0 37 32" aria-hidden="true"><path fill="currentColor" d="M0 0H25V6H6V25H0ZM12 26H31V7H37V32H12Z"/><path fill="#b74122" d="M12 12H25V20H12Z"/></svg>Open Brick Atlas</b>
+<a href="./#modell">Zum 3D-Modell →</a>
 </header>
 <main>
 <div>
@@ -126,13 +126,13 @@ function draw(x,y,z){
     <path d="M${E}L${H}L${G} ${line(B,F)}"/>
     <path d="${ticks}" stroke-width="1"/>
   </g>
-  <g stroke="#a43f21" fill="none">
+  <g stroke="#af3d20" fill="none">
     <path d="M${A}l-24 41.57 M${B}l-24 41.57 M${B}l24 41.57 M${C}l24 41.57 M${C}h46 M${G}h46"/>
     <path d="${line(A,B)}" transform="translate(-16 27.71)"/>
     <path d="${line(B,C)}" transform="translate(16 27.71)"/>
     <path d="${line(C,G)}" transform="translate(33 0)"/>
   </g>
-  <g fill="#a43f21" text-anchor="middle" font-family="Arial" font-size="21">
+  <g fill="#af3d20" text-anchor="middle" font-family="Arial" font-size="21">
     <text transform="translate(${p(x/2,0)}) rotate(30)" y="61">${x} Noppen</text>
     <text transform="translate(${p(x,y/2)}) rotate(-30)" y="61">${y} Noppen</text>
     <text transform="translate(${p(x,y,.5)}) translate(70 0) rotate(-90)">${z} Platten</text>

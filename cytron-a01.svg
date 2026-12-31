@@ -186,22 +186,6 @@
 <rect x="227" y="119" width="4" height="32" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <rect x="227" y="151" width="4" height="24" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <rect x="227" y="175" width="4" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
-<rect x="107" y="163" width="16" height="4" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
-<line x1="107" y1="164.6" x2="123" y2="164.6" fill="none" stroke="#fcfbeb" stroke-width="0.22"/>
-<line x1="107" y1="165.4" x2="123" y2="165.4" fill="none" stroke="#fcfbeb" stroke-width="0.22"/>
-<line x1="107" y1="163" x2="107" y2="167" fill="none" stroke="#fcfbeb" stroke-width="0.5"/>
-<line x1="123" y1="163" x2="123" y2="167" fill="none" stroke="#fcfbeb" stroke-width="0.5"/>
-<rect x="123" y="163" width="16" height="4" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
-<line x1="123" y1="164.6" x2="139" y2="164.6" fill="none" stroke="#fcfbeb" stroke-width="0.22"/>
-<line x1="123" y1="165.4" x2="139" y2="165.4" fill="none" stroke="#fcfbeb" stroke-width="0.22"/>
-<line x1="123" y1="163" x2="123" y2="167" fill="none" stroke="#fcfbeb" stroke-width="0.5"/>
-<line x1="139" y1="163" x2="139" y2="167" fill="none" stroke="#fcfbeb" stroke-width="0.5"/>
-<rect x="139" y="163" width="16" height="4" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
-<line x1="139" y1="164.6" x2="155" y2="164.6" fill="none" stroke="#fcfbeb" stroke-width="0.22"/>
-<line x1="139" y1="165.4" x2="155" y2="165.4" fill="none" stroke="#fcfbeb" stroke-width="0.22"/>
-<line x1="139" y1="163" x2="139" y2="167" fill="none" stroke="#fcfbeb" stroke-width="0.5"/>
-<line x1="155" y1="163" x2="155" y2="167" fill="none" stroke="#fcfbeb" stroke-width="0.5"/>
-<rect x="155" y="163" width="8" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <rect x="171" y="163" width="4" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <rect x="175" y="155" width="4" height="24" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <rect x="179" y="151" width="24" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
@@ -224,6 +208,22 @@
 <rect x="111" y="127" width="4" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <rect x="111" y="143" width="4" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <rect x="111" y="131" width="4" height="12" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
+<rect x="131" y="163" width="32" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
+<rect x="107" y="163" width="24" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
+<line x1="107.8" y1="165" x2="114.2" y2="165" stroke-dasharray="2.6 1.2" fill="none" stroke="#113e64" stroke-width="0.4"/>
+<line x1="115.8" y1="165" x2="122.2" y2="165" stroke-dasharray="2.6 1.2" fill="none" stroke="#113e64" stroke-width="0.4"/>
+<line x1="123.8" y1="165" x2="130.2" y2="165" stroke-dasharray="2.6 1.2" fill="none" stroke="#113e64" stroke-width="0.4"/>
+<line x1="131.8" y1="165" x2="138.2" y2="165" stroke-dasharray="2.6 1.2" fill="none" stroke="#113e64" stroke-width="0.4"/>
+<line x1="139.8" y1="165" x2="146.2" y2="165" stroke-dasharray="2.6 1.2" fill="none" stroke="#113e64" stroke-width="0.4"/>
+<line x1="147.8" y1="165" x2="154.2" y2="165" stroke-dasharray="2.6 1.2" fill="none" stroke="#113e64" stroke-width="0.4"/>
+<line x1="155.8" y1="165" x2="162.2" y2="165" stroke-dasharray="2.6 1.2" fill="none" stroke="#113e64" stroke-width="0.4"/>
+<line x1="61" y1="95.8" x2="61" y2="102.2" stroke-dasharray="2.6 1.2" fill="none" stroke="#113e64" stroke-width="0.4"/>
+<line x1="61" y1="103.8" x2="61" y2="110.2" stroke-dasharray="2.6 1.2" fill="none" stroke="#113e64" stroke-width="0.4"/>
+<line x1="61" y1="111.8" x2="61" y2="118.2" stroke-dasharray="2.6 1.2" fill="none" stroke="#113e64" stroke-width="0.4"/>
+<line x1="61" y1="119.8" x2="61" y2="122.2" stroke-dasharray="2.6 1.2" fill="none" stroke="#113e64" stroke-width="0.4"/>
+<line x1="61" y1="127.8" x2="61" y2="134.2" stroke-dasharray="2.6 1.2" fill="none" stroke="#113e64" stroke-width="0.4"/>
+<line x1="61" y1="135.8" x2="61" y2="142.2" stroke-dasharray="2.6 1.2" fill="none" stroke="#113e64" stroke-width="0.4"/>
+<line x1="61" y1="143.8" x2="61" y2="146.2" stroke-dasharray="2.6 1.2" fill="none" stroke="#113e64" stroke-width="0.4"/>
 <rect x="67" y="59" width="20" height="24" fill="#2a587b" stroke="#cce2ed" stroke-width="0.3"/>
 <rect x="68.4" y="60.6" width="5.2" height="9.2" fill="none" stroke="#cce2ed" stroke-width="0.22"/>
 <rect x="68.4" y="72.2" width="5.2" height="9.2" fill="none" stroke="#cce2ed" stroke-width="0.22"/>
@@ -381,11 +381,12 @@
 <text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 107.05) rotate(0)">mit Küche und Carport im Norden. Die Terrasse</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 112.5) rotate(0)">liegt oben im Blatt, der Eingang unten.</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 117.95) rotate(0)">Norden zeigt wie auf Blatt 47 nach rechts.</text>
-<text font-family="Arial,Helvetica,sans-serif" font-size="3.25" fill="#fcfbeb" text-anchor="start" letter-spacing="0.15" font-weight="bold" transform="translate(294 131) rotate(0)">Leseschlüssel</text>
-<text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 137.6) rotate(0)">Vollton markiert geschnittene Wände und Einbauten.</text>
-<text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 143.05) rotate(0)">Doppellinien zeigen Glas, Striche den Dachrand.</text>
-<text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 148.5) rotate(0)">Möbel sind schematisch. HWR steht für Hauswirt-</text>
-<text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 153.95) rotate(0)">schaftsraum. Die Schnitte A und B folgen auf A–04.</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="3.25" fill="#fcfbeb" text-anchor="start" letter-spacing="0.15" font-weight="bold" transform="translate(294 129) rotate(0)">Leseschlüssel</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 135.6) rotate(0)">Vollton zeigt geschnittene Wände, Doppellinien Glas.</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 141.05) rotate(0)">Dunkle Striche im Vollton markieren Fenster über</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 146.5) rotate(0)">dem Schnitt. Hell gestrichelt ist der Dachrand.</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 151.95) rotate(0)">HWR steht für Hauswirtschaftsraum. Möbel sind</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 157.4) rotate(0)">schematisch. Die Schnitte A und B folgen auf A–04.</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="3.25" fill="#fcfbeb" text-anchor="start" letter-spacing="0.15" font-weight="bold" transform="translate(294 166) rotate(0)">Außenrahmen mit Carport</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 172.6) rotate(0)">Bauantrag  67 Fuß × 56 Fuß 5 Zoll.</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 178.05) rotate(0)">Gerastert  20,40 × 17,20 m ohne Dachüberstand.</text>

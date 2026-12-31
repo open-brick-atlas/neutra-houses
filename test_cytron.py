@@ -36,8 +36,9 @@ class House(unittest.TestCase):
         self.assertEqual(report['hanging'], self.doc['report']['modules']['interface']['resting_only'])
         # Re-evaluate these budgets explicitly for new design stages.
         self.assertLessEqual(report['single_stud'], 59)
-        self.assertLessEqual(report['coincident_joints'], 1084)
-        self.assertLessEqual(report['parts'], 1639)
+        self.assertLessEqual(report['coincident_joints'], 1083)
+        # +6 elements for the continuous, higher east band. See fassaden.md.
+        self.assertLessEqual(report['parts'], 1645)
 
     def test_omitted_inventory_line(self):
         rows = read('cytron.csv').splitlines()
@@ -71,7 +72,7 @@ class House(unittest.TestCase):
     def test_ldraw_panel_faces(self):
         # Local face normals in the official LDraw files are opposite.
         # The third matrix column maps local +Z into the plan's X,Y axes.
-        signs = {'59349': -1, '4215b': 1}
+        signs = {'59349': -1, '4215b': 1, '87552': 1}
         lines = [s.split() for s in read('cytron.ldr').splitlines() if s.startswith('1 ')]
         actual = []
         for p,t in zip(self.parts, lines, strict=True):
@@ -82,7 +83,7 @@ class House(unittest.TestCase):
         expected = [('59349',11,1,1,0), ('4215b',11,31,1,0)]
         for part, y, xs, direction in [
                 ('59349',0,[0,6],-1), ('59349',19,[12,18,24],-1),
-                ('4215b',19,[30,34,38],-1), ('4215b',30,[12,16,20],1),
+                ('4215b',19,[30,34,38],-1), ('87552',30,[12,14,16,18,20,22,24],1),
                 ('4215b',36,[0,4,8],1)]:
             expected.extend((part,x,y,0,direction) for x in xs)
         self.assertCountEqual(actual, expected)
@@ -108,7 +109,7 @@ class House(unittest.TestCase):
         wall = {(x,y):p for p in self.parts if p['z']<=15<p['z']+p['h']
                 for x,y in rect(p['x'],p['y'],p['w'],p['d'])}
         for x in range(12,42): self.assertEqual(wall[x,19]['color'],47)
-        for x in range(12,24): self.assertEqual(wall[x,30]['color'],47)
+        for x in range(12,26): self.assertEqual(wall[x,30]['color'],47)
         for x in range(30,42):
             for y in range(34,51): self.assertNotIn((x,y),wall)
         for y in (19,20): self.assertNotIn((11,y),wall)
@@ -141,7 +142,7 @@ class House(unittest.TestCase):
 
     def test_assets_and_views(self):
         html=read('index.html')
-        for v in ['garden','entry','plan','base','front']:
+        for v in ['garden','entry','plan','base','front','east']:
             self.assertIn(f'data-view="{v}"',html)
         for path in ['atlas.css','viewer.js','three.module.min.js','three-license.md',
                      'cytron.csv','cytron.ldr','cytron.json','massstab.html']:

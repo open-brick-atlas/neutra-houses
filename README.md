@@ -36,11 +36,22 @@ Die vier Blätter zeigen unsere Rekonstruktion im Modellraster. Die historischen
 
 Beim PDF-Druck **100 % / Tatsächliche Größe** wählen und die Kontrollstrecke von 100 mm nachmessen. Jedes Blatt enthält direkte Quellenlinks. Die Browseransicht skaliert auf die Bildschirmbreite.
 
+## Fensterhöhen im Fotovergleich
+
+[Fotostudie und Modell vergleichen](https://open-brick-atlas.github.io/neutra-houses/#fassaden) · [Messprotokoll mit Quellen](fassaden.md) · [Bildpunkte](fotopunkte.json)
+
+| Teil der Fassade | Brüstungsanteil im Foto | Modell | Rückrechnung bei 1 ∶ 50 |
+|---|---:|---:|---:|
+| [Wohnraum Ost](https://open-brick-atlas.github.io/neutra-houses/?ansicht=ost) | rund 53 % | 8 von 15 Lagen | 1,28 m |
+| [Küche West](https://open-brick-atlas.github.io/neutra-houses/?ansicht=west) | rund 41 % | 6 von 15 Lagen | 0,96 m |
+
+Die Brüstung am Eingang liegt im Modell jetzt zwei Plattenlagen höher. Das Fensterband reicht bis zur Tür. Sieben Paneele bilden die drei asymmetrisch geteilten Fensterfelder vereinfacht nach. Die Höhen beruhen auf einem Vergleich relativer Bildmaße mit dem angenommenen Wandraster. Die fünf Balkenköpfe im Westen bleiben gleichmäßig verteilt.
+
 ## Modell in 1 ∶ 50
 
 [3D-Modell öffnen](https://open-brick-atlas.github.io/neutra-houses/#modell) · [LDraw](cytron.ldr) · [Teileliste](cytron.csv) · [Maßstabsrechner](https://open-brick-atlas.github.io/neutra-houses/massstab.html)
 
-Die Ansicht zeigt die 1.639 Teile des [Modells](cytron.json). Ziehen dreht, Mausrad oder zwei Finger zoomen, Umschalt + Ziehen oder zwei Finger verschieben. Ein Klick zeigt Element und LDraw-Farbnummer. Für die Orientierung von Blatt 47 „Grundriss“ wählen. „Sockel“ zeigt die Plattenlage am Schieberegler.
+Die Ansicht zeigt die 1.645 Teile des [Modells](cytron.json). Ziehen dreht, Mausrad oder zwei Finger zoomen, Umschalt + Ziehen oder zwei Finger verschieben. Ein Klick zeigt Element und LDraw-Farbnummer. Für die Orientierung von Blatt 47 „Grundriss“ wählen. „Sockel“ zeigt die Plattenlage am Schieberegler.
 
 Die Breite und Länge des Baukörpers einschließlich Carport entsprechen gerastert 34,4 × 40,8 cm, die angesetzte Höhe bis zur Dachhaut 6,4 cm. Überstände, Schornstein und Gelände kommen hinzu. Der Sockel misst 44,8 × 57,6 cm. Der Maßstabsrechner verändert nur seinen separaten Maßrahmen.
 
@@ -48,7 +59,7 @@ Die Breite und Länge des Baukörpers einschließlich Carport entsprechen gerast
 
 Im [Dachhub](https://open-brick-atlas.github.io/neutra-houses/?ansicht=dach) lässt sich das Dach mit den Oberlichtern und dem Schornstein anheben. Die Balken bleiben am Haus. Die Ansicht [Auflager](https://open-brick-atlas.github.io/neutra-houses/?ansicht=auflager) markiert die sechs Halteplatten. Unter [Dach allein](https://open-brick-atlas.github.io/neutra-houses/?ansicht=dachbau) zeigt der Schieberegler in sechs Schritten, wie die beiden versetzt verlegten Plattenlagen, die Dachhaut und die Aufbauten zusammenkommen. Im Grundriss verschwinden auch die Träger, damit die Zimmer zu sehen sind.
 
-Das [LDraw-Modell mit Baugruppen](cytron.mpd) trennt [Haus und Garten mit 1.388 Teilen](cytron-haus.csv) vom [Dach mit 251 Teilen](cytron-dach.csv). Wer die beiden Listen verwendet, hat bereits die vollständige Stückliste. Die Schritte gruppieren Teile nach Höhe. Eine Erprobung am Tisch steht noch aus. Das [Maßprotokoll](cytron.md#dach-als-eigene-baugruppe) erläutert die Annahmen.
+Das [LDraw-Modell mit Baugruppen](cytron.mpd) trennt [Haus und Garten mit 1.394 Teilen](cytron-haus.csv) vom [Dach mit 251 Teilen](cytron-dach.csv). Wer die beiden Listen verwendet, hat bereits die vollständige Stückliste. Die Schritte gruppieren Teile nach Höhe. Eine Erprobung am Tisch steht noch aus. Das [Maßprotokoll](cytron.md#dach-als-eigene-baugruppe) erläutert die Annahmen.
 
 ## Planregister
 
@@ -77,7 +88,7 @@ python3 -m unittest -v
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-[Lokale Ansicht](http://127.0.0.1:8000/) öffnen. Nach einer Entwurfsänderung in [cytron.py](cytron.py) die Ausgaben mit `python3 cytron.py` neu erzeugen und erneut testen. Die Website liest die JSON-Datei unmittelbar. Die CSV zählt nach LDraw-Teil und -Farbe. Die LDR-Datei enthält alle Teile in Weltkoordinaten, die MPD-Datei zusätzlich die Aufteilung in Baugruppen und Schritte.
+[Lokale Ansicht](http://127.0.0.1:8000/) öffnen. Nach einer Entwurfsänderung in [cytron.py](cytron.py) die Teiledaten mit `python3 cytron.py`, den [Fassadenvergleich](fassaden.py) mit `python3 fassaden.py` und die Planmappe wie unten beschrieben neu erzeugen. Danach die Tests wiederholen. Die Website liest die JSON-Datei unmittelbar. Die CSV zählt nach LDraw-Teil und -Farbe. Die LDR-Datei enthält alle Teile in Weltkoordinaten, die MPD-Datei zusätzlich die Aufteilung in Baugruppen und Schritte.
 
 Die [Planerzeugung](plaene.py) liest die Teile aus `cytron.json` und verwendet für die Fassaden [ansichten.py](ansichten.py). `python3 plaene.py` schreibt die vier SVGs mit der Standardbibliothek. Für die PDF-Ausgabe mit identischen Zeichenbefehlen in einer virtuellen Umgebung ausführen.
 
@@ -96,6 +107,7 @@ Der vorhandene GitHub-Actions-Workflow startet bei Push, Pull Request und manuel
 - Vollständige Neuberechnung aller sechs Exportdateien, Rückvergleich jeder LDraw-Platzierung und unabhängiges Nachzählen der CSV. Ein Negativtest entfernt alle 1×8-Platten aus der Liste.
 - Sockel ohne deckungsgleiche Fugenabschnitte. Innerhalb jeder Baugruppe greift jedes Teil oberhalb der Grundlage auf mindestens eine Noppe darunter. Die Zahlen zu Teilen und Einzelkontakten sind Grenzen dieses Entwurfs und bei Änderungen zu begründen.
 - [Baugruppen](test_modules.py) mit unabhängigem Rückvergleich von MPD und LDR, Addition der Teillisten, Verbund des Dachkerns vor dem Belegen, Auflage und Freiraum beim Abheben. Die 20 ausschließlich auf Fliesen ruhenden Dachplatten werden separat gezählt.
+- [Fassaden](test_fassaden.py) mit relativen Bildmaßen, Sensitivität gegenüber der Punktwahl, Abgleich der Balkenachsen und vollständigem Materialprofil des Ost- und Westfensters.
 - [Zeichnungen](test_plaene.py) mit Neuberechnung aller vier SVGs, Schnittgeometrie, Fassaden, Kontrollstrecken, Quellenlinks und Abgleich des in der PDF hinterlegten SVG-Fingerabdrucks. Die CI benötigt dafür kein ReportLab.
 - [WebGL- und Canvas-Tests](test_viewer.py) in zwei Fenstergrößen mit Planwechsel, Lupe, tatsächlicher Pixelprobe, Dachschalter, Grundriss, Teileauswahl, Sockellagen, Dachhub, Haltepunkten und Dachaufbau. Die CI verlangt Chrome. Lokal ist alternativ Playwright mit `CHROME_HEADLESS_SHELL` nutzbar. Ohne Browser wird der lokale Webtest ausgewiesen und übersprungen.
 

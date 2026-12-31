@@ -56,3 +56,24 @@
   window.addEventListener('resize', () => { if (dialog.open) scale(zoom); });
  }
 })();
+
+// Identical drawing frames make changes visible without moving the page.
+{
+ const variants = document.querySelectorAll('#variants a');
+ const drawing = document.getElementById('elevationDrawing');
+ const captions = [
+  'Fotostudie mit drei schmalen und drei breiten Scheiben. Geschätzte Brüstungshöhe rund 53 Prozent.',
+  'Erster Entwurf mit Holzstreifen vor der Tür und sechs Plattenlagen Brüstung, entsprechend 40 Prozent.',
+  drawing.alt
+ ];
+ variants.forEach((tab,i) => {
+  tab.onclick = event => {
+   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+   event.preventDefault();
+   variants.forEach(item => item.removeAttribute('aria-current'));
+   tab.setAttribute('aria-current','true');
+   drawing.alt = captions[i];
+   drawing.src = tab.href;
+  };
+ });
+}

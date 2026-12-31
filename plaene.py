@@ -10,6 +10,7 @@ from hashlib import sha256
 import json
 import sys
 from ansichten import ansichten
+from cytron import FLOOR, GLASS
 
 ROOT=Path(__file__).parent
 BLUE={'ink':'#fcfbeb','soft':'#cce2ed','dim':'#88aec8','bg':'#113e64','shade':'#2a587b','none':'none'}
@@ -141,7 +142,7 @@ def plan(s,parts):
     for i in range(14,29,2):line(i,31,i,34,.13,'dim')
     roof=[(0,-3),(14,-3),(14,16),(44,16),(44,52),(28,52),(28,34),(14,34),(14,40),(0,40),(0,-3)]
     for p,q in zip(roof,roof[1:]):line(*p,*q,.26,'soft','2 1.4')
-    cut=11 # 7 plates above floor = 1.12 m
+    cut=FLOOR+7 # 1.12 m
     for p in parts:
         a,b,w,d=(p[k] for k in ('x','y','w','d'))
         if p['group']=='interior' and p['z']==4:
@@ -157,6 +158,12 @@ def plan(s,parts):
                 for v in (b,b+d):line(a,v,a+1,v,.5)
         else:
             box(a,b,w,d,'ink','ink',.07)
+    # Show the east window band and bathroom clerestories above the cut.
+    for p in parts:
+        if p['group']!='walls' or p['color']!=GLASS or p['z']<=cut:continue
+        a,b,w,d=(p[k] for k in ('x','y','w','d'))
+        if w>d:line(a+.2,b+.5,a+w-.2,b+.5,.4,'bg','2.6 1.2')
+        else:line(a+.5,b+.2,a+.5,b+d-.2,.4,'bg','2.6 1.2')
     # Furniture outlines and fittings are schematic. Blank door openings match the raster.
     box(2,4,5,6,'shade','soft',.3)
     for v in (4.4,7.3):box(2.35,v,1.3,2.3,'none','soft',.22)
@@ -211,11 +218,12 @@ def plan(s,parts):
        'mit Küche und Carport im Norden. Die Terrasse',
        'liegt oben im Blatt, der Eingang unten.',
        'Norden zeigt wie auf Blatt 47 nach rechts.']),
-      (131,'Leseschlüssel',[
-       'Vollton markiert geschnittene Wände und Einbauten.',
-       'Doppellinien zeigen Glas, Striche den Dachrand.',
-       'Möbel sind schematisch. HWR steht für Hauswirt-',
-       'schaftsraum. Die Schnitte A und B folgen auf A–04.']),
+      (129,'Leseschlüssel',[
+       'Vollton zeigt geschnittene Wände, Doppellinien Glas.',
+       'Dunkle Striche im Vollton markieren Fenster über',
+       'dem Schnitt. Hell gestrichelt ist der Dachrand.',
+       'HWR steht für Hauswirtschaftsraum. Möbel sind',
+       'schematisch. Die Schnitte A und B folgen auf A–04.']),
       (166,'Außenrahmen mit Carport',[
        'Bauantrag  67 Fuß × 56 Fuß 5 Zoll.',
        'Gerastert  20,40 × 17,20 m ohne Dachüberstand.'])
@@ -313,20 +321,20 @@ def elevations(s,parts):
     ansichten(s,parts)
     frame(s,[
       (95,'01    Westansicht',[
-       'Drei hohe Glasfelder öffnen den Wohnraum zur',
-       'Terrasse. Fünf Balkenköpfe treten vor den Dachrand.',
-       'Rechts liegen die Fenster des Schlafzimmers.',
-       'Beide Badoberlichter stehen in einer Sichtachse.']),
+       'Links liegt die Küche mit 0,96 m hoher Brüstung.',
+       'Zur Terrasse reicht das Glas bis zum Boden.',
+       'Fünf Balkenköpfe treten vor den Dachrand.',
+       'Rechts liegen die Fenster des Schlafzimmers.']),
       (131,'02    Ostansicht',[
-       'Der Zugang liegt zwischen dem Fensterband des',
-       'Wohnraums und dem offenen Carport. Hinter dem',
-       'Carport ist die Wand zur Hauswirtschaft sichtbar.',
-       'Norden liegt in dieser Ansicht rechts.']),
+       'Vom Atelier zum Wohnraum steigt die Brüstung',
+       'von 0,96 m auf 1,28 m. Das Fensterband reicht',
+       'bis zur Eingangstür. Seine sieben Felder folgen',
+       'der Teilung der Modellpaneele.']),
       (166,'Darstellung',[
-       'Parallelprojektion der vordersten Modellflächen.',
-       'Höhen über Fußboden. Bäume frei ergänzt.'])
+       'Höhen ab Fußboden im Modell. Bäume frei ergänzt.',
+       'Fotovergleich mit Bild 10 (West) und 11 (Ost).'])
     ],[('Stadt Los Angeles · Beschreibung, Bl. 3',DOSSIER+'3'),
-       ('Neutra Institute · Historische Ansichten',INSTITUTE),('Julius Shulman · Getty, Job 3679, 1964',GETTY)])
+       ('Neutra Institute · Galerie, Bilder 10 und 11',INSTITUTE),('Julius Shulman · Getty, Job 3679, 1964',GETTY)])
 
 
 def section_parts(parts,cut,start,end):
@@ -343,7 +351,7 @@ def sections(s,parts):
                                            ('B',4.5,9,29,233,'SCHLAFZIMMER  /  BÄDER  /  ATELIER')]:
         x0=147-4*(end-start)
         X=lambda u:x0+8*(u-start)
-        Z=lambda k:ground-3.2*(k-4)
+        Z=lambda k:ground-3.2*(k-FLOOR)
         s.text(22,ground-81,f'{tag} – {tag}',4.5,bold=True,space=.3)
         s.text(270,ground-81,title,3.1,'end',mono=True,space=.21)
         s.line(22,ground-78,270,ground-78,.19,'dim')
@@ -355,11 +363,17 @@ def sections(s,parts):
             w=(b-a)*8
             top=Z(p['z']+p['h'])
             h=p['h']*3.2
-            if p['color']==47:
+            if p['color']==GLASS:
                 s.rect(X(a),top,w,h,'bg','soft',.24)
                 if h>8:
                     for side in (-.6,.6):s.line(X(a)+w/2+side,top,X(a)+w/2+side,top+h,.32)
-                    for d in (0,2):s.line(X(a)+1.7,top+24+d,X(a)+6.3,top+17+d,.16,'dim')
+                    for d in (-1,1):s.line(X(a)+1.7,top+h/2+3.5+d,X(a)+6.3,top+h/2-3.5+d,.16,'dim')
+                    if tag=='A' and p['z']>FLOOR:
+                        z=p['z']
+                        level=f'+{(z-FLOOR)*.16:.2f}'.replace('.',',')
+                        s.line(X(b)+1,Z(z),245,Z(z),.19,'soft')
+                        s.poly([(217,Z(z)-2.3),(221,Z(z)-2.3),(219,Z(z))],'soft','none')
+                        s.text(225,Z(z)-1.2,level,3.1,mono=True)
                 else:
                     for j in range(1,int(w/2)):s.line(X(a)+j*2-1,top+h,X(a)+j*2,top,.18,'soft')
             elif p['group']=='interior':
@@ -384,7 +398,7 @@ def sections(s,parts):
         else:
             for u,label in [(16,'Bad 1'),(23,'Bad 2')]:
                 s.text(X(u),ground-26,label,3.75,'middle',bold=True)
-                s.text(X(u),ground-64,'Oberlicht',3.3,'middle',c='soft')
+                s.text(X(u),ground-73,'Oberlicht',3.3,'middle',c='soft')
                 for t in (u-1,u+1):
                     s.line(X(t),ground-61,X(t),ground-31,.15,'dim','1.5 1.3')
             for u,v,label in [(13,20,'2,80'),(20,26,'2,40')]:
@@ -397,8 +411,8 @@ def sections(s,parts):
       (95,'A    Vom Garten zum Eingang',[
        'Die Schnittlinie verläuft zwischen zwei Trägern.',
        'Westen liegt links. Hinter der hohen Verglasung',
-       'stehen Tisch und Sofa. Auf der Eingangsseite',
-       'setzt das Fensterband oberhalb der Brüstung an.']),
+       'stehen Tisch und Sofa. Über dem Sofa beginnt',
+       'das östliche Fensterband in 1,28 m Höhe.']),
       (131,'B    Licht von oben',[
        'Die Schnittebene trifft beide Oberlichter. Unter',
        'den transparenten Platten bleibt das Raster frei.',

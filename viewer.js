@@ -173,7 +173,7 @@ function world(context,canvas){
 // Same geometry and controls in browsers without WebGL2. Use the orthographic
 // camera and draw only exposed faces, in approximate painter's order.
 function software(canvas){
- const ctx=canvas.getContext('2d'),proj=(x,z,y)=>projection(new T.Vector3(x,z,y));
+ const ctx=canvas.getContext('2d',{willReadFrequently:true}),proj=(x,z,y)=>projection(new T.Vector3(x,z,y));
  let hits=[],selected;
  const shades=new Map();
  function shade(c,m){
@@ -183,29 +183,90 @@ function software(canvas){
  }
  pick=(x,y)=>hits.slice().reverse().find(([p,path])=>ctx.isPointInPath(path,x,y))?.[0];
  point=p=>selected=p;
+ // Never draw a side through a coplanar neighbour. Emit faces from the lowest
+ // level upwards, with every exposed cap above the sides of the same course.
+ let signature='',layers;
+ function rebuild(k){
+   signature=k;layers=[];
+   const active=parts.filter(visible),occ=new Map();
+   const index=(x,y,z)=>((z*96+y+10)*64+x+8);
+   for(const p of active)for(let i=0;i<p.w;i++)for(let j=0;j<p.d;j++)
+     for(let z=p.z;z<p.z+p.h;z++)occ.set(index(p.x+i,p.y+j,z),p);
+   const clear=(x,y,z)=>{
+     const q=occ.get(index(x,y,z));
+     return !q||q.color===47||round(q);
+   };
+   for(const p of active){
+     const {x,y,z,w,d,h}=p,top=z+h,cap=[],sides=[];
+     for(let i=0;i<w;i++)for(let j=0;j<d;j++)
+       if(clear(x+i,y+j,top))cap.push([x+i+.5,y+j+.5]);
+     if(!round(p))for(const dx of [-1,1]){
+       for(const vertical of [false,true]){
+         const len=vertical?d:w,side=vertical?x+(dx>0?w:0):y+(dx>0?d:0);
+         // Compress adjacent visible cells to a single face.
+         let start=-1;
+         for(let u=0;u<=len;u++){
+           const v=side+(dx<0?-1:0);
+           const free=u<len&&Array.from({length:h},(_,j)=>j).some(j=>
+             vertical?clear(v,y+u,z+j):clear(x+u,v,z+j));
+           if(free&&start<0)start=u;
+           if(!free&&start>=0){
+             const edge=t=>vertical?[side,y+t]:[x+t,side];
+             sides.push({a:edge(start),b:edge(u),vertical,dx});start=-1;
+           }
+         }
+       }
+     }
+     if(sides.length||cap.length||round(p))(layers[top]??=[]).push({p,cap,sides});
+   }
+ }
  display=()=>{
    ctx.clearRect(0,0,W,H);hits=[];
+   const k=[view,enabled('roof'),enabled('plants'),enabled('inside'),$('#layer').value].join();
+   if(signature!==k)rebuild(k);
    const dir=camera.position.clone().sub(new T.Vector3(cx,cz,cy)).normalize();
    const depth=p=>dir.x*(p.x+p.w*.5)+dir.z*(p.y+p.d*.5)+dir.y*(p.z+p.h/2)*.4;
-   const a=parts.filter(visible).sort((a,b)=>a.z-b.z||depth(a)-depth(b));
-   for(const p of a){
-     const x=p.x,y=p.y,z=p.z*.4,w=p.w,d=p.d,h=p.h*.4,c=colors[p.color];
-     const X=x+(dir.x>0?w:0),Y=y+(dir.z>0?d:0);
-     const face=(ps,k)=>{
-       const path=new Path2D();ps.forEach(v=>path.lineTo(...proj(...v)));path.closePath();
-       ctx.fillStyle=shade(c,k);ctx.fill(path);ctx.lineWidth=selected===p?2:.55;
-       ctx.strokeStyle=selected===p?'#fa6b1b':'#1f37264d';ctx.stroke(path);hits.push([p,path]);
-     };
-     if(el<1.56){
-       face([[X,z,y],[X,z,y+d],[X,z+h,y+d],[X,z+h,y]],.56);
-       face([[x,z,Y],[x+w,z,Y],[x+w,z+h,Y],[x,z+h,Y]],.75);
+   const fill=(p,path,paint)=>{
+     ctx.fillStyle=paint;ctx.fill(path);ctx.lineWidth=selected===p?2:view==='base'?1:.52;
+     ctx.strokeStyle=selected===p?'#fa6b1b':view==='base'?(p.z===2?'#203332':'#ddbf83'):'#233a344d';
+     ctx.stroke(path);hits.push([p,path]);
+   };
+   const polygon=points=>{
+     const path=new Path2D();points.forEach(v=>path.lineTo(...proj(...v)));path.closePath();return path;
+   };
+   const disc=(u,v,r)=>{const a=new Path2D();a.ellipse(u,v,r,r*Math.sin(el),0,0,Math.PI*2);return a};
+   for(const course of layers){
+     if(!course)continue;
+     course.sort((a,b)=>depth(a.p)-depth(b.p));
+     if(el<1.56)for(const {p,sides} of course){
+       const {x,y,w,d}=p,z=p.z*.4,t=z+p.h*.4,c=colors[p.color];
+       if(round(p)){
+         const [u,v]=proj(x+w/2,t,y+d/2),r=w*px*.49,rh=Math.sin(el)*r,L=p.h*.4*px*Math.cos(el);
+         const path=new Path2D();path.ellipse(u,v+L,r,rh,0,0,Math.PI);
+         path.ellipse(u,v,r,rh,0,Math.PI,2*Math.PI);path.closePath();
+         const grad=ctx.createLinearGradient(u-r,v,u+r,v);
+         grad.addColorStop(0,shade(c,.52));grad.addColorStop(.7,shade(c,.86));grad.addColorStop(1,shade(c,.59));
+         fill(p,path,grad);
+       }else for(const {a,b,vertical,dx} of sides){
+         if(dx*(vertical?dir.x:dir.z)<=0)continue;
+         const path=polygon([[a[0],z,a[1]],[b[0],z,b[1]],[b[0],t,b[1]],[a[0],t,a[1]]]);
+         ctx.globalAlpha=p.color===47 ? .64 : 1;
+         fill(p,path,shade(c,vertical ? .56 : .78));ctx.globalAlpha=1;
+       }
      }
-     face([[x,z+h,y],[x+w,z+h,y],[x+w,z+h,y+d],[x,z+h,y+d]],1.03);
-     if(p.top&&p.z>=3&&px>4){
-       ctx.fillStyle=shade(c,1.15);
-       for(let i=0;i<w;i++)for(let j=0;j<d;j++){
-         const [u,v]=proj(x+i+.5,z+h+.16,y+j+.5);
-         ctx.beginPath();ctx.ellipse(u,v,.28*px,.28*px*Math.sin(el),0,0,7);ctx.fill();ctx.stroke();
+     for(const {p,cap} of course){
+       const {x,y,w,d}=p,t=(p.z+p.h)*.4,c=colors[p.color];
+       if(!cap.length)continue;
+       const path=round(p)?disc(...proj(x+w/2,t,y+d/2),px*w*.49):
+         polygon([[x,t,y],[x+w,t,y],[x+w,t,y+d],[x,t,y+d]]);
+       fill(p,path,shade(c,1.04));
+       if(p.top&&px>4){
+         for(const [i,j] of cap){
+           const [u,v]=proj(i,t+.15,j),r=px*.282;
+           ctx.fillStyle=shade(c,.78);ctx.fill(disc(u,v+px*.125*Math.cos(el),r));
+           ctx.fillStyle=shade(c,1.12);const top=disc(u,v,r);
+           ctx.fill(top);ctx.strokeStyle='#30463938';ctx.lineWidth=.46;ctx.stroke(top);
+         }
        }
      }
    }
@@ -318,17 +379,25 @@ function wire(){
 }
 function selftest(){
  const assert=(cond,key)=>{if(!cond)throw Error(key)};
- assert(renderer&&renderer.info.render.triangles>1000,'Geometrie');
+ const cpu=params.has('canvas');
+ assert(cpu?state.renderer==='canvas':renderer&&renderer.info.render.triangles>1000,'Geometrie');
  assert(W>200&&H>200&&document.body.scrollWidth<=innerWidth+2,'Layout');
- const gl=renderer.getContext(),buffer=new Uint8Array(4*gl.drawingBufferWidth*gl.drawingBufferHeight);
- gl.readPixels(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,gl.RGBA,gl.UNSIGNED_BYTE,buffer);
+ let buffer;
+ if(cpu){
+   buffer=$('canvas').getContext('2d').getImageData(0,0,W,H).data;
+ }else{
+   const gl=renderer.getContext();
+   buffer=new Uint8Array(4*gl.drawingBufferWidth*gl.drawingBufferHeight);
+   gl.readPixels(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,gl.RGBA,gl.UNSIGNED_BYTE,buffer);
+   assert(gl.getError()===gl.NO_ERROR,'WebGL');
+ }
  let n=0;
  for(let i=3;i<buffer.length;i+=40)if(buffer[i]>200)n++;
- assert(n>buffer.length/1200&&gl.getError()===gl.NO_ERROR,'Leere Darstellung');
+ assert(n>buffer.length/1200,'Leere Darstellung');
  $('#roof').click();assert(!enabled('roof')&&parts.filter(visible).length<parts.length,'Dach');
  $('[data-view=plan]').click();assert(!$('#tags').hidden&&pick(W/2,H/2),'Grundriss');
  $('[data-view=base]').click();assert(parts.filter(visible).every(p=>p.group==='base'),'Sockel');
- $('#layer').value=1;refresh();assert(parts.filter(visible).every(p=>p.z===0),'Lage');
+ $('#layer').value=1;$('#layer').dispatchEvent(new Event('input'));assert(parts.filter(visible).every(p=>p.z===0),'Lage');
  preset('garden');state.test='passed';
 }
 async function start(){

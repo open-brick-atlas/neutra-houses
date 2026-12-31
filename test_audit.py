@@ -1,6 +1,6 @@
 import unittest
 
-from audit import check
+from audit import check, lift_interface
 
 
 HEADER = "id,color,count\n"
@@ -67,6 +67,32 @@ class AuditTest(unittest.TestCase):
                          TWO.replace("count", "qty"), TWO.rstrip()+",x\n"):
             with self.subTest(csv_text=csv_text), self.assertRaises(ValueError):
                 check([plate(0, 0), plate(0, 1)], csv_text)
+
+
+class LiftTest(unittest.TestCase):
+    def setUp(self):
+        self.fixed = [plate(0, 0), plate(1, 0, top=False)]
+        self.roof = [plate(0, 1, id='3023', w=2)]
+        self.pads = {(0, 0)}
+
+    def test_hubweg_und_randabstand(self):
+        # Hindernis über dem Dach, direkt daneben, diagonal und außer Reichweite.
+        for x,y in [(0,0), (2,0), (2,1)]:
+            with self.subTest(x=x,y=y), self.assertRaisesRegex(ValueError, "Hubweg"):
+                lift_interface(self.fixed+[plate(x, 3, y=y)], self.roof, 1, self.pads)
+        report = lift_interface(self.fixed+[plate(3, 3)], self.roof, 1, self.pads)
+        self.assertEqual((report['studs'], report['bearing_cells']), (1, 2))
+
+    def test_falsche_trennebene_und_zu_wenig_auflage(self):
+        with self.assertRaisesRegex(ValueError, "Trennebene"):
+            lift_interface(self.fixed, self.roof, 2, self.pads)
+        with self.assertRaisesRegex(ValueError, "Auflagefelder"):
+            lift_interface(self.fixed[:1], self.roof, 1, self.pads)
+
+    def test_fehlende_zusaetzliche_und_versetzte_haltepunkte(self):
+        for pads in [set(), {(0,0),(1,0)}, {(1,0)}]:
+            with self.subTest(pads=pads), self.assertRaisesRegex(ValueError, "Haltepunkte"):
+                lift_interface(self.fixed, self.roof, 1, pads)
 
 
 if __name__ == "__main__":

@@ -1,17 +1,61 @@
 # Richard Neutra · Wohnhäuser in Kalifornien
 
-[Cytron House in 3D öffnen](https://open-brick-atlas.github.io/neutra-houses/) · [Grundlagen](cytron.md) · [LDraw](cytron.ldr) · [Teileliste](cytron.csv) · [Maßstabsrechner](https://open-brick-atlas.github.io/neutra-houses/massstab.html) · [CI](https://github.com/open-brick-atlas/neutra-houses/actions)
+[Projektseite](https://open-brick-atlas.github.io/neutra-houses/) · [Planmappe](https://open-brick-atlas.github.io/neutra-houses/#plaene) · [3D-Modell](https://open-brick-atlas.github.io/neutra-houses/#modell) · [Maßprotokoll](cytron.md) · [Quellen](https://open-brick-atlas.github.io/neutra-houses/#quellen) · [CI](https://github.com/open-brick-atlas/neutra-houses/actions)
 
-**Studie 01 · Cytron House, 1961.** Ein S-förmiges Wohnhaus, an dem sich die Fensterachsen, der Dachrand und der Übergang vom Wohnraum zur Terrasse im Maßstab 1 ∶ 50 untersuchen lassen. Die Ansicht zeigt die 1.646 Teile des [Modells](cytron.json). Ziehen dreht, Mausrad oder zwei Finger zoomen, Umschalt + Ziehen oder zwei Finger verschieben. Ein Klick zeigt Element und LDraw-Farbnummer. Für die Orientierung von Blatt 47 „Grundriss“ wählen. „Sockel“ zeigt die Plattenlage am Schieberegler.
+## Studie 01 · Cytron House, 1961
+
+![Gartenperspektive des Cytron House mit den beiden versetzten Flügeln, der Terrasse und der verglasten Ecke](perspektive.webp)
+
+*Blick von Nordwesten. [Eigene perspektivische Studie](perspektive.svg) von Open Brick Atlas nach der Modellgeometrie. Pflanzen, Mobiliar und feine Fassadendetails sind freie Ergänzungen.*
+
+Ein Weg über den Bach führt zur Platane am Eingang. Zwei versetzte Flügel fassen den Wohnraum, der sich nach Westen zur Terrasse öffnet. Küche und Carport liegen im Norden, Schlafzimmer, Bäder und Atelier im Süden. Der [Familienbericht im Denkmaldossier](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=35) beschreibt die Nutzung des zweiten Schlafzimmers als Atelier von Matilda Cytron. Die [Aufnahmen von Julius Shulman](https://www.getty.edu/research/collections/component/10TYB6) sind im Getty Research Institute als Job 3679 (1964) verzeichnet.
+
+| Merkmal | Befund | Quelle |
+|---|---|---|
+| Entwurf | Richard J. Neutra. Die Familie erwähnt auch Dion Neutras Mitarbeit. | [Stadt Los Angeles](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=3) · [Familienbericht](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=35) |
+| Bauherrschaft | Leo und Matilda Cytron | [Denkmaldossier](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=3) |
+| Lage | 2249 North Benedict Canyon Drive, Beverly Crest, Los Angeles, Kalifornien. Beverly Hills ist die Postanschrift. | [Lage und Postort](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=34) · [Neutra Institute](https://neutra.org/project/mr-and-mrs-leo-cytron-house/) |
+| Datierung | Bauantrag 1960, Nutzungsgenehmigung vom 17. Oktober 1961 | [Bauantrag WLA 34726](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=54) · [Certificate of Occupancy](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=56) |
+| Typus | Eingeschossiges Wohnhaus, S-förmiger Grundriss, Flachdach und offener Carport | [Beschreibung](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=3) · [Gesamtplan](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=47) |
+| Außenmaße im Bauantrag | 67′ × 56′ 5″, Höhe 10′ 6″. Gerundet 20,42 × 17,20 × 3,20 m | [Feld 10](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=54) |
+| Flächenvergleich | Registereintrag „Building 1“ mit 1.480 ft² ≈ 137,50 m². Modell ohne Carport 137,28 m². Der Bauantrag nennt zusätzlich 2.500 ft² mit unklarer Abgrenzung. | [Gebäuderegister](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=79) · [Bauantrag](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=54) · [Auswertung](cytron.md) |
+| Denkmalschutz | Historic-Cultural Monument Nr. 1148 der Stadt Los Angeles seit 4. Oktober 2017 | [Denkmalliste](https://planning.lacity.gov/odocument/24f6fce7-f73d-4bca-87bc-c77ed3fc5d4f/Historical%20Cultural%20Monuments%20List.pdf#page=21) |
+
+## Eigene Planmappe
+
+[**Alle vier Blätter als A3-PDF**](https://open-brick-atlas.github.io/neutra-houses/Cytron-House-Plaene-A3.pdf) · [PDF im Repository](Cytron-House-Plaene-A3.pdf) · [Interaktive Lupe](https://open-brick-atlas.github.io/neutra-houses/#plaene)
+
+Die vier Blätter zeigen unsere Rekonstruktion im Modellraster. Die historischen Zeichnungen im [Denkmaldossier CHC-2017-1692-HCM](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=47) dienen als Quellen. Detailausschnitte zeigen den [Schlaftrakt](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=48) und [Wohnraum mit Küche](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=49). Seitenzahlen zählen ab dem PDF-Deckblatt. Wir leiten die Maße, Ansichten und Schnitte aus der Modellgeometrie ab. Die Blätter enthalten schematische Ergänzungen und eignen sich für den Modellbau. Für ein Bestandsaufmaß fehlen verifizierte Detailmaße.
+
+| Blatt als SVG | Inhalt | Druckmaßstab auf A3 quer |
+|---|---|---|
+| [A–01](cytron-a01.svg) | Grundriss, Räume, Maße, Schnittlinien. Norden rechts wie auf [Seite 47](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=47) | 1 ∶ 100 |
+| [A–02](cytron-a02.svg) | Dach, Oberlichter, Garten und Zugang im Modellausschnitt | 1 ∶ 100 |
+| [A–03](cytron-a03.svg) | West- und Ostansicht mit Höhen ab Fußboden | 1 ∶ 100 |
+| [A–04](cytron-a04.svg) | Schnitte durch Wohnraum und Bäder | 1 ∶ 50 |
+
+Beim PDF-Druck **100 % / Tatsächliche Größe** wählen und die Kontrollstrecke von 100 mm nachmessen. Jedes Blatt enthält direkte Quellenlinks. Die Browseransicht skaliert auf die Bildschirmbreite.
+
+## Modell in 1 ∶ 50
+
+[3D-Modell öffnen](https://open-brick-atlas.github.io/neutra-houses/#modell) · [LDraw](cytron.ldr) · [Teileliste](cytron.csv) · [Maßstabsrechner](https://open-brick-atlas.github.io/neutra-houses/massstab.html)
+
+Die Ansicht zeigt die 1.639 Teile des [Modells](cytron.json). Ziehen dreht, Mausrad oder zwei Finger zoomen, Umschalt + Ziehen oder zwei Finger verschieben. Ein Klick zeigt Element und LDraw-Farbnummer. Für die Orientierung von Blatt 47 „Grundriss“ wählen. „Sockel“ zeigt die Plattenlage am Schieberegler.
 
 Die Breite und Länge des Baukörpers einschließlich Carport entsprechen gerastert 34,4 × 40,8 cm, die angesetzte Höhe bis zur Dachhaut 6,4 cm. Überstände, Schornstein und Gelände kommen hinzu. Der Sockel misst 44,8 × 57,6 cm. Der Maßstabsrechner verändert nur seinen separaten Maßrahmen.
+
+## Das Dach untersuchen
+
+Im [Dachhub](https://open-brick-atlas.github.io/neutra-houses/?ansicht=dach) lässt sich das Dach mit den Oberlichtern und dem Schornstein anheben. Die Balken bleiben am Haus. Die Ansicht [Auflager](https://open-brick-atlas.github.io/neutra-houses/?ansicht=auflager) markiert die sechs Halteplatten. Unter [Dach allein](https://open-brick-atlas.github.io/neutra-houses/?ansicht=dachbau) zeigt der Schieberegler in sechs Schritten, wie die beiden versetzt verlegten Plattenlagen, die Dachhaut und die Aufbauten zusammenkommen. Im Grundriss verschwinden auch die Träger, damit die Zimmer zu sehen sind.
+
+Das [LDraw-Modell mit Baugruppen](cytron.mpd) trennt [Haus und Garten mit 1.388 Teilen](cytron-haus.csv) vom [Dach mit 251 Teilen](cytron-dach.csv). Wer die beiden Listen verwendet, hat bereits die vollständige Stückliste. Die Schritte gruppieren Teile nach Höhe. Eine Erprobung am Tisch steht noch aus. Das [Maßprotokoll](cytron.md#dach-als-eigene-baugruppe) erläutert die Annahmen.
 
 ## Planregister
 
 | Haus | Urheber der untersuchten Bauphase | Stand | Was bereits überprüfbar ist |
 |---|---|---|---|
 | [Connell](connell.md) · Pebble Beach | Richard J. Neutra | Fertigstellung 1958 | Zwei Geschosse, Dachplan, Tragwerk und vier Ansichten in fünf Planabbildungen. |
-| [Cytron](cytron.md) · Los Angeles | Richard J. Neutra | Fertigstellung 1961 | Erste 3D-Studie mit gerastertem Grundriss, Einrichtung und Garten. |
+| [Cytron](cytron.md) · Los Angeles | Richard J. Neutra | Fertigstellung 1961 | 3D-Studie mit gerastertem Grundriss, Einrichtung, Garten und separatem Dach. |
 | [VDL II](vdl-ii.md) · Los Angeles | Richard und Dion Neutra | Wiederaufbau 1966 | Grundrisse, Ansichten, perspektivische Schnitte und das Entwurfsraster. |
 
 Die [Richard and Dion Neutra Papers der UCLA](https://www.library.ucla.edu/collections/explore/neutra-richard-and-dion-papers/) und das [Archivverzeichnis des Neutra Institute](https://neutra.org/resources/) helfen bei der Suche nach weiteren Blättern.
@@ -33,14 +77,26 @@ python3 -m unittest -v
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-[Lokale Ansicht](http://127.0.0.1:8000/) öffnen. Nach einer Entwurfsänderung in [cytron.py](cytron.py) die Ausgaben mit `python3 cytron.py` neu erzeugen und erneut testen. Die Website liest die JSON-Datei unmittelbar. Die CSV zählt nach LDraw-Teil und -Farbe. Das LDraw-Modell ist eine zusammenhängende Baugruppe ohne Bauschritte.
+[Lokale Ansicht](http://127.0.0.1:8000/) öffnen. Nach einer Entwurfsänderung in [cytron.py](cytron.py) die Ausgaben mit `python3 cytron.py` neu erzeugen und erneut testen. Die Website liest die JSON-Datei unmittelbar. Die CSV zählt nach LDraw-Teil und -Farbe. Die LDR-Datei enthält alle Teile in Weltkoordinaten, die MPD-Datei zusätzlich die Aufteilung in Baugruppen und Schritte.
+
+Die [Planerzeugung](plaene.py) liest die Teile aus `cytron.json` und verwendet für die Fassaden [ansichten.py](ansichten.py). `python3 plaene.py` schreibt die vier SVGs mit der Standardbibliothek. Für die PDF-Ausgabe mit identischen Zeichenbefehlen in einer virtuellen Umgebung ausführen.
+
+```sh
+python3 -m pip install reportlab==4.4.10
+python3 plaene.py --pdf
+python3 -m unittest -v
+```
+
+Die Perspektive ist eine separate Illustration. Bei Änderungen des Modells sind Blickwinkel, Planbeschriftungen, Hilfslinien und Möblierung redaktionell zu prüfen.
 
 Der vorhandene GitHub-Actions-Workflow startet bei Push, Pull Request und manuell alle `test_*.py`. Die Tests prüfen unter anderem die folgenden Punkte.
 
 - [Maßstab](test_raster.py) und [Planbezug](test_cytron.py) einschließlich S-Form, Geschosshöhe, Fensterbändern, freier Einfahrt und drei Oberlichtern.
 - [Geometrie und Verbund](test_audit.py) einschließlich Prüffällen mit Kollision, Luftspalt, glatter Fliese, unverbundener Fundamentinsel und fehlerhafter Teileliste.
-- Vollständige Neuberechnung aller drei Exportdateien, Rückvergleich jeder LDraw-Platzierung und unabhängiges Nachzählen der CSV. Ein Negativtest entfernt alle 1×8-Platten aus der Liste.
-- Sockel ohne deckungsgleiche Fugenabschnitte. Kein Teil oberhalb der ersten Lage ohne Kontakt von unten. Die Zahlen zu Teilen und Einzelkontakten sind Grenzen dieses Entwurfs und bei Änderungen zu begründen.
-- [WebGL- und Canvas-Tests](test_viewer.py) in zwei Fenstergrößen mit tatsächlicher Pixelprobe, Dachschalter, Grundriss, Teileauswahl und Sockellagen. Die CI verlangt Chrome. Lokal ist alternativ Playwright mit `CHROME_HEADLESS_SHELL` nutzbar. Ohne Browser wird der lokale Webtest ausgewiesen und übersprungen.
+- Vollständige Neuberechnung aller sechs Exportdateien, Rückvergleich jeder LDraw-Platzierung und unabhängiges Nachzählen der CSV. Ein Negativtest entfernt alle 1×8-Platten aus der Liste.
+- Sockel ohne deckungsgleiche Fugenabschnitte. Innerhalb jeder Baugruppe greift jedes Teil oberhalb der Grundlage auf mindestens eine Noppe darunter. Die Zahlen zu Teilen und Einzelkontakten sind Grenzen dieses Entwurfs und bei Änderungen zu begründen.
+- [Baugruppen](test_modules.py) mit unabhängigem Rückvergleich von MPD und LDR, Addition der Teillisten, Verbund des Dachkerns vor dem Belegen, Auflage und Freiraum beim Abheben. Die 20 ausschließlich auf Fliesen ruhenden Dachplatten werden separat gezählt.
+- [Zeichnungen](test_plaene.py) mit Neuberechnung aller vier SVGs, Schnittgeometrie, Fassaden, Kontrollstrecken, Quellenlinks und Abgleich des in der PDF hinterlegten SVG-Fingerabdrucks. Die CI benötigt dafür kein ReportLab.
+- [WebGL- und Canvas-Tests](test_viewer.py) in zwei Fenstergrößen mit Planwechsel, Lupe, tatsächlicher Pixelprobe, Dachschalter, Grundriss, Teileauswahl, Sockellagen, Dachhub, Haltepunkten und Dachaufbau. Die CI verlangt Chrome. Lokal ist alternativ Playwright mit `CHROME_HEADLESS_SHELL` nutzbar. Ohne Browser wird der lokale Webtest ausgewiesen und übersprungen.
 
 Die [Auswertung](cytron.json) steht im Feld `report`. Die Prüfungen erkennen Fehler in der digitalen Konstruktion. Aussagen zu Klemmkraft, Durchbiegung, Farblieferbarkeit und Montagefolge erfordern zusätzliche Nachweise. Die Liste ist keine Bestellfreigabe. Die historischen Zeichnungen und Fotografien verbleiben bei den jeweiligen Sammlungen.

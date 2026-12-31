@@ -1,0 +1,58 @@
+// The links also open each individual sheet without JavaScript.
+(()=>{
+ const choices = document.querySelectorAll('#sheets a');
+ const byId = id => document.getElementById(id);
+ const dialog = byId('lightbox'), preview = byId('sheet'), image = byId('largeSheet');
+ const pane = dialog.querySelector('.scroll');
+ const descriptions = [
+  'Räume, Schnittlinien und Außenmaße mit Norden rechts',
+  'Dachflächen, drei Oberlichter, Schornstein und Weg vom Bach',
+  'Garten- und Eingangsseite mit Höhen über dem Fußboden',
+  'Schnitte durch den Wohnraum und die beiden Bäder mit Oberlichtern'
+ ];
+ choices.forEach((choice, index) => {
+  choice.onclick = event => {
+   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+   event.preventDefault();
+   choices.forEach(item => item.removeAttribute('aria-current'));
+   choice.setAttribute('aria-current', 'true');
+   const name = choice.firstElementChild.textContent+' · '+choice.querySelector("b").textContent;
+   byId('sheetName').textContent = name;
+   preview.alt = name+' · '+descriptions[index];
+   byId('openSheet').href = byId('svgFile').href = preview.src = choice.href;
+  };
+ });
+ let zoom = 1;
+ function scale(next) {
+  const x = (pane.scrollLeft + pane.clientWidth / 2) / Math.max(1, pane.scrollWidth);
+  const y = (pane.scrollTop + pane.clientHeight / 2) / Math.max(1, pane.scrollHeight);
+  zoom = Math.max(1, Math.min(8, next));
+  image.width = Math.round(Math.min(pane.clientWidth, pane.clientHeight * 420/297) * zoom);
+  image.style.marginTop = Math.max(0, (pane.clientHeight - image.width * 297/420)/2)+'px';
+  pane.scrollLeft = x * pane.scrollWidth - pane.clientWidth / 2;
+  pane.scrollTop = y * pane.scrollHeight - pane.clientHeight / 2;
+  byId('larger').disabled = zoom === 8;
+  byId('smaller').disabled = zoom === 1;
+ }
+ function open(event) {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  image.src = preview.src;
+  image.alt = preview.alt;
+  byId('boxTitle').textContent = byId('sheetName').textContent;
+  dialog.showModal();
+  scale(1);
+  if (pane.clientWidth < 750) {
+   scale(2);
+   pane.scrollLeft = 0;
+  }
+ }
+ if (dialog.showModal) {
+  byId('enlarge').hidden = false;
+  byId('openSheet').onclick = byId('enlarge').onclick = open;
+  byId('closeBox').onclick = () => dialog.close();
+  byId('larger').onclick = () => scale(zoom * Math.SQRT2);
+  byId('smaller').onclick = () => scale(zoom / Math.SQRT2);
+  window.addEventListener('resize', () => { if (dialog.open) scale(zoom); });
+ }
+})();

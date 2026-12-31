@@ -3,26 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f9f8f3">
-<title>Cytron House · Richard Neutra in 1:50 | Open Brick Atlas</title>
+<meta name="theme-color" content="#f6f3e9">
+<title>Cytron House, 1961 · Richard J. Neutra | Open Brick Atlas</title>
+<meta name="description" content="Eine Studie zum Cytron House in Los Angeles mit vier eigenen Planzeichnungen, Quellen und einem interaktiven Modell aus LEGO® Steinen im Maßstab 1:50.">
 <link rel="stylesheet" href="atlas.css">
 </head>
-<body>
+<body id="anfang">
 <header>
- <a href="./" class="brand"><svg width="30" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 9 16 2 30 9 16 16Z M2 9V23L16 30 30 23V9M16 16V30M2 16L16 23 30 16"/></svg>Open Brick Atlas</a>
- <nav><a href="#pruefung">Modellprüfung</a><a href="massstab.html">Maßstabsrechner</a><a href="https://github.com/open-brick-atlas/neutra-houses">GitHub ↗</a></nav>
+ <a href="./" class="brand"><svg width="37" height="32" viewBox="0 0 37 32" aria-hidden="true"><path fill="currentColor" d="M0 0H25V6H6V25H0ZM12 26H31V7H37V32H12Z"/><path fill="#b74122" d="M12 12H25V20H12Z"/></svg>Open Brick Atlas</a>
+ <nav aria-label="Projekt">
+  <a href="#haus">Haus</a><a href="#plaene">Pläne</a><a href="#modell">3D-Modell</a><a href="#quellen">Quellen</a>
+ </nav>
+ <a class="git" href="https://github.com/open-brick-atlas/neutra-houses">GitHub<span aria-hidden="true" class="arrow">↑</span></a>
 </header>
 <main>
  <div class="intro">
-  <div><div class="label">Kalifornien &nbsp; / &nbsp; Los Angeles &nbsp; / &nbsp; 1961</div>
+  <div><div class="label">Kalifornische Wohnhäuser &nbsp; / &nbsp; Studie 01</div>
   <h1>Cytron House</h1></div>
-  <div class="byline">Richard J. Neutra <span>Modellstudie 01 &nbsp; · &nbsp; 1 ∶ 50</span></div>
+  <div class="byline"><b>Richard J. Neutra</b><span>Los Angeles, Kalifornien</span></div>
+  <span class="year">1961</span>
  </div>
+ <figure class="garden">
+  <img src="perspektive.webp" alt="Blick von der Gartenseite auf zwei versetzte, weit auskragende Dachflächen, die verglaste Ecke und die Terrasse zwischen den Flügeln." width="1560" height="705">
+  <figcaption>
+   <span><b>Abb. 01</b>Gartenseite von Nordwesten &nbsp;·&nbsp; Eigene Zeichnung</span>
+   <div><a href="#plaene">Planmappe ↓</a><a href="#modell">Modell 1 : 50 ↓</a></div>
+  </figcaption>
+ </figure>
+ <section id="haus" class="pair section">
+  <div>
+   <div class="label">01 &nbsp; / &nbsp; Das Haus</div>
+   <h2>Wohnen zwischen zwei Gärten</h2>
+   <p>Über eine Holzbrücke gelangt man vom Bach zur Platane vor dem Eingang. Dort knickt der Weg ab. Durch den Wohnraum fällt der Blick schon in den zweiten Garten. Im Westen öffnet sich die Glasfront zur Terrasse.&nbsp;<a class="ref" href="#q1">[1]</a>&nbsp;<a class="ref" href="#q2">[2]</a></p>
+   <p>Zwei versetzte Flügel geben dem Haus seine S-Form. Im Norden liegen Küche und Carport. Im Süden, jenseits der beiden Bäder, richtete Matilda Cytron im zweiten Schlafzimmer ihr Atelier ein. Die Familie berichtet auch von Dion Neutras Mitarbeit am Entwurf.&nbsp;<a class="ref" href="#q1">[1]</a></p>
+  </div>
+  <div>
+   <dl class="facts">
+    <div><dt>Entwurf</dt><dd>Richard J. Neutra&nbsp;<a class="ref" href="#q1">[1]</a></dd></div>
+    <div><dt>Bauherrschaft</dt><dd>Leo und Matilda Cytron&nbsp;<a class="ref" href="#q1">[1]</a></dd></div>
+    <div><dt>Ort</dt><dd>2249 North Benedict Canyon Drive<br>Beverly Crest, Los Angeles&nbsp;<a class="ref" href="#q1">[1]</a></dd></div>
+    <div><dt>Bauzeit</dt><dd>Bauantrag 1960 · Fertigstellung 1961&nbsp;<a class="ref" href="#q3">[3]</a></dd></div>
+    <div><dt>Gebäudefläche</dt><dd>1.480 ft² ≈ 137,50 m²&nbsp;<a class="ref" href="#q3">[3]</a></dd></div>
+    <div><dt>Denkmal</dt><dd>Los Angeles Nr. 1148 · seit 2017&nbsp;<a class="ref" href="#q4">[4]</a></dd></div>
+   </dl>
+   <p class="fine">Das Neutra Institute nennt den Postort Beverly Hills. Die Stadt ordnet das Grundstück dem Stadtteil Beverly Crest in Los Angeles zu.&nbsp;<a class="ref" href="#q1">[1]</a>&nbsp;<a class="ref" href="#q2">[2]</a></p>
+  </div>
+ </section>
+ <section id="plaene" class="section">
+  <div class="label">02 &nbsp; / &nbsp; Zeichnungen</div>
+  <h2>Planmappe</h2>
+  <div class="folio">
+   <div class="register">
+    <p>Vier eigene Zeichnungen nach unserem Modell. Die Maße folgen dem Noppenraster. Als Vorlagen dienen die historischen Pläne.&nbsp;<a class="ref" href="#q1">[1]</a></p>
+    <nav id="sheets" aria-label="Planblatt auswählen">
+     <a href="cytron-a01.svg" aria-current="true"><span>A–01</span><b>Grundriss</b><small>1 : 100</small></a>
+     <a href="cytron-a02.svg"><span>A–02</span><b>Dach und Garten</b><small>1 : 100</small></a>
+     <a href="cytron-a03.svg"><span>A–03</span><b>West- und Ostansicht</b><small>1 : 100</small></a>
+     <a href="cytron-a04.svg"><span>A–04</span><b>Schnitte A und B</b><small>1 : 50</small></a>
+    </nav>
+    <a class="download" href="Cytron-House-Plaene-A3.pdf" download>Alle vier Blätter als PDF <span>↓</span></a>
+    <p class="fine">A3 quer bei 100 % drucken. Die Kontrollstrecke auf jedem Blatt misst 100 mm.</p>
+   </div>
+   <figure class="preview">
+    <a id="openSheet" href="cytron-a01.svg" aria-label="Planblatt vergrößern"><img id="sheet" width="420" height="297" src="cytron-a01.svg" alt="A–01 · Grundriss mit Räumen, Schnittlinien und Außenmaßen"></a>
+    <figcaption><span id="sheetName" aria-live="polite">A–01 · Grundriss</span><div><button id="enlarge" hidden>Vergrößern ⤢</button><a id="svgFile" href="cytron-a01.svg" download>SVG ↓</a></div></figcaption>
+   </figure>
+  </div>
+  <dialog id="lightbox" aria-labelledby="boxTitle">
+   <div class="bar"><strong id="boxTitle"></strong><button id="smaller" aria-label="Plan verkleinern">−</button><button id="larger" aria-label="Plan vergrößern">+</button><button id="closeBox" aria-label="Schließen" autofocus>×</button></div>
+   <div class="scroll" tabindex="0"><img id="largeSheet" alt=""></div>
+  </dialog>
+ </section>
+ <section id="modell" class="section">
+ <div class="label">03 &nbsp; / &nbsp; LEGO® Architekturstudie</div>
+ <div class="modelhead"><h2>Modell 1 : 50</h2><a href="massstab.html">Maßstabsrechner<span aria-hidden="true" class="arrow">↑</span></a></div>
  <section id="stage" aria-label="Interaktives Modell">
   <div id="viewport" tabindex="0" role="application" aria-label="Haus drehen mit Pfeiltasten oder Ziehen, zoomen mit Plus und Minus, Startansicht mit Pos1."></div>
   <div id="status" role="status">Die Steine werden geladen …</div>
   <div class="tool views" aria-label="Ansicht wählen">
-   <button data-view="garden" aria-pressed="true">Garten</button><button data-view="entry">Eingang</button><button data-view="plan">Grundriss</button><button data-view="front">Westfassade</button><button data-view="base">Sockel</button>
+   <button data-view="garden" aria-pressed="true">Garten</button><button data-view="entry">Eingang</button><button data-view="plan">Grundriss</button><button data-view="front">Westfassade</button><button data-view="base">Sockel</button><button data-view="lift">Dachhub</button>
   </div>
   <div class="tool zoom">
    <button id="plus" aria-label="Vergrößern" title="Vergrößern">+</button>
@@ -35,27 +94,73 @@
   <div id="measure"><span></span>2 m</div>
   <div class="compass"><svg width="36" height="36" viewBox="-20 -20 40 40"><circle r="19" fill="#faf9f2cc" stroke="#69847c"/><g id="north"><path d="M0 -16L5 0L-5 0Z" fill="#b44321"/><path d="M0 16L5 0H-5Z" fill="#193f39"/></g></svg><span>Nord</span></div>
   <div class="tool options"><button id="roof" aria-pressed="true">Dach</button><button id="plants" aria-pressed="true">Pflanzen</button><button id="inside" aria-pressed="true">Einrichtung</button></div>
+  <svg id="guides" aria-hidden="true" hidden></svg>
+  <div id="assembly" hidden>
+   <div class="modes" role="group" aria-label="Dach untersuchen">
+    <button data-mode="lift">Anheben</button><button data-mode="pads">Auflager</button><button data-mode="deck">Dach allein</button>
+   </div>
+   <div id="heightControl"><label for="height">Hub <output id="mm"></output></label><input id="height" type="range" min="0" max="72" value="60"></div>
+   <div id="stepControl" hidden><label for="step"><output id="course"></output></label><input id="step" type="range" min="1" value="1" aria-label="Bauschritt des Dachs"></div>
+   <div id="anchors" hidden></div>
+  </div>
   <div id="levels" hidden><label for="layer">Sockel bis Lage <output id="layerText">3</output></label> <input type="range" min="1" max="3" value="3" id="layer"></div>
  </section>
  <div class="legend"><span id="count" aria-live="polite"></span><span>Ziehen zum Drehen · Zwei Finger zum Zoomen und Verschieben · Stein antippen für Details</span></div>
+ <section class="study" aria-labelledby="studyTitle">
+  <div>
+   <div class="label">Konstruktion &nbsp; / &nbsp; Dach</div>
+   <h2 id="studyTitle">Das Dach abheben</h2>
+   <p>Die Balken bleiben auf den Wänden. Sechs Platten mit je zwei Noppen verbinden sie mit dem Dach. Dazwischen liegt es auf glatten Fliesen auf. Zwei transparente Platten greifen an jedem Oberlicht über den Rand der Öffnung.</p>
+   <div class="links"><button class="link" data-study="lift">Dach anheben</button><button class="link" data-study="pads">Haltepunkte zeigen</button><button class="link" data-study="deck">Dach aufbauen</button></div>
+  </div>
+  <div>
+   <dl id="modules"></dl>
+   <p id="joint"></p>
+   <div class="links"><a href="cytron.mpd" download>LDraw mit Bauschritten ↓</a><a href="cytron-haus.csv" download>Haus &amp; Garten ↓</a><a href="cytron-dach.csv" download>Dach ↓</a></div>
+  </div>
+ </section>
  <div class="notes">
   <article>
-   <div class="label">01 &nbsp; / &nbsp; Architektur</div>
-   <h2>Wohnen zwischen zwei Gärten</h2>
-   <p>Vom Bach führt eine Holzbrücke zur Platane am Eingang. Hinter der Glasfront öffnet sich der Wohnraum zur Terrasse im Westen. Das Atelier und die beiden Bäder liegen im Südflügel, Küche und offener Carport im Norden.</p>
-   <p>Der <button id="showPlan" class="link">Grundriss</button> folgt der Orientierung von Blatt 47. Norden liegt rechts. Wände, Öffnungen und Einbauten sind auf ganze Noppen gerundet. Die Höhe der Fenster, die Dachüberstände, Farben und Bepflanzung sind Annäherungen.</p>
-   <p class="links"><a href="https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=47">Originalzeichnung ↗</a> <a href="https://neutra.org/project/mr-and-mrs-leo-cytron-house/">Shulman-Fotos ↗</a> <a href="https://github.com/open-brick-atlas/neutra-houses/blob/main/cytron.md">Maßprotokoll ↗</a></p>
+   <div class="label">Maße &nbsp; / &nbsp; Vergleich</div>
+   <h2>Was das Raster verändert</h2>
+   <p>Eine Noppe steht für 40 cm, eine Plattenlage für 16 cm am Haus. So werden aus den 67 Fuß und 56 Fuß 5 Zoll im Bauantrag 51 × 43 Noppen mit Carport. Im <button id="showPlan" class="link">Grundriss</button> zeigt Norden wie auf der Vorlage nach rechts.&nbsp;<a class="ref" href="#q1">[1]</a>&nbsp;<a class="ref" href="#q3">[3]</a></p>
+   <p>Ohne Carport ergeben 858 Rasterfelder 137,28 m². Der Registereintrag für Gebäude 1 nennt 137,50 m². Die Nähe beider Werte stützt den Gesamtmaßstab. Einzelne Fenster und Wände können beim Runden um mehrere Zentimeter wandern.&nbsp;<a class="ref" href="#q3">[3]</a></p>
+   <p class="links"><a href="https://github.com/open-brick-atlas/neutra-houses/blob/main/cytron.md">Maßprotokoll<span aria-hidden="true" class="arrow">↑</span></a><a href="massstab.html">Maße nachrechnen<span aria-hidden="true" class="arrow">↑</span></a></p>
   </article>
   <article id="pruefung">
-   <div class="label">02 &nbsp; / &nbsp; Modellprüfung</div>
+   <div class="label">Konstruktion &nbsp; / &nbsp; Prüfung</div>
    <h2>Vom Plan zum Stein</h2>
    <dl id="metrics"></dl>
    <p id="method"></p>
    <p>Die automatische Prüfung zählt Noppenkontakte im Raster. Klemmkräfte, Durchbiegung, die Lieferbarkeit der Farben und der Aufbau am Tisch bleiben offen. Die Teileliste dient der Entwurfsprüfung.</p>
-   <p class="links"><a href="cytron.ldr" download>LDraw ↓</a> <a href="cytron.csv" download>Teileliste ↓</a> <a href="cytron.json" download>Modell &amp; Bericht ↓</a> <a href="https://github.com/open-brick-atlas/neutra-houses/actions">CI-Läufe ↗</a></p>
+   <p class="links"><a href="cytron.ldr" download>LDraw ↓</a> <a href="cytron.csv" download>Gesamtliste ↓</a> <a href="cytron.json" download>Modell &amp; Bericht ↓</a> <a href="https://github.com/open-brick-atlas/neutra-houses/actions">CI-Läufe<span aria-hidden="true" class="arrow">↑</span></a></p>
   </article>
  </div>
+ </section>
+ <section id="quellen" class="section">
+  <div class="label">04 &nbsp; / &nbsp; Nachweise</div>
+  <h2>Quellen und Bildnachweis</h2>
+  <div class="pair">
+   <ol class="sources">
+    <li id="q1"><b>Stadt Los Angeles · Cytron House, 2017</b>
+     <p>Denkmaldossier CHC-2017-1692-HCM. Seiten ab PDF-Deckblatt.</p>
+     <div class="links"><a href="https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=3">Beschreibung S. 3</a><a href="https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=34">Familienbericht S. 34–35</a><a href="https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=47">Gesamtplan S. 47</a><a href="https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=48">Südflügel S. 48</a><a href="https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=49">Wohntrakt S. 49</a></div></li>
+    <li id="q2"><b>Neutra Institute</b><p><a href="https://neutra.org/project/mr-and-mrs-leo-cytron-house/">Mr. and Mrs. Leo Cytron House</a> · Lage, Wegführung und historische Ansichten.</p></li>
+    <li id="q3"><b>Stadt Los Angeles · Bauunterlagen im Dossier</b>
+     <div class="links"><a href="https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=54">Bauantrag S. 54</a><a href="https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=56">Nutzungsgenehmigung S. 56</a><a href="https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=79">Gebäuderegister S. 79</a></div></li>
+    <li id="q4"><b>Los Angeles City Planning</b><p><a href="https://planning.lacity.gov/odocument/24f6fce7-f73d-4bca-87bc-c77ed3fc5d4f/Historical%20Cultural%20Monuments%20List.pdf#page=21">Historic-Cultural Monuments</a> · Eintrag 1148, 4. Oktober 2017.</p></li>
+    <li id="q5"><b>Getty Research Institute</b><p><a href="https://www.getty.edu/research/collections/component/10TYB6">Julius Shulman, Job 3679</a> · Fotografien des Cytron House, 1964.</p></li>
+   </ol>
+   <div class="credit">
+    <h3>Zeichnungen von Open Brick Atlas</h3>
+    <p>Die Gartenperspektive interpretiert die Baukörper unseres Modells. Pflanzen, Möbel und Fassadendetails sind frei ergänzt. Zum Vergleich dienen die Aufnahmen von Julius Shulman.&nbsp;<a class="ref" href="#q2">[2]</a>&nbsp;<a class="ref" href="#q5">[5]</a></p>
+    <p>Die Blätter A–01 bis A–04 zeigen unsere Rekonstruktion des Hauses von 1961. Für Ansichten und Schnitte leiten wir die Höhen aus dem Modell ab. Die Zeichnungen dienen dem Modellbau. Für ein Bestandsaufmaß fehlen verifizierte Detailmaße.</p>
+    <div class="links"><a href="perspektive.svg" download>Gartenperspektive als SVG ↓</a><a href="https://github.com/open-brick-atlas/neutra-houses/blob/main/plaene.py">Zeichnungscode<span aria-hidden="true" class="arrow">↑</span></a></div>
+   </div>
+  </div>
+ </section>
 </main>
-<footer><span>Open Brick Atlas &nbsp; / &nbsp; Richard Neutra</span><span>Unabhängige Modellstudie aus LEGO® Steinen</span></footer>
+<footer><span>Open Brick Atlas &nbsp; / &nbsp; Unabhängige Modellstudie &nbsp; · &nbsp; 2026</span><a href="#anfang">Nach oben ↑</a></footer>
+<script src="plaene.js"></script>
 <script type="module" src="viewer.js"></script>
 </body></html>

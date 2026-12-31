@@ -2,9 +2,9 @@
 
 **Richard J. Neutra · Los Angeles, Kalifornien · 1961**
 
-Das [Neutra Institute](https://neutra.org/project/mr-and-mrs-leo-cytron-house/) beschreibt den Weg über einen Bach und die Beziehung zu den alten Bäumen. Zum Charakter des Hauses gehören die gestaffelten Baukörper, die offenen Ecken unter dem Flachdach und die Übergänge vom Wohnraum zur Terrasse. Für das erste Modell ist die Bauphase von 1961 vorgesehen.
+Das [Neutra Institute](https://neutra.org/project/mr-and-mrs-leo-cytron-house/) beschreibt den Weg über einen Bach und die Beziehung zu den alten Bäumen. Zum Charakter des Hauses gehören die gestaffelten Baukörper, die offenen Ecken unter dem Flachdach und die Übergänge vom Wohnraum zur Terrasse. Das Modell bezieht sich auf die Bauphase von 1961.
 
-[Interaktives Modell](https://open-brick-atlas.github.io/neutra-houses/) · [Teilgeometrie](cytron.py) · [Prüfregeln](test_cytron.py)
+[Steckbrief](README.md) · [Eigenzeichnungen als A3-PDF](Cytron-House-Plaene-A3.pdf) · [Interaktives Modell](https://open-brick-atlas.github.io/neutra-houses/#modell) · [Teilgeometrie](cytron.py) · [Prüfregeln](test_cytron.py)
 
 ## Auswertung der Quellen
 
@@ -20,8 +20,10 @@ Das Denkmaldossier der Stadt Los Angeles vom Juli 2017 zeigt Reproduktionen mit 
 | [50–52](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=50) | Beschriftete Wiedergaben derselben Pläne | Zuordnung der Ausschnitte prüfen |
 | [54](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=54) | Bauantrag von 1960, Feld 10 | Gesamtmaße als Prüfwerte |
 | [55](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=55) | Lageskizze | Lage auf dem Grundstück abgleichen |
+| [56](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=56) | Nutzungsgenehmigung vom 17. Oktober 1961 | Zeitliche Einordnung |
+| [79](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=79) | Gebäuderegister | Plausibilitätsprüfung der überbauten Fläche |
 
-Die [Kurzbeschreibung der Stadt](https://planning.lacity.org/StaffRpt/CHC/2017/5-18-2017/6_CytronHouse_2249%20N%20Benedict%20Canyon%20Drive.pdf#page=2) nennt einen eingeschossigen S-förmigen Grundriss und einen angebauten Carport. Der Übersichtsplan verwendet die Bezeichnung Garage. Die Beschreibung der Familie und die [historische Aufnahme](https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-1-1024x838.jpg) stützen den offenen Carport. Die Wand zum Weg bleibt geschlossen.
+Die [Kurzbeschreibung der Stadt](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=3) nennt einen eingeschossigen S-förmigen Grundriss und einen angebauten Carport. Der Übersichtsplan verwendet die Bezeichnung Garage. Die Beschreibung der Familie und die [historische Aufnahme](https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-1-1024x838.jpg) stützen den offenen Carport. Die Wand zum Weg bleibt geschlossen.
 
 ## Maßstabsprobe 1 ∶ 50
 
@@ -57,7 +59,36 @@ Bei einer Anzeige der Seite mit 816 Pixeln Breite lag der gemessene Rahmen bei e
 
 - Die [Westansicht von Julius Shulman](https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-10.jpg) zeigt fünf vorstehende Balkenköpfe, die hohe Brüstung am Nordende, bodentiefe Verglasung, den Schornstein und die beiden runden Dachlichter über den Bädern. Die Farbtöne sind angenähert. Die im Foto dunklere Dachfläche über dem Südflügel ist im Modell dunkelgrau.
 - Die [Eingangsansicht](https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-8.jpg) und die Beschreibung von Sally Cytron Gati im städtischen Dossier bestimmen Brücke, Platane, Holzbrüstungen und Einbauten. Die Lage des Bachbetts, die Kronenform und der Geländeausschnitt sind frei vereinfacht.
-- Die obere Wandkante bei 15 Platten, zwei Lagen Träger und drei Dachlagen sind eine Aufteilung der angenommenen Gesamthöhe von 20 Platten. Oberlichter und der sechs Platten höhere Kamin sowie der Sockel zählen separat. Die Grenzen der Glasfelder folgen den verfügbaren Rasterbreiten. Türen, Beschläge, Haustechnik und schmale Profile sind vereinfacht. Der Viewer zeigt die transparente Hülle der Paneele und die Außenformen der Teile ohne innere Klemmgeometrie. Das Dach lässt sich digital ausblenden. Eine separate abnehmbare Baugruppe ist noch nicht erprobt.
+- Die obere Wandkante bei 15 Platten, zwei Lagen Träger und drei Dachlagen sind eine Aufteilung der angenommenen Gesamthöhe von 20 Platten. Oberlichter und der sechs Platten höhere Kamin sowie der Sockel zählen separat. Die Grenzen der Glasfelder folgen den verfügbaren Rasterbreiten. Türen, Beschläge, Haustechnik und schmale Profile sind vereinfacht. Der Viewer zeigt die transparente Hülle der Paneele und die Außenformen der Teile ohne innere Klemmgeometrie. Das Dach ist eine eigene digitale Baugruppe. Die Lösbarkeit am realen Modell bleibt zu erproben.
+
+### Orientierung der Glasflächen
+
+Die Scheiben sollen in der äußeren Wandebene liegen. Die LDraw-Formen [59349](https://library.ldraw.org/library/official/parts/59349.dat) und [4215b](https://library.ldraw.org/parts/8319) haben entgegengesetzte lokale Vorderseiten bei Z = −10 bzw. +10 LDraw-Einheiten. Gegenüber [308bcf2](https://github.com/open-brick-atlas/neutra-houses/commit/308bcf2572059ac4aa7d9e62a0621b52ceb0c711) sind zehn Drehungen im Export korrigiert. Der [Fassadentest](test_cytron.py) prüft alle 16 Außenrichtungen direkt an den Transformationsmatrizen. Die Canvas-Ansicht vereinfacht die Paneele zu transparenten Quadern.
+
+## Dach als eigene Baugruppe
+
+Der [Dachhub](https://open-brick-atlas.github.io/neutra-houses/?ansicht=dach) zeigt einen Konstruktionsvorschlag für das Modell. Die Trennebene liegt bei z = 21 über dem Sockel, also 17 Platten über dem Fußboden. Damit bleiben die Höhe bis zur Dachhaut und die Außenkanten des Hauses unverändert. Der Querträger des Carports liegt jetzt direkt auf der Wandscheibe und der äußeren Stütze.
+
+**Oberlichter.** Im ersten Entwurf war jedes Oberlicht nur über den darunterliegenden Balken mit dem Rest des Modells verbunden. Beim rechnerischen Abheben fehlte 12 Teilen der Verbund. Die drei Öffnungen liegen nun je eine Noppe weiter südlich bei (3, 15), (3, 22) und (36, 23). Das ist eine Entscheidung zugunsten eines freien Lichtwegs im Raster. Jede Öffnung lässt in der unteren Dachlage 2 × 2 Felder frei. Zwei transparente 2×2-Platten in der zweiten Lage greifen jeweils eine Reihe weit auf den Rand. Darüber liegen eine durchsichtige runde Platte und eine runde Fliese. Ein Test verfolgt die zwölf senkrechten Rasterspalten ab der Oberkante der Wände. Damit ist die tatsächliche Lichtdurchlässigkeit der Kunststoffteile noch offen.
+
+**Auflage.** Sechs weiße 1×2-Platten verbinden die beiden Baugruppen über zwölf Noppen. Die übrigen Kontaktflächen sind glatt. Alle 26 unteren Dachplatten liegen auf mindestens zwei Rasterfeldern auf. Von den 419 Auflagefeldern entfallen 407 auf Fliesen. Die 20 Platten ohne Noppenverbindung nach unten sind durch die nächste Lage im Dach befestigt. Darum meldet der Gesamtbericht für `hanging` den Wert 20. Innerhalb beider Baugruppen ist der Wert jeweils null, gemessen oberhalb ihrer jeweiligen untersten Lage.
+
+**Freiraum.** Die ursprüngliche Krone am Eingang versperrte den senkrechten Hub. Der Stamm steht nun bei (20, 40), und zwei Seitenäste sind schmaler gebaut. Die Prüfung erweitert die Projektion des gesamten Dachmoduls in alle Richtungen um eine Noppe und schließt darin jedes feste Teil aus, das über die Trennebene ragt. Der Test umfasst auch den Raum über den Oberlichtern. Er gilt für gerades Anheben im Raster, ohne Neigung und Verformung.
+
+### Aufbau im Modell
+
+Die [MPD-Datei](cytron.mpd) enthält zwei Untermodelle mit jeweils eigenem Nullniveau. Das Dach wird zur Montage um −168 LDraw-Einheiten in Y verschoben. Die [Tests](test_modules.py) vergleichen Teil für Teil mit dem flachen [LDR-Export](cytron.ldr). Die Schritte fassen gleiche Unterkanten zusammen. Insbesondere die großen Flächen können beim Bauen weiter unterteilt werden.
+
+| Schritt im [Dachmodell](https://open-brick-atlas.github.io/neutra-houses/?ansicht=dachbau) | Hinzu kommen | Neu | Gesamt |
+|---|---|---:|---:|
+| 1 | Untere Plattenlage mit drei Aussparungen | 26 | 26 |
+| 2 | Querverbund und transparente Platten | 36 | 62 |
+| 3 | Deckfliesen, runde Platten und Schornsteinfuß | 183 | 245 |
+| 4 | Runde Abdeckungen der Oberlichter | 3 | 248 |
+| 5 | Oberer Stein des Schornsteins | 1 | 249 |
+| 6 | Schornsteinabdeckung | 2 | 251 |
+
+Schon nach Schritt 2 hängen die Platten im Kontaktgraphen zusammen. Die erste Lage braucht bis dahin eine ebene Unterlage. Für den Probebau zuerst die Verbindung an einer 1×2-Halteplatte auf einem kurzen Träger mit benachbarten Fliesen untersuchen. Beim späteren Abheben des ganzen Dachs sind vor allem das Durchbiegen über dem Carport und das Mitlösen der Halteplatten zu beobachten.
 
 ## Sockel und mechanische Grenzen
 
@@ -68,4 +99,4 @@ Der Sockel enthält 56 × 72 Felder je Lage. Der Vergleich variiert nur den Vers
 | Unversetzt | 103 | 472 | 848 |
 | Versetzt | 116 | 1.448 | 0 |
 
-Gezählt werden Nachbarpaare mit Noppenkontakt auf beiden Seiten einer Fuge der unteren Lage. Eine darüberliegende Platte kann beide Noppen verbinden. Die Zahl der möglichen Abschnitte hängt selbst vom Verlegemuster ab. Die Null gilt nur für die zwei Schichtübergänge des Sockels. Im Modell insgesamt bleiben 1.215 deckungsgleiche Abschnitte. 60 Teile haben nur einen einzigen Noppenkontakt. Der nächste physische Versuch sollte die freie Carportecke, die Glasfront und die schmalen Dachüberstände prüfen. Vor einer Bestellung müssen insbesondere die Farbkombinationen und die exakten Varianten der transparenten Elemente kontrolliert werden.
+Gezählt werden Nachbarpaare mit Noppenkontakt auf beiden Seiten einer Fuge der unteren Lage. Eine darüberliegende Platte kann beide Noppen verbinden. Die Zahl der möglichen Abschnitte hängt selbst vom Verlegemuster ab. Die Null gilt nur für die zwei Schichtübergänge des Sockels. Im Modell insgesamt bleiben 1.084 deckungsgleiche Abschnitte. 59 Teile haben nur einen einzigen Noppenkontakt. Der frühere Entwurf hatte 1.215 deckungsgleiche Abschnitte. Mit der neuen glatten Trennebene entfallen auch mögliche Kontakte. Aus diesem Rückgang allein lässt sich keine höhere Steifigkeit ableiten. Der nächste physische Versuch sollte die freie Carportecke, die Glasfront und die schmalen Dachüberstände prüfen. Vor einer Bestellung müssen insbesondere die Farbkombinationen und die exakten Varianten der transparenten Elemente kontrolliert werden.

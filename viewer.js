@@ -10,12 +10,20 @@ const names={base:'Sockel',garden:'Garten',interior:'Einrichtung',plants:'Bepfla
  walls:'Wände und Fenster',floor:'Boden',hearth:'Kamin',beams:'Tragwerk',roof:'Flachdach',lights:'Oberlicht',chimney:'Schornstein'};
 const fmt=n=>n.toLocaleString('de-DE'), enabled=id=>$('#'+id).getAttribute('aria-pressed')==='true';
 const setOn=(id,on)=>$('#'+id).setAttribute('aria-pressed',String(on));
-const roofPart=p=>['beams','roof','chimney','lights'].includes(p.group);
+const lid=p=>['roof','chimney','lights'].includes(p.group);
+let mode='lift',joint,courses;
+const assembly=()=>view==='lift';
+const lift=()=>assembly()&&mode==='lift'?Number($('#height').value):0;
+const level=p=>p.z+(lid(p)?lift():0);
+const course=()=>courses[Number($('#step').value)-1];
+const signature=()=>[view,mode,enabled('roof'),enabled('plants'),enabled('inside'),
+ $('#layer').value,$('#step').value,lift()].join();
 const camera=new T.OrthographicCamera(-1,1,1,-1,.1,500), scene=new T.Scene();
 const params=new URLSearchParams(location.search);
 const presets={
  garden:[-2.57,.54,20,24,3.8,1],entry:[.63,.43,21,30,4,1],plan:[0,Math.PI/2,22,28,0,1.0],
- front:[Math.PI,.025,21,22,5,1.23],base:[-.42,.84,22,28,0,1]
+ front:[Math.PI,.025,21,22,5,1.23],base:[-.42,.84,22,28,0,1],
+ lift:[-2.56,.36,22,27,17,1.08],pads:[0,Math.PI/2,22,25,0,1.07],deck:[0,1.25,22,25,9,1.16]
 };
 let view='garden',az,el,cx,cy,cz,zoom,px,W,H,parts,renderer,pick,display,point,frame=0;
 const labels=[['Schlafen',5.5,7],['Bad 1',4,17],['Bad 2',4,23.5],['Atelier',6,32],['Wohnen',21,25],
@@ -25,7 +33,9 @@ const tags=labels.map(([s,x,y])=>{
  return {node,pos:new T.Vector3(x,3,y)};
 });
 const visible=p=>view==='base'?p.group==='base'&&p.z<Number($('#layer').value):
- (!roofPart(p)||enabled('roof'))&&(p.group!=='interior'||enabled('inside'))&&(p.group!=='plants'||enabled('plants'));
+ assembly()?(mode==='deck'?lid(p)&&p.z<=course():mode==='pads'?!lid(p)&&p.group!=='plants':true):
+ ((!lid(p)&&!(p.group==='beams'&&view==='plan'))||enabled('roof'))&&
+ (p.group!=='interior'||enabled('inside'))&&(p.group!=='plants'||enabled('plants'));
 const position=p=>[p.x+p.w/2,(p.z+p.h/2)*.4,p.y+p.d/2];
 const round=p=>['3941','4032a','14769','4073','98138'].includes(p.id);
 const projection=v=>{
@@ -34,14 +44,24 @@ const projection=v=>{
 };
 
 function dataPanel(r){
+ const {house,roof,core,interface:connection}=r.modules;
+ joint=connection;
+ courses=[...new Set(parts.filter(lid).map(p=>p.z))].sort((a,b)=>a-b);
+ $('#step').max=courses.length;
  const row=(s,v)=>'<div><dt>'+s+'</dt><dd>'+v+'</dd></div>';
+ $('#modules').innerHTML=row('Haus und Garten',fmt(house.parts)+' Teile')+
+   row('Dach mit Oberlichtern und Kamin',fmt(roof.parts)+' Teile')+
+   row('Tragende Platten im Dach',fmt(core.parts))+
+   row('Klemmverbindung',joint.pads.length+' × 2 Noppen');
+ $('#joint').textContent='Der Hubweg hat im Raster eine Noppe Abstand zur Baumkrone. Ob sich das Dach ohne Verbiegen oder Lösen einzelner Steine abheben lässt, muss ein Probebau zeigen.';
+ $('#anchors').textContent=joint.pads.length+' Halteplatten · '+joint.studs+' Noppen';
  $('#metrics').innerHTML=row('Gebäuderaster ohne Dachüberstand','43 × 51 Noppen')+
  row('Höhe bis Dachfläche','20 Platten · 64 mm')+row('Modell mit Gelände','44,8 × 57,6 cm')+
  row('Teile · Positionen der Liste',fmt(r.parts)+' · '+fmt(r.bom_lines))+
- row('Teile ohne unteren Kontakt¹',fmt(r.hanging))+
+ row('Nur auf Fliesen aufliegende Dachplatten¹',fmt(joint.resting_only)+' von '+fmt(joint.lower_plates))+
  row('Teile mit nur einer Kontaktnoppe',fmt(r.single_stud))+
  row('Überbrückte Fugen am Sockel',fmt(r.bond.bridged_joints)+' von '+fmt(r.bond.bridged_joints+r.bond.coincident_joints));
- $('#method').textContent='¹ Ohne unterste Lage. Der Sockel verwendet '+r.bond.parts+' Platten. Durch den Versatz in der mittleren Lage sinkt die Zahl deckungsgleicher Fugenabschnitte von '+r.aligned.coincident_joints+' auf '+r.bond.coincident_joints+'. Über das ganze Modell bleiben '+fmt(r.coincident_joints)+' deckungsgleiche Abschnitte.';
+ $('#method').textContent='¹ Jede dieser Platten ist im Dach von oben verbunden. Die untere Dachlage liegt auf insgesamt '+fmt(joint.bearing_cells)+' Rasterfeldern auf. Der Sockel verwendet '+r.bond.parts+' Platten. Durch den Versatz in der mittleren Lage sinkt die Zahl deckungsgleicher Fugenabschnitte von '+r.aligned.coincident_joints+' auf '+r.bond.coincident_joints+'. Über das ganze Modell bleiben '+fmt(r.coincident_joints)+' deckungsgleiche Abschnitte.';
 }
 
 // Give each brick a small fillet and flat faces. Barrels and sockets underneath
@@ -84,7 +104,7 @@ function world(context,canvas){
  const stud=new T.CylinderGeometry(.28,.297,.205,12);
  const boxes=new Map();
  function add(p,k,geom,xyz,scale,cAlpha=false,color=colors[p.color]){
-   const group=p.group==='base'?'base'+p.z:roofPart(p)?'roof':p.group;
+   const group=p.group==='base'?'base'+p.z:lid(p)?'deck'+p.z:p.group;
    const id=group+'|'+k+'|'+cAlpha;
    if(!batches.has(id))batches.set(id,{geo:geom(),alpha:cAlpha,stud:k==='stud',inst:[]});
    batches.get(id).inst.push({p,xyz,scale,color});
@@ -106,7 +126,8 @@ function world(context,canvas){
      // Face, top and bottom rails and returns of transparent wall panels.
      const along=p.d===1,t=along?w:d;
      const pane=(u,v,a,b,h0,off,alpha)=>box(p,[x+(along?u:v),z+off,y+(along?v:u)],along?a:b,h0,along?b:a,alpha,alpha?0x84b9c3:0xa0b9b9);
-     const side=p.rotation<2?-1:1;
+     // Local Z face in LDraw, transformed by the exported quarter-turn.
+     const side=(p.id==='59349'?-1:1)*[1,-1,-1,1][p.rotation];
      pane(0,side*.37,t-.18,.13,h-.36,0,true);
      for(const s of [-1,1]){
        pane(s*(t/2-.059),0,.118,.91,h-.36,0,true);
@@ -115,7 +136,8 @@ function world(context,canvas){
    } else box(p,[x,z,y],w,h,d,p.color===47);
    if(p.top)for(let i=p.x;i<p.x+p.w;i++)for(let j=p.y;j<p.y+p.d;j++){
      const up=covered.get([i,j,p.z+p.h].join());
-     if(up&&p.group!=='base'&&up.color!==47&&(p.group===up.group||(!roofPart(up)&&!['plants','interior'].includes(up.group))))continue;
+     if(up&&!lid(p)&&p.group!=='base'&&up.color!==47&&
+        (p.group===up.group||(!lid(up)&&up.group!=='beams'&&!['plants','interior'].includes(up.group))))continue;
      add(p,'stud',()=>stud,[i+.5,(p.z+p.h)*.4+.091,j+.5],[1,1,1],p.color===47);
    }
  }
@@ -152,14 +174,15 @@ function world(context,canvas){
  };
  point=p=>{
    edge.visible=!!p;
-   if(p){edge.position.set(...position(p));edge.scale.set(p.w+.01,p.h*.4+.01,p.d+.01)}
+   if(p){edge.position.set(...position(p));if(lid(p))edge.position.y+=lift()*.4;edge.scale.set(p.w+.01,p.h*.4+.01,p.d+.01)}
  };
  let keyState='';
  display=()=>{
-   const k=[view,enabled('roof'),enabled('plants'),enabled('inside'),$('#layer').value].join();
+   const k=signature();
    if(keyState!==k){
      for(const m of meshes){
        const p=m.userData.ids[0];
+       if(lid(p))m.position.y=lift()*.4;
        m.visible=visible(p)&&(!m.userData.stud||p.group!=='base'||(view==='base'&&p.z+1===Number($('#layer').value)));
      }
      seams.visible=view==='base';
@@ -185,19 +208,19 @@ function software(canvas){
  point=p=>selected=p;
  // Never draw a side through a coplanar neighbour. Emit faces from the lowest
  // level upwards, with every exposed cap above the sides of the same course.
- let signature='',layers;
+ let lastKey='',layers;
  function rebuild(k){
-   signature=k;layers=[];
+   lastKey=k;layers=[];
    const active=parts.filter(visible),occ=new Map();
    const index=(x,y,z)=>((z*96+y+10)*64+x+8);
    for(const p of active)for(let i=0;i<p.w;i++)for(let j=0;j<p.d;j++)
-     for(let z=p.z;z<p.z+p.h;z++)occ.set(index(p.x+i,p.y+j,z),p);
+     for(let z=level(p);z<level(p)+p.h;z++)occ.set(index(p.x+i,p.y+j,z),p);
    const clear=(x,y,z)=>{
      const q=occ.get(index(x,y,z));
      return !q||q.color===47||round(q);
    };
    for(const p of active){
-     const {x,y,z,w,d,h}=p,top=z+h,cap=[],sides=[];
+     const {x,y,w,d,h}=p,z=level(p),top=z+h,cap=[],sides=[];
      for(let i=0;i<w;i++)for(let j=0;j<d;j++)
        if(clear(x+i,y+j,top))cap.push([x+i+.5,y+j+.5]);
      if(!round(p))for(const dx of [-1,1]){
@@ -222,10 +245,10 @@ function software(canvas){
  }
  display=()=>{
    ctx.clearRect(0,0,W,H);hits=[];
-   const k=[view,enabled('roof'),enabled('plants'),enabled('inside'),$('#layer').value].join();
-   if(signature!==k)rebuild(k);
+   const k=signature();
+   if(lastKey!==k)rebuild(k);
    const dir=camera.position.clone().sub(new T.Vector3(cx,cz,cy)).normalize();
-   const depth=p=>dir.x*(p.x+p.w*.5)+dir.z*(p.y+p.d*.5)+dir.y*(p.z+p.h/2)*.4;
+   const depth=p=>dir.x*(p.x+p.w*.5)+dir.z*(p.y+p.d*.5)+dir.y*(level(p)+p.h/2)*.4;
    const fill=(p,path,paint)=>{
      ctx.fillStyle=paint;ctx.fill(path);ctx.lineWidth=selected===p?2:view==='base'?1:.52;
      ctx.strokeStyle=selected===p?'#fa6b1b':view==='base'?(p.z===2?'#203332':'#ddbf83'):'#233a344d';
@@ -239,7 +262,7 @@ function software(canvas){
      if(!course)continue;
      course.sort((a,b)=>depth(a.p)-depth(b.p));
      if(el<1.56)for(const {p,sides} of course){
-       const {x,y,w,d}=p,z=p.z*.4,t=z+p.h*.4,c=colors[p.color];
+       const {x,y,w,d}=p,z=level(p)*.4,t=z+p.h*.4,c=colors[p.color];
        if(round(p)){
          const [u,v]=proj(x+w/2,t,y+d/2),r=w*px*.49,rh=Math.sin(el)*r,L=p.h*.4*px*Math.cos(el);
          const path=new Path2D();path.ellipse(u,v+L,r,rh,0,0,Math.PI);
@@ -255,7 +278,7 @@ function software(canvas){
        }
      }
      for(const {p,cap} of course){
-       const {x,y,w,d}=p,t=(p.z+p.h)*.4,c=colors[p.color];
+       const {x,y,w,d}=p,t=(level(p)+p.h)*.4,c=colors[p.color];
        if(!cap.length)continue;
        const path=round(p)?disc(...proj(x+w/2,t,y+d/2),px*w*.49):
          polygon([[x,t,y],[x+w,t,y],[x+w,t,y+d],[x,t,y+d]]);
@@ -279,14 +302,17 @@ function draw(){
  const tall=W<580, spans=[56,72];
  const width=Math.abs(Math.cos(az))*spans[0]+Math.abs(Math.sin(az))*spans[1];
  const depth=Math.abs(Math.cos(az))*spans[1]+Math.abs(Math.sin(az))*spans[0];
- const height=depth*Math.sin(el)+13*Math.cos(el);
+ const exploded=assembly()&&mode==='lift';
+ const height=depth*Math.sin(el)+(exploded?40:13)*Math.cos(el);
  px=Math.min((W-(tall?27:100))/width,(H-(tall?135:68))/height)*zoom;
+ if(assembly()&&tall)px=Math.min(px,(H-160)/height*zoom);
  const a=W/(2*px),b=H/(2*px);
  Object.assign(camera,{left:-a,right:a,top:b,bottom:-b});
  camera.up.set(-Math.sin(el)*Math.sin(az),Math.cos(el),-Math.sin(el)*Math.cos(az));
  camera.position.set(cx+150*Math.sin(az)*Math.cos(el),cz+150*Math.sin(el),cy+150*Math.cos(az)*Math.cos(el));
  camera.lookAt(cx,cz,cy);camera.updateProjectionMatrix();camera.updateMatrixWorld();
  display();
+ drawGuides();
  const angle=90+Math.atan2(Math.sin(az)*Math.sin(el),Math.cos(az))*180/Math.PI;
  $('#north').setAttribute('transform','rotate('+angle+')');
  $('#measure span').style.width=(5*px)+'px';
@@ -297,8 +323,39 @@ function draw(){
    node.hidden=px<5.4||x<22||x>W-25||y<62||y>H-62;
  }
 }
+// Orange marks are projected from the tested bearing coordinates, also in Canvas mode.
+function drawGuides(){
+ const layer=$('#guides');
+ const hide=!assembly()||(mode==='lift'&&!lift());
+ layer.toggleAttribute('hidden',hide);
+ if(hide)return;
+ const items=[];
+ if(mode==='deck'){
+   // Trace the upper rims of the parts added in this MPD step.
+   const decorate=course()>joint.level+1;
+   for(const p of parts){
+     if(!lid(p)||p.z!==course())continue;
+     const {x,y,w,d}=p,t=(p.z+p.h)*.4;
+     const corners=round(p)?Array.from({length:24},(_,i)=>[
+       x+w/2*(1+Math.cos(i*Math.PI/12)),y+d/2*(1+Math.sin(i*Math.PI/12))]):
+       [[x,y],[x+w,y],[x+w,y+d],[x,y+d]];
+     const points=corners.map(([u,v])=>projection(new T.Vector3(u,t,v)).join(',')).join(' ');
+     items.push(`<polygon points="${points}"/>`);
+   }
+   layer.innerHTML=`<g fill="none" stroke="${decorate?'#a23e22':'#193f39'}" stroke-opacity="${decorate ? .7 : .65}" stroke-width="${course()>23?2:.9}">${items.join('')}</g>`;
+   return;
+ }
+ for(const [x,y,w,d] of joint.pads){
+   const at=z=>projection(new T.Vector3(x+w/2,z*.4,y+d/2));
+   const [u,v]=at(joint.level),[a,b]=at(joint.level+lift());
+   if(mode==='lift')items.push(`<path d="M${u} ${v}L${a} ${b}" stroke="#9e3b1f" stroke-width="1.5" stroke-dasharray="4 4"/>`);
+   items.push(`<circle cx="${u}" cy="${v}" r="${Math.max(5,Math.min(11,px*.95))}" fill="#f36427a8" stroke="#fff9ee" stroke-width="2"/>`);
+ }
+ layer.innerHTML=items.join('');
+}
 function redraw(){if(!frame)frame=requestAnimationFrame(draw)}
 function resize(){
+ if(vp.clientWidth<120||vp.clientHeight<170)return;
  W=vp.clientWidth;H=vp.clientHeight;
  const canvas=$('canvas');
  if(renderer)renderer.setSize(W,H,false);
@@ -317,12 +374,26 @@ function refresh(){
  choose(null);
  $('#count').textContent=fmt(parts.filter(visible).length)+' von '+fmt(parts.length)+' Teilen sichtbar';
  $('#layerText').value=$('#layer').value;
- $('#levels').hidden=view!=='base';$('.options').hidden=view==='base';
+ $('#levels').hidden=view!=='base';$('.options').hidden=view==='base'||assembly();
+ $('#assembly').hidden=!assembly();$('#stage').classList.toggle('assembly',assembly());
+ $('#heightControl').hidden=mode!=='lift';$('#stepControl').hidden=mode!=='deck';$('#anchors').hidden=mode!=='pads';
+ $('#mm').value=fmt(Math.round(lift()*32)/10)+' mm';
+ $('#height').setAttribute('aria-valuetext',$('#mm').value);
+ $('#course').value='Schritt '+$('#step').value+' / '+courses.length+' · '+fmt(parts.filter(visible).length)+' Teile';
+ $('#stage').classList.toggle('deck',assembly()&&mode==='deck');
+ $$('[data-mode]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.mode===mode)));
  $$('[data-view]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.view===view)));
  draw();
 }
-function preset(v){
- view=v;[az,el,cx,cy,cz,zoom]=presets[v];
+function preset(v,sub='lift'){
+ view=v;mode=sub;
+ [az,el,cx,cy,cz,zoom]=presets[assembly()?mode:view];
+ if(assembly()){
+   $('#height').value=60;$('#step').value=1;
+   if(W<580&&mode==='lift'){el=.43;az=-2.83;zoom=1.02}
+   if(W<580&&mode==='deck'){el=1.36;zoom=1.19}
+   if(W<580&&mode==='pads'){zoom=.98;cy=27}
+ }
  if(W<580&&['garden','entry'].includes(v)){zoom=1.015;el+=.19;az=v==='garden'?-2.79:.39}
  setOn('roof',view!=='plan');setOn('plants',!['plan','front'].includes(v));setOn('inside',true);
  $('#layer').value='3';refresh();
@@ -339,16 +410,20 @@ function pan(x,y){
 function wire(){
  $$('[data-view]').forEach(b=>b.onclick=()=>preset(b.dataset.view));
  for(const key of ['plants','inside','roof'])$('#'+key).onclick=()=>{setOn(key,!enabled(key));refresh()};
- $('#layer').oninput=refresh;
+ for(const id of ['layer','height','step'])$('#'+id).oninput=refresh;
+ $$('[data-mode]').forEach(b=>b.onclick=()=>preset('lift',b.dataset.mode));
+ $$('[data-study]').forEach(b=>b.onclick=()=>{
+   preset('lift',b.dataset.study);$('#stage').scrollIntoView({block:'center'});
+ });
  $('#dismiss').onclick=()=>choose(null);
  $('#plus').onclick=()=>magnify(1.22);$('#minus').onclick=()=>magnify(1/1.22);
- $('#home').onclick=()=>preset(view);
+ $('#home').onclick=()=>preset(view,mode);
  $('#expand').onclick=()=>{document.body.classList.toggle('big');resize()};
  $('#showPlan').onclick=()=>{preset('plan');$('#stage').scrollIntoView({block:'center'})};
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.body.classList.remove('big');choose(null)}});
  vp.onkeydown=e=>{
   const op={ArrowLeft:()=>orbit(-.12,0),ArrowRight:()=>orbit(.12,0),ArrowUp:()=>orbit(0,.1),
-    ArrowDown:()=>orbit(0,-.1),'+':()=>magnify(1.2),'-':()=>magnify(1/1.2),Home:()=>preset(view)}[e.key];
+    ArrowDown:()=>orbit(0,-.1),'+':()=>magnify(1.2),'-':()=>magnify(1/1.2),Home:()=>preset(view,mode)}[e.key];
   if(op){op();e.preventDefault()}
  };
  vp.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0012))};
@@ -382,6 +457,18 @@ function selftest(){
  const cpu=params.has('canvas');
  assert(cpu?state.renderer==='canvas':renderer&&renderer.info.render.triangles>1000,'Geometrie');
  assert(W>200&&H>200&&document.body.scrollWidth<=innerWidth+2,'Layout');
+ const sheets=$$('#sheets a');
+ assert(sheets.length===4,'Planregister');
+ for(const tab of [...sheets,sheets[0]]){
+   tab.click();
+   assert(tab.matches('[aria-current=true]')&&$('#sheet').src===tab.href&&$('#svgFile').href===tab.href,'Planwechsel');
+ }
+ $('#enlarge').click();
+ const width=$('#largeSheet').width;
+ $('#larger').click();
+ assert($('#lightbox').open&&$('#largeSheet').width>width&&$('#largeSheet').src===sheets[0].href,'Planlupe');
+ $('#closeBox').click();
+ assert(!$('#lightbox').open,'Planlupe schließen');
  let buffer;
  if(cpu){
    buffer=$('canvas').getContext('2d').getImageData(0,0,W,H).data;
@@ -398,6 +485,22 @@ function selftest(){
  $('[data-view=plan]').click();assert(!$('#tags').hidden&&pick(W/2,H/2),'Grundriss');
  $('[data-view=base]').click();assert(parts.filter(visible).every(p=>p.group==='base'),'Sockel');
  $('#layer').value=1;$('#layer').dispatchEvent(new Event('input'));assert(parts.filter(visible).every(p=>p.z===0),'Lage');
+ $('[data-view=lift]').click();
+ const at=(x,y,z)=>pick(...projection(new T.Vector3(x,z*.4,y)));
+ const guides=$('#guides');
+ assert(!guides.hasAttribute('hidden')&&guides.querySelectorAll('path').length===6&&
+   at(10,9,24+lift())?.group==='roof','Dachhub und Auswahl');
+ $('#height').value=0;$('#height').dispatchEvent(new Event('input'));
+ assert(lift()===0&&guides.hasAttribute('hidden')&&at(10,9,24)?.group==='roof','Dach abgesetzt');
+ $('[data-mode=pads]').click();
+ assert(guides.querySelectorAll('circle').length===6&&joint.pads.every(([x,y,w,d])=>
+   at(x+w/2,y+d/2,21)?.id==='3023'),'Haltepunkte');
+ $('[data-mode=deck]').click();
+ assert(parts.filter(visible).length===26&&guides.querySelectorAll('polygon').length===26&&
+   at(10,9,22)?.z===21,'Untere Dachlage');
+ $('#step').value=$('#step').max;$('#step').dispatchEvent(new Event('input'));
+ assert(parts.filter(visible).length===251&&parts.every(p=>visible(p)===lid(p))&&
+   at(10,9,24)?.z===23,'Dach komplett');
  preset('garden');state.test='passed';
 }
 async function start(){
@@ -409,8 +512,11 @@ async function start(){
  state.renderer=gl?'webgl':'canvas';
  W=vp.clientWidth;H=vp.clientHeight;
  if(renderer)renderer.setSize(W,H,false);else{canvas.width=W;canvas.height=H}
- preset('garden');wire();
+ const deepLink=({dach:'lift',auflager:'pads',dachbau:'deck'})[params.get('ansicht')];
+ if(typeof deepLink==='string')preset('lift',deepLink);else preset('garden');
+ wire();
  $('#status').hidden=true;
+ if(typeof deepLink==='string'&&!location.hash)$('#stage').scrollIntoView({block:'center'});
  if(params.has('test'))selftest();
 }
 start().catch(e=>{state.test='failed';$('#status').hidden=false;$('#status').textContent='Ansicht konnte nicht geladen werden. '+e.message;console.error(e)});

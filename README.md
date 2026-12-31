@@ -133,6 +133,8 @@ python3 -m unittest -v
 
 Die [englische Ausgabe](en.html) entsteht aus [index.html](index.html) und [english_site.json](english_site.json). Beide Seiten funktionieren als statische Dokumente. Die Sprachauswahl folgt der URL, der gespeicherten Wahl, dann den Browsersprachen und verwendet sonst Englisch. Die deutschsprachige Ausgabe lässt sich über `?lang=de` fest auswählen.
 
+Nach Änderungen an Modell, Plänen, Skripten oder CSS aktualisiert `python3 website.py` die Versionskennungen der Links in beiden Sprachen. Die 3D-Ansicht und der JSON-Download verwenden dieselbe URL.
+
 Die Perspektive ist eine separate Illustration. Bei Änderungen des Modells sind Blickwinkel, Planbeschriftungen, Hilfslinien und Möblierung redaktionell zu prüfen.
 
 Der vorhandene GitHub-Actions-Workflow startet bei Push, Pull Request und manuell alle `test_*.py`. Die Tests prüfen unter anderem die folgenden Punkte.

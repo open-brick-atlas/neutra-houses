@@ -1,12 +1,13 @@
 """Cross-check the static editions, photographs and published figures."""
 from html.parser import HTMLParser
+import hashlib
 import json
 import re
 import unittest
 from urllib.parse import urlsplit
 
 from test_cytron import ROOT, read
-from website import english
+from website import english, versioned
 
 
 class Page(HTMLParser):
@@ -64,12 +65,28 @@ class Website(unittest.TestCase):
                             target = Page(url.path) if url.path else page
                             self.assertIn(url.fragment, target.values('id'), link)
                     for icon in ('favicon.svg','favicon-32.png','apple-touch-icon.png'):
-                        self.assertIn(icon, page.values('href'))
+                        self.assertIn(icon, [urlsplit(href).path for href in page.values('href')])
                     self.assertTrue(any(a.get('property')=='og:image' and
                                         a['content'].endswith('/cytron-share.jpg') for _,a in page.tags))
             self.assertEqual(*alternatives)
         for asset in ('favicon.ico', 'cytron-share.jpg', 'perspektive-small.webp'):
             self.assertGreater((ROOT / asset).stat().st_size, 100)
+
+    def test_published_versions(self):
+        for file in ('index.html', 'en.html', 'massstab.html', 'scale.html'):
+            with self.subTest(page=file):
+                html = read(file)
+                self.assertTrue(html == versioned(html), 'Refresh versions with python3 website.py')
+                assets = ['atlas.css', 'language.js']
+                if file in ('index.html','en.html'):
+                    assets.extend(['viewer.js','plaene.js','cytron.json','cytron.csv','cytron.mpd'])
+                    self.assertIn('id="modelFile" href="cytron.json?v=', html)
+                else:
+                    assets.extend(['scale.css', 'scale.js'])
+                for name in assets:
+                    stamp = hashlib.sha256((ROOT/name).read_bytes()).hexdigest()[:12]
+                    self.assertIn(name + '?v=' + stamp, html)
+        self.assertIn("fetch($('#modelFile').href)", read('viewer.js'))
 
     def test_dimensions_and_counts(self):
         report = json.loads(read('cytron.json'))['report']

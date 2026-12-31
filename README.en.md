@@ -57,6 +57,8 @@ python3 -m unittest -v
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
+Run `python3 website.py` after changing the model, drawings, scripts or styles. This refreshes the content versions in both languages. The viewer and JSON download use the same URL.
+
 Open [the English site locally](http://127.0.0.1:8000/en.html). The tests compare the exports, check stud contacts and collisions, and exercise the viewer in WebGL and Canvas. The [model report](cytron.json) records the digital checks. Clutch strength, deflection, physical assembly and part availability in each colour still need verification.
 
 Further notes in German cover [dimensions](cytron.md), [window heights](fassaden.md), [the bookcase](regal.md), [the fireplace](kamin.md) and source material for [Connell House](connell.md) and [VDL II](vdl-ii.md).

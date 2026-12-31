@@ -35,10 +35,15 @@ class House(unittest.TestCase):
         self.assertEqual(report['hanging'], 20)
         self.assertEqual(report['hanging'], self.doc['report']['modules']['interface']['resting_only'])
         # Re-evaluate these budgets explicitly for new design stages.
-        self.assertLessEqual(report['single_stud'], 59)
-        self.assertLessEqual(report['coincident_joints'], 1083)
-        # +6 elements for the continuous, higher east band. See fassaden.md.
-        self.assertLessEqual(report['parts'], 1645)
+        self.assertLessEqual(report['single_stud'], 58)
+        # See regal.md. Separate budgets keep unused interior margins from
+        # hiding regressions in the rest of the house.
+        rest = [p for p in self.parts if p['group'] != 'shelf']
+        fixed = check(rest, inventory(rest))
+        self.assertLessEqual(fixed['coincident_joints'], 1063)
+        self.assertLessEqual(report['coincident_joints']-fixed['coincident_joints'], 54)
+        self.assertLessEqual(fixed['parts'], 1630)
+        self.assertLessEqual(report['parts'], 1676)
 
     def test_omitted_inventory_line(self):
         rows = read('cytron.csv').splitlines()
@@ -142,7 +147,7 @@ class House(unittest.TestCase):
 
     def test_assets_and_views(self):
         html=read('index.html')
-        for v in ['garden','entry','plan','base','front','east']:
+        for v in ['garden','entry','plan','base','front','east','shelf']:
             self.assertIn(f'data-view="{v}"',html)
         for path in ['atlas.css','viewer.js','three.module.min.js','three-license.md',
                      'cytron.csv','cytron.ldr','cytron.json','massstab.html']:

@@ -9,8 +9,9 @@ import plaene
 from ansichten import sichtflaechen
 
 SVG = '{http://www.w3.org/2000/svg}'
+PHOTO = 'https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-3.jpg'
 SOURCES = ((47, 48, 49), (47, 39, plaene.INSTITUTE),
-           (3, plaene.INSTITUTE, plaene.GETTY), (48, 49, 54))
+           (3, plaene.INSTITUTE, plaene.GETTY), (48, 49, 54), (PHOTO, 35, 47))
 
 
 def links(i):
@@ -24,8 +25,8 @@ class Plaene(unittest.TestCase):
         cls.drawings = list(plaene.sheets())
 
     def test_svg_blattmass_und_quellen(self):
-        self.assertEqual(len(self.drawings), 4)
-        for i, (sheet, scale) in enumerate(zip(self.drawings, (100, 100, 100, 50), strict=True)):
+        self.assertEqual(len(self.drawings), 5)
+        for i, (sheet, scale) in enumerate(zip(self.drawings, (100, 100, 100, 50, 25), strict=True)):
             name = f'cytron-a0{i+1}.svg'
             with self.subTest(blatt=name):
                 data = (plaene.ROOT/name).read_bytes()
@@ -38,7 +39,7 @@ class Plaene(unittest.TestCase):
                 self.assertIn(plaene.TITLES[i], title)
                 labels = [el.text for el in page.iter(SVG+'text')]
                 self.assertIn(f'1 : {scale}', labels)
-                self.assertIn(f'{scale//10} m', labels)
+                self.assertIn(f'{scale/10:g} m'.replace('.',','), labels)
                 self.assertEqual([a.get('href') for a in page.iter(SVG+'a')], links(i))
                 bar = [(float(r.get('x')), float(r.get('width'))) for r in page.iter(SVG+'rect')
                        if r.get('y') == '277' and r.get('height') == '2.1']
@@ -56,7 +57,7 @@ class Plaene(unittest.TestCase):
             if url.startswith("#"):
                 self.assertIn(url[1:], ids)
             elif url.startswith("?"):
-                self.assertIn(url, ("?ansicht=ost", "?ansicht=west"))
+                self.assertIn(url, ("?ansicht=ost", "?ansicht=west", "?ansicht=regal"))
             elif not url.startswith("https://"):
                 self.assertTrue((plaene.ROOT/urlsplit(url).path).exists(), url)
         for page in [3, 34, 47, 48, 49, 54, 56, 79]:
@@ -68,13 +69,36 @@ class Plaene(unittest.TestCase):
         data = (plaene.ROOT/plaene.PDF).read_bytes()
         self.assertTrue(data.startswith(b'%PDF-') and data.rstrip().endswith(b'%%EOF'))
         self.assertIn(b'/Keywords (' + plaene.fingerprint(self.drawings).encode() + b')', data)
-        self.assertEqual(len(re.findall(rb'/Type\s*/Page\b', data)), 4)
+        self.assertEqual(len(re.findall(rb'/Type\s*/Page\b', data)), 5)
         boxes = re.findall(rb'/MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)\s*\]', data)
-        self.assertEqual(len(boxes), 4)
+        self.assertEqual(len(boxes), 5)
         for box in boxes:
             self.assertEqual([round(float(n)*25.4/72, 2) for n in box], [420, 297])
         self.assertEqual(re.findall(rb'/URI\s*\((https:[^)]+)\)', data),
-                         [url.encode() for i in range(4) for url in links(i)])
+                         [url.encode() for i in range(5) for url in links(i)])
+
+    def test_innenstudie(self):
+        data = (plaene.ROOT/'regal.svg').read_bytes()
+        self.assertEqual(data, plaene.study_svg().encode())
+        study = ET.fromstring(data)
+        self.assertEqual(study.get('viewBox'), '22 34 252 112')
+        self.assertFalse(list(study.iter(SVG+'image')))
+        self.assertFalse(list(study.iter(SVG+'text')))
+        self.assertIn('regal.svg', (plaene.ROOT/'index.html').read_text(encoding='utf-8'))
+        # Dasselbe Linienbild steht über der bemaßten Teileansicht auf Blatt A–05.
+        self.assertIn('\n'.join(data.decode().splitlines()[3:-1]), self.drawings[4].svg())
+
+    def test_regalprojektion(self):
+        drawing = ET.fromstring(self.drawings[4].svg())
+        # Die hellen Rechtecke in der unteren Ansicht zeigen nur Buchgruppen.
+        # In 1:25 entsprechen 16 mm genau einer Noppe, Norden liegt links.
+        blocks = [(float(r.get('x')),float(r.get('y')),float(r.get('width')))
+                  for r in drawing.iter(SVG+'rect')
+                  if r.get('height')=='6.4' and r.get('fill')==plaene.BLUE['soft']]
+        actual = [(x+16*i,y) for x,y,w in blocks for i in range(round(w/16))]
+        expected = [(36+16*i,179.2) for i in range(14)]
+        expected += [(148+16*i,y) for i in range(5) for y in (192,204.8,217.6)]
+        self.assertCountEqual(actual, expected)
 
     def test_vorderste_flaechen(self):
         for west in (True, False):

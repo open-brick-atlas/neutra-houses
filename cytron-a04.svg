@@ -69,18 +69,20 @@
 <line x1="104.7" y1="86.5" x2="109.3" y2="79.5" fill="none" stroke="#88aec8" stroke-width="0.16"/>
 <line x1="104.7" y1="88.5" x2="109.3" y2="81.5" fill="none" stroke="#88aec8" stroke-width="0.16"/>
 <rect x="191" y="98.4" width="8" height="9.6" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.08"/>
-<rect x="167" y="104.8" width="16" height="3.2" fill="#2a587b" stroke="#fcfbeb" stroke-width="0.31"/>
-<rect x="183" y="104.8" width="8" height="3.2" fill="#2a587b" stroke="#fcfbeb" stroke-width="0.31"/>
+<rect x="175" y="104.8" width="16" height="3.2" fill="#2a587b" stroke="#fcfbeb" stroke-width="0.31"/>
 <rect x="135" y="98.4" width="16" height="9.6" fill="#2a587b" stroke="#fcfbeb" stroke-width="0.31"/>
-<rect x="175" y="101.6" width="16" height="3.2" fill="#2a587b" stroke="#fcfbeb" stroke-width="0.31"/>
-<rect x="167" y="101.6" width="8" height="3.2" fill="#2a587b" stroke="#fcfbeb" stroke-width="0.31"/>
-<rect x="183" y="92" width="8" height="9.6" fill="#2a587b" stroke="#fcfbeb" stroke-width="0.31"/>
-<rect x="167" y="98.4" width="16" height="3.2" fill="#2a587b" stroke="#fcfbeb" stroke-width="0.31"/>
+<rect x="167" y="101.6" width="16" height="3.2" fill="#cce2ed" stroke="#fcfbeb" stroke-width="0.31"/>
+<rect x="183" y="101.6" width="8" height="3.2" fill="#2a587b" stroke="#fcfbeb" stroke-width="0.31"/>
+<rect x="183" y="92" width="8" height="9.6" fill="#113e64" stroke="#fcfbeb" stroke-width="0.31"/>
+<rect x="167" y="98.4" width="8" height="3.2" fill="#113e64" stroke="#fcfbeb" stroke-width="0.31"/>
+<rect x="175" y="98.4" width="8" height="3.2" fill="#113e64" stroke="#fcfbeb" stroke-width="0.31"/>
 <rect x="191" y="88.8" width="8" height="9.6" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.08"/>
 <rect x="135" y="95.2" width="16" height="3.2" fill="#2a587b" stroke="#fcfbeb" stroke-width="0.31"/>
 <rect x="183" y="88.8" width="8" height="3.2" fill="#2a587b" stroke="#fcfbeb" stroke-width="0.31"/>
 <rect x="191" y="85.6" width="8" height="3.2" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.08"/>
+<rect x="183" y="85.6" width="8" height="3.2" fill="#cce2ed" stroke="#fcfbeb" stroke-width="0.31"/>
 <rect x="191" y="82.4" width="8" height="3.2" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.08"/>
+<rect x="183" y="82.4" width="8" height="3.2" fill="#2a587b" stroke="#fcfbeb" stroke-width="0.31"/>
 <rect x="191" y="63.2" width="8" height="19.2" fill="#113e64" stroke="#cce2ed" stroke-width="0.24"/>
 <line x1="194.4" y1="63.2" x2="194.4" y2="82.4" fill="none" stroke="#fcfbeb" stroke-width="0.32"/>
 <line x1="195.6" y1="63.2" x2="195.6" y2="82.4" fill="none" stroke="#fcfbeb" stroke-width="0.32"/>
@@ -128,8 +130,11 @@
 <line x1="103" y1="37" x2="103" y2="43" fill="none" stroke="#cce2ed" stroke-width="0.15"/>
 <text font-family="Arial,Helvetica,sans-serif" font-size="3.2" fill="#cce2ed" text-anchor="middle" transform="translate(63 89) rotate(0)">Terrasse</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="3.2" fill="#cce2ed" text-anchor="middle" transform="translate(131 89) rotate(0)">Tisch</text>
-<text font-family="Arial,Helvetica,sans-serif" font-size="3.2" fill="#cce2ed" text-anchor="middle" transform="translate(175 89) rotate(0)">Sofa</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="3.2" fill="#cce2ed" text-anchor="middle" transform="translate(223 89) rotate(0)">Zugang</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="3.2" fill="#cce2ed" text-anchor="middle" transform="translate(171 79) rotate(0)">Regal</text>
+<line x1="179.8" y1="78.2" x2="187" y2="87.2" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
+<circle cx="187" cy="87.2" r="0.53" fill="#113e64" stroke="none" stroke-width="0.22"/>
+<text font-family="Arial,Helvetica,sans-serif" font-size="3.2" fill="#cce2ed" text-anchor="middle" transform="translate(171 94) rotate(0)">Sofa</text>
 <line x1="102" y1="120" x2="200" y2="120" fill="none" stroke="#cce2ed" stroke-width="0.18"/>
 <line x1="103" y1="118.4" x2="103" y2="121.6" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
 <line x1="102" y1="121" x2="104" y2="119" fill="none" stroke="#fcfbeb" stroke-width="0.47"/>
@@ -387,7 +392,7 @@
 <text font-family="Arial,Helvetica,sans-serif" font-size="3.25" fill="#fcfbeb" text-anchor="start" letter-spacing="0.15" font-weight="bold" transform="translate(294 95) rotate(0)">A    Vom Garten zum Eingang</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 101.6) rotate(0)">Die Schnittlinie verläuft zwischen zwei Trägern.</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 107.05) rotate(0)">Westen liegt links. Hinter der hohen Verglasung</text>
-<text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 112.5) rotate(0)">stehen Tisch und Sofa. Über dem Sofa beginnt</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 112.5) rotate(0)">stehen Tisch und Sofa. Über dem Regal beginnt</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 117.95) rotate(0)">das östliche Fensterband in 1,28 m Höhe.</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="3.25" fill="#fcfbeb" text-anchor="start" letter-spacing="0.15" font-weight="bold" transform="translate(294 131) rotate(0)">B    Licht von oben</text>
 <text font-family="Arial,Helvetica,sans-serif" font-size="3.42" fill="#cce2ed" text-anchor="start" transform="translate(294 137.6) rotate(0)">Die Schnittebene trifft beide Oberlichter. Unter</text>

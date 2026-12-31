@@ -9,6 +9,7 @@ from audit import check, lift_interface
 
 WHITE, CHAR, STONE, SILVER, CREAM, CORK, WOOD, GLASS = 15, 0, 72, 71, 19, 28, 70, 47
 GREEN, PINE, OLIVE, LEAF, WATER, BLUE = 2, 288, 330, 378, 3, 1
+LEATHER, RED = 308, 320
 # LDraw ID, long dimension along x unless square.
 PLATES = {(1,1):'3024',(2,1):'3023',(3,1):'3623',(4,1):'3710',(6,1):'3666',
           (8,1):'3460',(10,1):'4477',(12,1):'60479',(2,2):'3022',(3,2):'3021',
@@ -164,7 +165,46 @@ class Build:
         wall(13,22,1,3,WHITE,10,9)
         self.smooth(STONE,14,21,1,7,4)
 
+    def bookcase(self):
+        """One built-in, viewed from the west. See regal.md and Shulman 02–04."""
+        self.g='shelf'
+        # Sofa: recessed plinth, lighter seat support, three dark cushions.
+        for x,w in [(19,4),(23,3)]:
+            self.part(PLATES[w,2],WOOD,x,28,4)
+        for x,w in [(19,3),(22,4)]:
+            self.part(PLATES[w,2],CREAM,x,27,5)
+            self.part(PLATES[w,1],WOOD,x,29,5)
+        # Split the middle back. Avoid the rare 3622 in Dark Brown.
+        for x,w in [(19,2),(21,2),(23,1),(24,2)]:
+            self.part(BRICKS[w,1],LEATHER,x,29,6)
+        for x in (19,24):
+            self.part(TILES[2,2],LEATHER,x,27,6)
+        for y in (27,28):
+            self.part(TILES[3,1],LEATHER,21,y,6)
+
+        # Return at the fireplace. The two lower boards meet the 5-stud bay.
+        self.part('3023',WOOD,12,29,4)
+        self.part('3004',WOOD,12,29,6)
+        for z,x,widths in [(5,12,(4,3)),(7,14,(3,2)),(9,12,(8,6))]:
+            for w in widths:
+                self.part(PLATES[w,1],WOOD,x,29,z)
+                x+=w
+        # Plate colours stand for groups of books. Only the top row spans
+        # the full 14 studs. Two light plates suggest the stacks in photo 03.
+        for z,x,books in [
+            (4,14,[(3,STONE),(2,PINE)]),
+            (6,14,[(1,CREAM),(1,WHITE),(1,STONE),(1,RED),(1,LEAF)]),
+            (8,14,[(1,PINE),(2,CREAM),(1,BLUE),(1,STONE)]),
+            (10,12,[(1,STONE),(1,RED),(2,PINE),(1,CREAM),(2,STONE),
+                    (2,CREAM),(1,LEAF),(1,RED),(1,BLUE),(1,PINE),(1,STONE)])]:
+            for w,c in books:
+                self.part(PLATES[w,1],c,x,29,z)
+                x+=w
+        self.part('6636',WOOD,12,29,11)
+        self.part('4162',WOOD,18,29,11)
+
     def furnish(self):
+        self.bookcase()
         self.g='interior'
         def cabinet(x,y,w,d,c=WOOD,high=2,finish=CREAM):
             self.box(c,x,y,w,d,4,3*high)
@@ -185,11 +225,7 @@ class Build:
         cabinet(7,27,4,1,WOOD,3,WOOD)
         cabinet(1,30,2,4,WOOD,1,WOOD)
         cabinet(9,30,2,5,CORK,1,CREAM)
-        cabinet(14,28,5,2,WOOD,2,WOOD)
-        # Built-in leather sofa and low table. Dining chairs, kitchen and laundry.
-        self.box(70,19,27,7,3,4,2); self.box(70,19,29,7,1,6,3)
-        self.smooth(70,19,27,7,2,6)
-        self.smooth(70,19,29,7,1,9)
+        # Low table. Dining chairs, kitchen and laundry.
         cabinet(20,23,5,2,WOOD,1,CREAM)
         self.box(WOOD,30,22,2,2,4,4); self.box(CORK,29,21,4,4,8)
         self.smooth(CREAM,29,21,4,4,9)
@@ -212,6 +248,15 @@ class Build:
         self.fill(CORK,ROOMS & studs,3)
         for cells,c in [(rect(0,0,12,13),CREAM),(rect(0,13,8,14),SILVER),(ROOMS,CORK)]:
             area=(ROOMS & cells)-studs
+            if c==CORK:
+                # Reserve the strips at the case and below the projecting seat.
+                # Two 4+3 runs avoid leaving 1×1 tiles in the living room.
+                for x,y in [(12,28),(19,27)]:
+                    strip=rect(x,y,7,1)
+                    if not strip<=area:
+                        raise ValueError('Boden am Bücherregal belegt')
+                    self.fill(c,strip,3,TILES,limit=4)
+                    area-=strip
             self.fill(c,area,3,TILES,axis=1)
             studs |= area
         self.g='garden'
@@ -382,11 +427,18 @@ def modules(parts):
     return house,flat,stats
 
 
+def shelf_parts(parts):
+    # Translate to the footprint of the built-in for an independent trial build.
+    return [dict(p,x=p['x']-12,y=p['y']-27,z=p['z']-FLOOR)
+            for p in parts if p['group']=='shelf']
+
 def outputs():
     parts=build()
     csv=inventory(parts)
     report=check(parts,csv)
     house,flat,report['modules']=modules(parts)
+    shelf=shelf_parts(house)
+    report['shelf']=check(shelf,inventory(shelf))
     if report['hanging']!=report['modules']['interface']['resting_only']:
         raise ValueError('Unerwartete Teile ohne unteren Noppenkontakt')
     for offset in [(0,0),(2,12)]:
@@ -396,7 +448,9 @@ def outputs():
         report['bond' if offset!=(0,0) else 'aligned']=summary
     return {'cytron.json': json.dumps(dict(scale=50,parts=parts,report=report),separators=(',',':'))+'\n',
             'cytron.csv':csv,'cytron.ldr':ldraw(parts),'cytron.mpd':multipart(house,flat),
-            'cytron-haus.csv':inventory(house),'cytron-dach.csv':inventory(flat)}
+            'cytron-haus.csv':inventory(house),'cytron-dach.csv':inventory(flat),
+            'cytron-regal.csv':inventory(shelf),
+            'cytron-regal.ldr':ldraw(shelf,'cytron-regal.ldr',steps=True)}
 
 if __name__=='__main__':
     files=outputs()

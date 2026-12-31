@@ -9,7 +9,8 @@
   'Dachflächen, drei Oberlichter, Schornstein und Weg vom Bach',
   'Garten- und Eingangsseite mit Höhen über dem Fußboden',
   'Schnitte durch den Wohnraum und die beiden Bäder mit Oberlichtern',
-  'Regal unter dem Ostfenster mit Ledersofa, Bücherreihen und Vergleich zum Modell'
+  'Regal unter dem Ostfenster mit Ledersofa, Bücherreihen und Vergleich zum Modell',
+  'Gaskamin, zwei Schrankfronten und ein Schnitt durch die vorspringende Platte'
  ];
  choices.forEach((choice, index) => {
   choice.onclick = event => {
@@ -51,11 +52,14 @@
  if (dialog.showModal) {
   byId('enlarge').hidden = false;
   byId('openSheet').onclick = byId('enlarge').onclick = open;
-  byId('openCase').onclick = event => {
-   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-   [...choices].find(item => item.href === event.currentTarget.href).click();
-   open(event);
-  };
+  for (const link of document.querySelectorAll('.interiorSheet')) {
+   const sheet = [...choices].find(item => item.href === link.href);
+   if (sheet) link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    sheet.click();
+    open(event);
+   };
+  }
   byId('closeBox').onclick = () => dialog.close();
   byId('larger').onclick = () => scale(zoom * Math.SQRT2);
   byId('smaller').onclick = () => scale(zoom / Math.SQRT2);

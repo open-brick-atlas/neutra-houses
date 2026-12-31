@@ -1,6 +1,6 @@
 # Richard Neutra · Wohnhäuser in Kalifornien
 
-[Projektseite](https://open-brick-atlas.github.io/neutra-houses/) · [Planmappe](https://open-brick-atlas.github.io/neutra-houses/#plaene) · [Bücherregal](regal.md) · [3D-Modell](https://open-brick-atlas.github.io/neutra-houses/#modell) · [Maßprotokoll](cytron.md) · [Quellen](https://open-brick-atlas.github.io/neutra-houses/#quellen) · [CI](https://github.com/open-brick-atlas/neutra-houses/actions)
+[Projektseite](https://open-brick-atlas.github.io/neutra-houses/) · [Planmappe](https://open-brick-atlas.github.io/neutra-houses/#plaene) · [Bücherregal](regal.md) · [Kaminecke](kamin.md) · [3D-Modell](https://open-brick-atlas.github.io/neutra-houses/#modell) · [Maßprotokoll](cytron.md) · [Quellen](https://open-brick-atlas.github.io/neutra-houses/#quellen) · [CI](https://github.com/open-brick-atlas/neutra-houses/actions)
 
 ## Studie 01 · Cytron House, 1961
 
@@ -23,9 +23,9 @@ Ein Weg über den Bach führt zur Platane am Eingang. Zwei versetzte Flügel fas
 
 ## Eigene Planmappe
 
-[**Alle fünf Blätter als A3-PDF**](https://open-brick-atlas.github.io/neutra-houses/Cytron-House-Plaene-A3.pdf) · [PDF im Repository](Cytron-House-Plaene-A3.pdf) · [Interaktive Lupe](https://open-brick-atlas.github.io/neutra-houses/#plaene)
+[**Alle sechs Blätter als A3-PDF**](https://open-brick-atlas.github.io/neutra-houses/Cytron-House-Plaene-A3.pdf) · [PDF im Repository](Cytron-House-Plaene-A3.pdf) · [Interaktive Lupe](https://open-brick-atlas.github.io/neutra-houses/#plaene)
 
-Die fünf Blätter zeigen unsere Rekonstruktion im Modellraster. Die historischen Zeichnungen im [Denkmaldossier CHC-2017-1692-HCM](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=47) dienen als Quellen. Detailausschnitte zeigen den [Schlaftrakt](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=48) und [Wohnraum mit Küche](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=49). Seitenzahlen zählen ab dem PDF-Deckblatt. Wir leiten die Maße, Ansichten und Schnitte aus der Modellgeometrie ab. Die Blätter enthalten schematische Ergänzungen und eignen sich für den Modellbau. Für ein Bestandsaufmaß fehlen verifizierte Detailmaße.
+Die sechs Blätter zeigen unsere Rekonstruktion im Modellraster. Die historischen Zeichnungen im [Denkmaldossier CHC-2017-1692-HCM](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=47) dienen als Quellen. Detailausschnitte zeigen den [Schlaftrakt](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=48) und [Wohnraum mit Küche](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=49). Seitenzahlen zählen ab dem PDF-Deckblatt. Wir leiten die Maße, Ansichten und Schnitte aus der Modellgeometrie ab. Die Blätter enthalten schematische Ergänzungen und eignen sich für den Modellbau. Für ein Bestandsaufmaß fehlen verifizierte Detailmaße.
 
 | Blatt als SVG | Inhalt | Druckmaßstab auf A3 quer |
 |---|---|---|
@@ -34,6 +34,7 @@ Die fünf Blätter zeigen unsere Rekonstruktion im Modellraster. Die historische
 | [A–03](cytron-a03.svg) | West- und Ostansicht mit Höhen ab Fußboden | 1 ∶ 100 |
 | [A–04](cytron-a04.svg) | Schnitte durch Wohnraum und Bäder | 1 ∶ 50 |
 | [A–05](cytron-a05.svg) | Innenansicht mit Bücherregal und Sofa. Oben Fotostudie ohne Maßstab, unten bemaßte Ansicht des Einbaus | 1 ∶ 25 |
+| [A–06](cytron-a06.svg) | Kaminecke. Oben perspektivische Studie, unten bemaßte Front und Schnitt C–C durch die auskragende Platte | 1 ∶ 25 |
 
 Beim PDF-Druck **100 % / Tatsächliche Größe** wählen und die Kontrollstrecke von 100 mm nachmessen. Jedes Blatt enthält direkte Quellenlinks. Die Browseransicht skaliert auf die Bildschirmbreite.
 
@@ -54,15 +55,25 @@ Die Brüstung am Eingang liegt im Modell jetzt zwei Plattenlagen höher. Das Fen
 
 Am Ostfenster nimmt die oberste Bücherreihe die ganze Länge der Sofalehne ein. Zum Kamin hin kommen drei Reihen hinzu. Das zeigt [Bild 03 des Neutra Institute](https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-3.jpg). [Sally Cytron Gati](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=35) beschreibt die eingebauten Regale über dem braunen Ledersofa.
 
-[Im 3D-Modell](https://open-brick-atlas.github.io/neutra-houses/?ansicht=regal) zeigt „Mit Ostfenster“ den Einbau vor der Brüstung. „Einbau in 8 Schritten“ blendet die Wand aus. Mit dem Schieberegler lässt sich der Aufbau vom zurückgesetzten Sockel bis zur glatten Deckplatte verfolgen. Die 46 Teile sind bereits in der Hausliste enthalten. Die Farben der Bücher, die Tiefe von einer Noppe und die Aufteilung in 7 + 5 + 2 Noppen sind Modellentscheidungen.
+[Im 3D-Modell](https://open-brick-atlas.github.io/neutra-houses/?ansicht=regal) zeigt „Mit Ostfenster“ den Einbau vor der Brüstung. „8 Schritte“ blendet die Wand aus. Mit dem Schieberegler lässt sich der Aufbau vom zurückgesetzten Sockel bis zur glatten Deckplatte verfolgen. Die 46 Teile sind bereits in der Hausliste enthalten. Die Farben der Bücher, die Tiefe von einer Noppe und die Aufteilung in 7 + 5 + 2 Noppen sind Modellentscheidungen.
 
 [Belege und Maßableitung](regal.md) · [Einbau mit Bauschritten](cytron-regal.ldr) · [Teileliste des Einbaus](cytron-regal.csv) · [Innenzeichnung](https://open-brick-atlas.github.io/neutra-houses/#regal)
+
+## Einbauten · Kaminecke und Holzschränke
+
+[![Blick nach Süden auf die Schrankfronten, den offenen Gaskamin und die gemeinsame Platte](kamin.svg)](cytron-a06.svg)
+
+In der [Wohnecke](https://open-brick-atlas.github.io/neutra-houses/?ansicht=wohnecke) geht das Bücherregal im rechten Winkel in zwei Schrankfelder über. Ihre Oberkante liegt auf Höhe der Haubenunterkante. Die niedrige Platte davor verbindet Schränke und Gaskamin. [Bild 02 des Neutra Institute](https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-2.jpg) zeigt die Fugen. Das Material der Platte ist offen. Der [Familienbericht](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=35) belegt die Drucköffnung der Holzschränke.
+
+Im [Kaminmodell](https://open-brick-atlas.github.io/neutra-houses/?ansicht=kamin) zeigt „9 Schritte“ den Aufbau vom Sockel bis zur Haube. Zwei glatte Fliesen ragen eine Noppe vor. Die Schrankfronten bleiben fest. Alle 18 Teile sind in der Hausliste enthalten.
+
+[Maße und Belege](kamin.md) · [Kamin mit Bauschritten](cytron-kamin.ldr) · [Teileliste des Kamins](cytron-kamin.csv) · [Innenzeichnung](https://open-brick-atlas.github.io/neutra-houses/#kamin)
 
 ## Modell in 1 ∶ 50
 
 [3D-Modell öffnen](https://open-brick-atlas.github.io/neutra-houses/#modell) · [LDraw](cytron.ldr) · [Teileliste](cytron.csv) · [Maßstabsrechner](https://open-brick-atlas.github.io/neutra-houses/massstab.html)
 
-Die Ansicht zeigt die 1.676 Teile des [Modells](cytron.json). Ziehen dreht, Mausrad oder zwei Finger zoomen, Umschalt + Ziehen oder zwei Finger verschieben. Ein Klick zeigt Element und LDraw-Farbnummer. Für die Orientierung von Blatt 47 „Grundriss“ wählen. „Sockel“ zeigt die Plattenlage am Schieberegler.
+Die Ansicht zeigt die 1.665 Teile des [Modells](cytron.json). Ziehen dreht, Mausrad oder zwei Finger zoomen, Umschalt + Ziehen oder zwei Finger verschieben. Ein Klick zeigt Element und LDraw-Farbnummer. Für die Orientierung von Blatt 47 „Grundriss“ wählen. „Sockel“ zeigt die Plattenlage am Schieberegler.
 
 Die Breite und Länge des Baukörpers einschließlich Carport entsprechen gerastert 34,4 × 40,8 cm, die angesetzte Höhe bis zur Dachhaut 6,4 cm. Überstände, Schornstein und Gelände kommen hinzu. Der Sockel misst 44,8 × 57,6 cm. Der Maßstabsrechner verändert nur seinen separaten Maßrahmen.
 
@@ -70,7 +81,7 @@ Die Breite und Länge des Baukörpers einschließlich Carport entsprechen gerast
 
 Im [Dachhub](https://open-brick-atlas.github.io/neutra-houses/?ansicht=dach) lässt sich das Dach mit den Oberlichtern und dem Schornstein anheben. Die Balken bleiben am Haus. Die Ansicht [Auflager](https://open-brick-atlas.github.io/neutra-houses/?ansicht=auflager) markiert die sechs Halteplatten. Unter [Dach allein](https://open-brick-atlas.github.io/neutra-houses/?ansicht=dachbau) zeigt der Schieberegler in sechs Schritten, wie die beiden versetzt verlegten Plattenlagen, die Dachhaut und die Aufbauten zusammenkommen. Im Grundriss verschwinden auch die Träger, damit die Zimmer zu sehen sind.
 
-Das [LDraw-Modell mit Baugruppen](cytron.mpd) trennt [Haus und Garten mit 1.425 Teilen](cytron-haus.csv) vom [Dach mit 251 Teilen](cytron-dach.csv). Wer die beiden Listen verwendet, hat bereits die vollständige Stückliste. Die Schritte gruppieren Teile nach Höhe. Eine Erprobung am Tisch steht noch aus. Das [Maßprotokoll](cytron.md#dach-als-eigene-baugruppe) erläutert die Annahmen.
+Das [LDraw-Modell mit Baugruppen](cytron.mpd) trennt [Haus und Garten mit 1.414 Teilen](cytron-haus.csv) vom [Dach mit 251 Teilen](cytron-dach.csv). Wer die beiden Listen verwendet, hat bereits die vollständige Stückliste. Die Schritte gruppieren Teile nach Höhe. Eine Erprobung am Tisch steht noch aus. Das [Maßprotokoll](cytron.md#dach-als-eigene-baugruppe) erläutert die Annahmen.
 
 ## Planregister
 
@@ -101,7 +112,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 [Lokale Ansicht](http://127.0.0.1:8000/) öffnen. Nach einer Entwurfsänderung in [cytron.py](cytron.py) die Teiledaten mit `python3 cytron.py`, den [Fassadenvergleich](fassaden.py) mit `python3 fassaden.py` und die Planmappe wie unten beschrieben neu erzeugen. Danach die Tests wiederholen. Die Website liest die JSON-Datei unmittelbar. Die CSV zählt nach LDraw-Teil und -Farbe. Die LDR-Datei enthält alle Teile in Weltkoordinaten, die MPD-Datei zusätzlich die Aufteilung in Baugruppen und Schritte.
 
-Die [Planerzeugung](plaene.py) liest die Teile aus `cytron.json` und verwendet für die Fassaden [ansichten.py](ansichten.py). `python3 plaene.py` schreibt fünf SVG-Blätter und die [Innenzeichnung](regal.svg) mit der Standardbibliothek. Die Detailzeichnungen für A–05 entstehen in [regalblatt.py](regalblatt.py). Für die PDF-Ausgabe mit identischen Zeichenbefehlen in einer virtuellen Umgebung ausführen.
+Die [Planerzeugung](plaene.py) liest die Teile aus `cytron.json` und verwendet für die Fassaden [ansichten.py](ansichten.py). `python3 plaene.py` schreibt sechs SVG-Blätter und die Innenzeichnungen zu [Regal](regal.svg) und [Kamin](kamin.svg) mit der Standardbibliothek. Die Detailzeichnungen für A–05 und A–06 entstehen in [regalblatt.py](regalblatt.py) und [kaminblatt.py](kaminblatt.py). Für die PDF-Ausgabe mit identischen Zeichenbefehlen in einer virtuellen Umgebung ausführen.
 
 ```sh
 python3 -m pip install reportlab==4.4.10
@@ -115,12 +126,13 @@ Der vorhandene GitHub-Actions-Workflow startet bei Push, Pull Request und manuel
 
 - [Maßstab](test_raster.py) und [Planbezug](test_cytron.py) einschließlich S-Form, Geschosshöhe, Fensterbändern, freier Einfahrt und drei Oberlichtern.
 - [Geometrie und Verbund](test_audit.py) einschließlich Prüffällen mit Kollision, Luftspalt, glatter Fliese, unverbundener Fundamentinsel und fehlerhafter Teileliste.
-- Vollständige Neuberechnung aller acht Exportdateien, Rückvergleich jeder LDraw-Platzierung und unabhängiges Nachzählen der CSV. Ein Negativtest entfernt alle 1×8-Platten aus der Liste.
+- Vollständige Neuberechnung aller zehn Exportdateien, Rückvergleich jeder LDraw-Platzierung und unabhängiges Nachzählen der CSV. Ein Negativtest entfernt alle 1×8-Platten aus der Liste.
 - Sockel ohne deckungsgleiche Fugenabschnitte. Innerhalb jeder Baugruppe greift jedes Teil oberhalb der Grundlage auf mindestens eine Noppe darunter. Die Zahlen zu Teilen und Einzelkontakten sind Grenzen dieses Entwurfs und bei Änderungen zu begründen.
 - [Baugruppen](test_modules.py) mit unabhängigem Rückvergleich von MPD und LDR, Addition der Teillisten, Verbund des Dachkerns vor dem Belegen, Auflage und Freiraum beim Abheben. Die 20 ausschließlich auf Fliesen ruhenden Dachplatten werden separat gezählt.
 - [Fassaden](test_fassaden.py) mit relativen Bildmaßen, Sensitivität gegenüber der Punktwahl, Abgleich der Balkenachsen und vollständigem Materialprofil des Ost- und Westfensters.
 - [Regal](test_regal.py) mit Bildproportionen, Profil aller vier Reihen, Fensteranschluss, eigenständigem Verbund und Rückvergleich der acht LDraw-Schritte mit dem Haus.
-- [Zeichnungen](test_plaene.py) mit Neuberechnung der fünf Planblätter und der Innenzeichnung, Schnittgeometrie, Fassaden, Kontrollstrecken, Quellenlinks und Abgleich des in der PDF hinterlegten SVG-Fingerabdrucks. Die CI benötigt dafür kein ReportLab.
-- [WebGL- und Canvas-Tests](test_viewer.py) in zwei Fenstergrößen mit Planwechsel, Lupe, tatsächlicher Pixelprobe, Regal mit acht Bauschritten, Dachschalter, Grundriss, Teileauswahl, Sockellagen, Dachhub, Haltepunkten und Dachaufbau. Die CI verlangt Chrome. Lokal ist alternativ Playwright mit `CHROME_HEADLESS_SHELL` nutzbar. Ohne Browser wird der lokale Webtest ausgewiesen und übersprungen.
+- [Kaminecke](test_kamin.py) mit Bildproportionen, freiem Überstand, Schrankfronten, Anschluss an Regal und Dach, Verbund in jedem Schritt sowie Rückvergleich aller neun LDraw-Schritte.
+- [Zeichnungen](test_plaene.py) mit Neuberechnung der sechs Planblätter und beider Innenzeichnungen, Schnittgeometrie, Fassaden, Kontrollstrecken, Quellenlinks und Abgleich des in der PDF hinterlegten SVG-Fingerabdrucks. Die CI benötigt dafür kein ReportLab.
+- [WebGL- und Canvas-Tests](test_viewer.py) in zwei Fenstergrößen mit Planwechsel, Lupe, tatsächlicher Pixelprobe, Wohnecke, Regal mit acht und Kamin mit neun Bauschritten, Dachschalter, Grundriss, Teileauswahl, Sockellagen, Dachhub, Haltepunkten und Dachaufbau. Die CI verlangt Chrome. Lokal ist alternativ Playwright mit `CHROME_HEADLESS_SHELL` nutzbar. Ohne Browser wird der lokale Webtest ausgewiesen und übersprungen.
 
 Die [Auswertung](cytron.json) steht im Feld `report`. Die Prüfungen erkennen Fehler in der digitalen Konstruktion. Aussagen zu Klemmkraft, Durchbiegung, Farblieferbarkeit und Montagefolge erfordern zusätzliche Nachweise. Die Liste ist keine Bestellfreigabe. Die historischen Zeichnungen und Fotografien verbleiben bei den jeweiligen Sammlungen.

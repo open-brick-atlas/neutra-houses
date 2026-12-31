@@ -1,6 +1,6 @@
 """Eigenzeichnungen zum Cytron House. Blattmaße in Millimetern, Ursprung oben links.
 
-python3 plaene.py         schreibt fünf A3-Blätter und regal.svg (Standardbibliothek)
+python3 plaene.py         schreibt sechs A3-Blätter sowie regal.svg und kamin.svg (Standardbibliothek)
 python3 plaene.py --pdf   zusätzlich die druckbare Mappe (ReportLab 4.4.10)
 """
 from math import sin, cos, pi
@@ -12,13 +12,14 @@ import sys
 from ansichten import ansichten
 from cytron import FLOOR, GLASS, WOOD, LEATHER
 from regalblatt import innenansicht, modellansicht
+import kaminblatt
 
 ROOT=Path(__file__).parent
 BLUE={'ink':'#fcfbeb','soft':'#cce2ed','dim':'#88aec8','bg':'#113e64','shade':'#2a587b','none':'none'}
 DOSSIER='https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page='
 INSTITUTE='https://neutra.org/project/mr-and-mrs-leo-cytron-house/'
 GETTY='https://www.getty.edu/research/collections/component/10TYB6'
-TITLES=['Grundriss','Dach und Garten','West und Ost','Schnitte A und B','Innenansicht · Bücherregal']
+TITLES=['Grundriss','Dach und Garten','West und Ost','Schnitte A und B','Innenansicht · Bücherregal','Kamin und Schränke']
 NAMES=[f'cytron-a0{i}.svg' for i in range(1,len(TITLES)+1)]
 PDF='Cytron-House-Plaene-A3.pdf'
 
@@ -145,6 +146,11 @@ def plan(s,parts):
     for i in range(14,29,2):line(i,31,i,34,.13,'dim')
     roof=[(0,-3),(14,-3),(14,16),(44,16),(44,52),(28,52),(28,34),(14,34),(14,40),(0,40),(0,-3)]
     for p,q in zip(roof,roof[1:]):line(*p,*q,.26,'soft','2 1.4')
+    # Durchlaufende Kaminplatte und beide Schrankfelder unter der Schnittebene.
+    for p in parts:
+        if p['group']!='hearth' or p['z'] not in (FLOOR+1,FLOOR+2):continue
+        box(p['x'],p['y'],p['w'],p['d'],'shade' if p['z']==FLOOR+2 else 'bg','soft',.26)
+    s.text(X(15.96),Y(25),'KAMIN   /   A–06',2.45,'middle',mono=True,space=.26,rotate=-90)
     cut=FLOOR+7 # 1.12 m
     for p in parts:
         a,b,w,d=(p[k] for k in ('x','y','w','d'))
@@ -482,10 +488,50 @@ def shelf(s,parts):
        ('Stadt Los Angeles · Gesamtplan, Bl. 47',DOSSIER+'47')])
 
 
+def kamin_svg():
+    s=Sheet(6,25)
+    kaminblatt.raumstudie(s)
+    return s.svg('22 34 252 112','Open Brick Atlas · Studie nach Bild 02 und 03. Die Platte '
+                 'vor dem Kamin reicht links vor den Schränken bis zum Bücherregal.')
+
+
+def hearth(s,parts):
+    s.text(22,28,'01    Blick nach Süden',4.5,bold=True)
+    s.text(274,28,'OSTEN LINKS    /    STUDIE NACH BILD 02 UND 03    /    OHNE MASSSTAB',3.1,'end',mono=True,space=.21)
+    s.line(22,31,274,31,.19,'dim')
+    kaminblatt.raumstudie(s)
+    s.text(22,151.5,'02    Vorderansicht im Modell',4.5,bold=True)
+    s.text(194,151.5,'1 : 25',3.1,'end',mono=True,space=.21)
+    s.text(203,151.5,'03    Schnitt C–C',4.5,bold=True)
+    s.text(274,151.5,'1 : 25',3.1,'end',mono=True,space=.21)
+    s.line(22,154.5,194,154.5,.19,'dim')
+    s.line(203,154.5,274,154.5,.19,'dim')
+    kaminblatt.modell(s,parts,dim)
+    frame(s,[
+      (95,'01    Vom Regal zur Feuerstelle',[
+       'Links stößt das Regal an die Schränke. Eine',
+       'schmale Platte mit sichtbaren Fugen verbindet',
+       'die Schrankfront mit dem offenen Gaskamin.',
+       'Schmuck und Wandbild sind frei angedeutet.']),
+      (131,'02    Kaminfront',[
+       'Die beiden Schrankfelder reichen bis zur',
+       'Unterkante der Haube. Diese Höhe von 0,96 m',
+       'entspricht im Modell sechs Plattenlagen.',
+       'Die Schränke bleiben im Modell geschlossen.']),
+      (165,'03    Blick nach Westen',[
+       'Die Platte ragt eine Noppe über den Sockel',
+       'hinaus. Die Haube endet über der Sockelkante.'])
+    ],[('Neutra Institute · Kamin, Bild 02',
+        'https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-2.jpg'),
+       ('Neutra Institute · Regal, Bild 03',
+        'https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-3.jpg'),
+       ('Stadt Los Angeles · Familienbericht, Bl. 35',DOSSIER+'35')])
+
+
 def sheets():
     parts=json.loads((ROOT/'cytron.json').read_text(encoding='utf-8'))['parts']
-    for i,paint in enumerate((plan,site,elevations,sections,shelf),1):
-        s=Sheet(i,(100,100,100,50,25)[i-1])
+    for i,paint in enumerate((plan,site,elevations,sections,shelf,hearth),1):
+        s=Sheet(i,(100,100,100,50,25,25)[i-1])
         paint(s,parts)
         yield s
 
@@ -502,7 +548,7 @@ def pdf(drawings,filename):
     canvas=Canvas(str(filename),pagesize=(420*mm,297*mm),invariant=True, pageCompression=1)
     canvas.setCreator('Open Brick Atlas')
     canvas.setSubject('Eigenzeichnungen nach dem Modell im Maßstab 1:50. A3 quer, Druck bei 100 %.')
-    canvas.setTitle('Cytron House | Fünf Modellzeichnungen')
+    canvas.setTitle('Cytron House | Sechs Modellzeichnungen')
     canvas.setAuthor('Open Brick Atlas')
     canvas.setKeywords(fingerprint(drawings))
     for s in drawings:
@@ -550,6 +596,7 @@ if __name__=='__main__':
     for name,drawing in zip(NAMES,drawings):
         (ROOT/name).write_bytes(drawing.svg().encode())
     (ROOT/'regal.svg').write_bytes(study_svg().encode())
+    (ROOT/'kamin.svg').write_bytes(kamin_svg().encode())
     if '--pdf' in sys.argv:
         import os
         from reportlab import rl_config

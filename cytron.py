@@ -157,13 +157,31 @@ class Build:
         wall(29,34,1,17)
         wall(42,49,1,1,STONE)
         wall(42,40,1,1,STONE)
+        self.fireplace()
+
+    def fireplace(self):
+        """South wall of the living area. See kamin.md, Shulman 02 and 03."""
         self.g='hearth'
-        wall(12,21,1,5,STONE)
-        wall(13,21,1,1)
-        wall(13,25,1,1)
-        wall(13,22,1,3,CHAR,h=6)
-        wall(13,22,1,3,WHITE,10,9)
-        self.smooth(STONE,14,21,1,7,4)
+        # A continuous 2×8 plinth grips the inner half of both projecting tiles.
+        self.part('3034',CHAR,12,21,4,True)
+        self.part('3460',STONE,12,21,5,True)
+        for y in (21,25):
+            self.part('87079',STONE,13,y,5,True)
+
+        # Recessed firebox. Stagger the short masonry joints. There is air in
+        # front of the backing and below the projecting half of the white hood.
+        for z,widths in [(6,(1,2)),(7,(3,)),(8,(2,1)),(9,(3,))]:
+            y=21
+            for w in widths:
+                self.part(PLATES[w,1],STONE,12,y,z,w>1)
+                y+=w
+        self.part('3005',SILVER,12,24,6)
+        self.part('3024',SILVER,12,24,9)
+        for y in (25,27):
+            self.part('3004',CREAM,12,y,6,True)
+        self.part('2431',CORK,12,25,9,True)
+        for z in (10,13,16):
+            self.part('3001',WHITE,12,21,z,True)
 
     def bookcase(self):
         """One built-in, viewed from the west. See regal.md and Shulman 02–04."""
@@ -245,17 +263,22 @@ class Build:
         studs=set()
         for p in self.parts:
             if p['z']==4: studs |= rect(p['x'],p['y'],p['w'],p['d'])
-        self.fill(CORK,ROOMS & studs,3)
+        # A long plate ties the back of the built-in to the east wall.
+        tie=rect(14,29,12,2)
+        if not tie<=studs:
+            raise ValueError('Bodenanschluss am Ostfenster unterbrochen')
+        self.part('2445',WOOD,14,29,3)
+        self.fill(CORK,(ROOMS & studs)-tie,3)
         for cells,c in [(rect(0,0,12,13),CREAM),(rect(0,13,8,14),SILVER),(ROOMS,CORK)]:
             area=(ROOMS & cells)-studs
             if c==CORK:
-                # Reserve the strips at the case and below the projecting seat.
-                # Two 4+3 runs avoid leaving 1×1 tiles in the living room.
-                for x,y in [(12,28),(19,27)]:
-                    strip=rect(x,y,7,1)
+                # The plinth now ends at the case. Leave a tiled floor beneath
+                # the projecting edge of the hearth and beneath the seat.
+                for x,y,w,d in [(14,21,1,4),(14,25,1,3),(14,28,5,1),(19,27,7,1)]:
+                    strip=rect(x,y,w,d)
                     if not strip<=area:
-                        raise ValueError('Boden am Bücherregal belegt')
-                    self.fill(c,strip,3,TILES,limit=4)
+                        raise ValueError('Boden der Kaminecke belegt')
+                    self.fill(c,strip,3,TILES,limit=3 if w==5 else 4)
                     area-=strip
             self.fill(c,area,3,TILES,axis=1)
             studs |= area
@@ -299,7 +322,12 @@ class Build:
         self.box(WOOD,29,49,14,2,19)
         points=region([(p['x'],p['y'],p['w'],p['d']) for p in self.parts if p['z']+p['h']==19])
         beams=region([(p['x'],p['y'],p['w'],p['d']) for p in self.parts if p['group']=='beams'])
-        self.fill(WHITE,points-beams,19,axis=1)
+        # Keep the existing five-stud bearing line over the four-stud hood.
+        # The last 2×2 bears on one row and projects one stud to the east.
+        self.part('3021',WHITE,12,21,19,True)
+        self.part('3022',WHITE,12,24,19)
+        points |= rect(12,25,2,1)
+        self.fill(WHITE,points-beams-rect(12,21,2,5),19,axis=1)
         # Flush tiles at the separation plane, apart from six locating plates.
         pads=region(PADS)
         for x,y,w,d in PADS:
@@ -427,18 +455,23 @@ def modules(parts):
     return house,flat,stats
 
 
-def shelf_parts(parts):
-    # Translate to the footprint of the built-in for an independent trial build.
-    return [dict(p,x=p['x']-12,y=p['y']-27,z=p['z']-FLOOR)
-            for p in parts if p['group']=='shelf']
+def detail_parts(parts,group):
+    """Translate a built-in to its own footprint, preserving build order."""
+    items = [p for p in parts if p['group']==group]
+    x0,y0 = (min(p[key] for p in items) for key in ('x','y'))
+    return [dict(p,x=p['x']-x0,y=p['y']-y0,z=p['z']-FLOOR) for p in items]
 
 def outputs():
     parts=build()
     csv=inventory(parts)
     report=check(parts,csv)
     house,flat,report['modules']=modules(parts)
-    shelf=shelf_parts(house)
-    report['shelf']=check(shelf,inventory(shelf))
+    details={}
+    for group,name in [('shelf','cytron-regal'),('hearth','cytron-kamin')]:
+        items=detail_parts(house,group)
+        details[name+'.csv']=inventory(items)
+        details[name+'.ldr']=ldraw(items,name+'.ldr',steps=True)
+        report[group]=check(items,details[name+'.csv'])
     if report['hanging']!=report['modules']['interface']['resting_only']:
         raise ValueError('Unerwartete Teile ohne unteren Noppenkontakt')
     for offset in [(0,0),(2,12)]:
@@ -449,8 +482,7 @@ def outputs():
     return {'cytron.json': json.dumps(dict(scale=50,parts=parts,report=report),separators=(',',':'))+'\n',
             'cytron.csv':csv,'cytron.ldr':ldraw(parts),'cytron.mpd':multipart(house,flat),
             'cytron-haus.csv':inventory(house),'cytron-dach.csv':inventory(flat),
-            'cytron-regal.csv':inventory(shelf),
-            'cytron-regal.ldr':ldraw(shelf,'cytron-regal.ldr',steps=True)}
+            **details}
 
 if __name__=='__main__':
     files=outputs()

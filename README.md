@@ -1,17 +1,17 @@
 # Richard Neutra · Wohnhäuser in Kalifornien
 
-[Maßstabsstudie öffnen](https://open-brick-atlas.github.io/neutra-houses/) · [HTML-Datei](index.html) · [Berechnung](raster.py) · [Prüfungen](test_raster.py)
+[Cytron House in 3D öffnen](https://open-brick-atlas.github.io/neutra-houses/) · [Grundlagen](cytron.md) · [LDraw](cytron.ldr) · [Teileliste](cytron.csv) · [Maßstabsrechner](https://open-brick-atlas.github.io/neutra-houses/massstab.html) · [CI](https://github.com/open-brick-atlas/neutra-houses/actions)
 
-Welche Fensterteilungen, Raumhöhen und Dachüberstände lassen sich im selben Maßstab bauen? Ausgangspunkt sind gezeichnete oder schriftlich belegte Maße. Die Unterlagen bestimmen, wie weit sich jeder Entwurf bereits rekonstruieren lässt.
+**Studie 01 · Cytron House, 1961.** Ein S-förmiges Wohnhaus, an dem sich die Fensterachsen, der Dachrand und der Übergang vom Wohnraum zur Terrasse im Maßstab 1 ∶ 50 untersuchen lassen. Die Ansicht zeigt die 1.646 Teile des [Modells](cytron.json). Ziehen dreht, Mausrad oder zwei Finger zoomen, Umschalt + Ziehen oder zwei Finger verschieben. Ein Klick zeigt Element und LDraw-Farbnummer. Für die Orientierung von Blatt 47 „Grundriss“ wählen. „Sockel“ zeigt die Plattenlage am Schieberegler.
 
-**Erste Studie · Cytron House, 1961.** Bei 1 ∶ 50 passen die drei Rahmenmaße aus dem Bauantrag auf 51 × 43 Noppen bei 20 Platten Höhe. Das ergibt 40,8 × 34,4 × 6,4 cm. Der größte Rundungsfehler der drei Maße bleibt unter einem halben Millimeter. Wie nahe das Modell dem Haus kommt, entscheidet sich an den Versätzen des S-förmigen Grundrisses, den Glasflächen und der schlanken Dachkante.
+Die Breite und Länge des Baukörpers einschließlich Carport entsprechen gerastert 34,4 × 40,8 cm, die angesetzte Höhe bis zur Dachhaut 6,4 cm. Überstände, Schornstein und Gelände kommen hinzu. Der Sockel misst 44,8 × 57,6 cm. Der Maßstabsrechner verändert nur seinen separaten Maßrahmen.
 
 ## Planregister
 
 | Haus | Urheber der untersuchten Bauphase | Stand | Was bereits überprüfbar ist |
 |---|---|---|---|
 | [Connell](connell.md) · Pebble Beach | Richard J. Neutra | Fertigstellung 1958 | Zwei Geschosse, Dachplan, Tragwerk und vier Ansichten in fünf Planabbildungen. |
-| [Cytron](cytron.md) · Los Angeles | Richard J. Neutra | Fertigstellung 1961 | Gesamtplan, zwei Detailausschnitte und drei Maße aus dem Bauantrag. |
+| [Cytron](cytron.md) · Los Angeles | Richard J. Neutra | Fertigstellung 1961 | Erste 3D-Studie mit gerastertem Grundriss, Einrichtung und Garten. |
 | [VDL II](vdl-ii.md) · Los Angeles | Richard und Dion Neutra | Wiederaufbau 1966 | Grundrisse, Ansichten, perspektivische Schnitte und das Entwurfsraster. |
 
 Die [Richard and Dion Neutra Papers der UCLA](https://www.library.ucla.edu/collections/explore/neutra-richard-and-dion-papers/) und das [Archivverzeichnis des Neutra Institute](https://neutra.org/resources/) helfen bei der Suche nach weiteren Blättern.
@@ -22,19 +22,25 @@ Die [Richard and Dion Neutra Papers der UCLA](https://www.library.ucla.edu/colle
 2. **Maßketten abgleichen.** Blatt, Fundstelle, Einheit und Bezugspunkt notieren. Für jedes Maß kenntlich machen, ob es angeschrieben, aus einer Zeichnung abgenommen oder geschätzt ist. Bei Abweichungen beide Lesarten aufbewahren.
 3. **Alle Achsen gleich skalieren.** Das Abstandsmaß der Noppen beträgt 8 mm. Eine Plattenlage entspricht 3,2 mm, ein Standardstein drei Lagen. Die Noppenhöhe kommt beim Stapeln nicht hinzu. Die Modellbasis liegt außerhalb der Gebäudehöhe.
 4. **Eine charakteristische Ecke bauen.** Fensterachsen und Dachkante sind bessere erste Prüfstellen als eine gefüllte Grundplatte. Vorderansicht und Schnitt mit der Vorlage vergleichen. Erst danach die gesamte Skelettkonstruktion festlegen.
-5. **Baubarkeit prüfen.** Für jedes Haus sind später ein LDraw-Modell, ein Plan und eine aus demselben Stand erzeugte Teileliste vorgesehen. Für den Verbund und den Abgleich von Bestelllisten ist das [Skyline Toolset](https://github.com/open-brick-atlas/skyline-toolset) vorgesehen. Seitlich versetzte Teile und auskragende Dächer brauchen eine zusätzliche Prüfung am realen Modell.
+5. **Baubarkeit prüfen.** Die Prüfungen in [audit.py](audit.py) arbeiten auf dem Raster der Modellteile. Sie folgen den Grundfragen des [Skyline Toolsets](https://github.com/open-brick-atlas/skyline-toolset) zu Bestellumfang, Verbund und Fugen. Die Auswertung läuft hier eigenständig mit LDraw-IDs.
 
-## Maßstabsprobe öffnen
+## Reproduzieren und prüfen
 
-Die Datei `index.html` läuft auch lokal im Browser. Die Zeichnung zeigt den Maßrahmen des Bauantrags. Die tatsächliche Gebäudekontur ist noch zu rekonstruieren. Für die automatisierten Prüfungen genügt Python 3.10 oder höher ohne zusätzliche Pakete.
+Python ab 3.10, für den Browsertest Chrome oder Chromium. Der WebGL-Viewer verwendet eine lokale Kopie von Three.js r170 mit [MIT-Lizenz](three-license.md). Keine externen Skripte oder Dienste zur Anzeige erforderlich.
 
 ```sh
 python3 -m unittest -v
-python3 raster.py x 50 804
-python3 raster.py y 50 677
-python3 raster.py z 50 126
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Die drei Argumente sind die Achse, der Nenner N des Maßstabs 1 ∶ N und eine oder mehrere absolute Koordinaten in Zoll. Brüche wie `13/2` sind zulässig. Der angegebene Fehler ist das gerundete Modellmaß abzüglich des idealen Modellmaßes. Die Rundung erfolgt je Achse ab einem gemeinsamen Nullpunkt. Dadurch addieren sich die Fehler benachbarter Einzelstrecken nicht über die Länge einer Fassade.
+[Lokale Ansicht](http://127.0.0.1:8000/) öffnen. Nach einer Entwurfsänderung in [cytron.py](cytron.py) die Ausgaben mit `python3 cytron.py` neu erzeugen und erneut testen. Die Website liest die JSON-Datei unmittelbar. Die CSV zählt nach LDraw-Teil und -Farbe. Das LDraw-Modell ist eine zusammenhängende Baugruppe ohne Bauschritte.
 
-**Stand der Arbeit.** Quellenstudie und Rasterberechnung vom 31. Dezember 2026. Für keines der Häuser liegt ein geprüfter Bauplan aus Klemmbausteinen vor. Die historischen Zeichnungen und Fotografien verbleiben bei den jeweiligen Sammlungen. Die Verweise führen direkt zu den Fundstellen.
+Der vorhandene GitHub-Actions-Workflow startet bei Push, Pull Request und manuell alle `test_*.py`. Die Tests prüfen unter anderem die folgenden Punkte.
+
+- [Maßstab](test_raster.py) und [Planbezug](test_cytron.py) einschließlich S-Form, Geschosshöhe, Fensterbändern, freier Einfahrt und drei Oberlichtern.
+- [Geometrie und Verbund](test_audit.py) einschließlich Prüffällen mit Kollision, Luftspalt, glatter Fliese, unverbundener Fundamentinsel und fehlerhafter Teileliste.
+- Vollständige Neuberechnung aller drei Exportdateien, Rückvergleich jeder LDraw-Platzierung und unabhängiges Nachzählen der CSV. Ein Negativtest entfernt alle 1×8-Platten aus der Liste.
+- Sockel ohne deckungsgleiche Fugenabschnitte. Kein Teil oberhalb der ersten Lage ohne Kontakt von unten. Die Zahlen zu Teilen und Einzelkontakten sind Grenzen dieses Entwurfs und bei Änderungen zu begründen.
+- [WebGL-Test](test_viewer.py) in zwei Fenstergrößen mit tatsächlicher Pixelprobe, Dachschalter, Grundriss, Teileauswahl und Sockellagen. Die CI verlangt Chrome. Lokal ist alternativ Playwright mit `CHROME_HEADLESS_SHELL` nutzbar. Ohne Browser wird der lokale Webtest ausgewiesen und übersprungen.
+
+Die [Auswertung](cytron.json) steht im Feld `report`. Die Prüfungen erkennen Fehler in der digitalen Konstruktion. Aussagen zu Klemmkraft, Durchbiegung, Farblieferbarkeit und Montagefolge erfordern zusätzliche Nachweise. Die Liste ist keine Bestellfreigabe. Die historischen Zeichnungen und Fotografien verbleiben bei den jeweiligen Sammlungen.

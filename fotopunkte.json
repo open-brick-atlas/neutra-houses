@@ -12,6 +12,8 @@
     "source": "https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-3.jpg",
     "size": [768, 622],
     "top_sill_base": [177, 276, 410],
+    "shelf_edges_y": [276, 308, 342, 374, 410],
+    "lower_bay_x": [248, 478],
     "sensitivity_px": 4
   },
   "east_bays": {

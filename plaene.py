@@ -1,6 +1,6 @@
 """Eigenzeichnungen zum Cytron House. Blattmaße in Millimetern, Ursprung oben links.
 
-python3 plaene.py         schreibt vier einzeln lesbare SVGs (Standardbibliothek)
+python3 plaene.py         schreibt fünf A3-Blätter und regal.svg (Standardbibliothek)
 python3 plaene.py --pdf   zusätzlich die druckbare Mappe (ReportLab 4.4.10)
 """
 from math import sin, cos, pi
@@ -10,15 +10,16 @@ from hashlib import sha256
 import json
 import sys
 from ansichten import ansichten
-from cytron import FLOOR, GLASS
+from cytron import FLOOR, GLASS, WOOD, LEATHER
+from regalblatt import innenansicht, modellansicht
 
 ROOT=Path(__file__).parent
 BLUE={'ink':'#fcfbeb','soft':'#cce2ed','dim':'#88aec8','bg':'#113e64','shade':'#2a587b','none':'none'}
 DOSSIER='https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page='
 INSTITUTE='https://neutra.org/project/mr-and-mrs-leo-cytron-house/'
 GETTY='https://www.getty.edu/research/collections/component/10TYB6'
-TITLES=['Grundriss','Dach und Garten','West und Ost','Schnitte A und B']
-NAMES=[f'cytron-a0{i}.svg' for i in range(1,5)]
+TITLES=['Grundriss','Dach und Garten','West und Ost','Schnitte A und B','Innenansicht · Bücherregal']
+NAMES=[f'cytron-a0{i}.svg' for i in range(1,len(TITLES)+1)]
 PDF='Cytron-House-Plaene-A3.pdf'
 
 
@@ -43,10 +44,12 @@ class Sheet:
     def link(self,x,y,string,url):
         self.links.append((len(self.items),x,y,string,url))
         self.text(x,y,string,3.05,c='soft')
-    def svg(self):
+    def svg(self,view=None,description=None):
         title=f'Cytron House · A–0{self.index} · {TITLES[self.index-1]}'
-        a=[f'<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" role="img"><title>{title}</title>',
-           '<desc>Open Brick Atlas · Eigenzeichnung nach dem gerasterten Modell. Blattmaß A3 bei 100 %.</desc>']
+        size=f'viewBox="{view}"' if view else 'width="420mm" height="297mm" viewBox="0 0 420 297"'
+        desc=description or 'Open Brick Atlas · Eigenzeichnung nach dem gerasterten Modell. Blattmaß A3 bei 100 %.'
+        a=[f'<svg xmlns="http://www.w3.org/2000/svg" {size} role="img"><title>{title}</title>',
+           f'<desc>{escape(desc)}</desc>']
         links={i:url for i,x,y,string,url in self.links}
         for i,(tag,p,fill,stroke,w,opt) in enumerate(self.items):
             if tag=='text':
@@ -106,7 +109,7 @@ def frame(s,notes,sources):
     for i in range(10):
         s.rect(18+i*10,277,10,2.1,'ink' if i%2==0 else 'bg','ink',.2)
     for i in (0,2,4,6,8,10):
-        s.text(18+10*i,275.1,num(i*s.scale/100)+(' m' if i==10 else ''),2.65,'middle',mono=True)
+        s.text(18+10*i,275.1,num(i*s.scale/100).replace('.',',')+(' m' if i==10 else ''),2.65,'middle',mono=True)
     s.text(279,279.5,'KONTROLLSTRECKE   100 mm     /     A3  QUER',2.75,'end',mono=True,space=.2)
 
 
@@ -145,7 +148,7 @@ def plan(s,parts):
     cut=FLOOR+7 # 1.12 m
     for p in parts:
         a,b,w,d=(p[k] for k in ('x','y','w','d'))
-        if p['group']=='interior' and p['z']==4:
+        if p['group']=='interior' and p['z']==FLOOR:
             box(a+.07,b+.07,w-.14,d-.14,'shade','dim',.21)
         if p['group'] not in ('walls','hearth') or not p['z']<=cut<p['z']+p['h']:continue
         if p['color']==47:
@@ -174,7 +177,9 @@ def plan(s,parts):
         box(1.3,v+.3,1.4,3.4,'none','soft')
         s.circle(X(5.5),Y(v+1),1.85,'none','soft')
         s.circle(X(5),Y(v+3),2.55,'none','soft')
-    for u in (20,22,24):box(u-.8,27,2.1,1.9,'none','soft',.26)
+    box(12,29,14,1,'shade','soft',.25)
+    s.text(X(16.75),Y(29.76),'REGAL   /   A–05',2.48,'middle',mono=True,space=.26)
+    for u,w in [(19,2),(21,3),(24,2)]:box(u,27,w,2,'shade','soft',.26)
     box(20,23,5,2,'shade','soft',.28)
     for v in (21,22):
         for u in (40.6,41.45):s.circle(X(u),Y(v),1.12,'none','soft')
@@ -376,6 +381,8 @@ def sections(s,parts):
                         s.text(225,Z(z)-1.2,level,3.1,mono=True)
                 else:
                     for j in range(1,int(w/2)):s.line(X(a)+j*2-1,top+h,X(a)+j*2,top,.18,'soft')
+            elif p['group']=='shelf':
+                s.rect(X(a),top,w,h,{WOOD:'shade',LEATHER:'bg'}.get(p['color'],'soft'),'ink',.31)
             elif p['group']=='interior':
                 s.rect(X(a),top,w,h,'shade','ink',.31)
             elif p['group']=='roof':
@@ -385,8 +392,12 @@ def sections(s,parts):
         if tag=='A':
             dim(s,X(16),X(19),ground-70,'1,20')
             for u in (16,19):s.line(X(u),ground-71,X(u),Z(24)-1,.15,'soft')
-            for u,label in [(14,'Terrasse'),(22.5,'Tisch'),(28,'Sofa'),(34,'Zugang')]:
+            for u,label in [(14,'Terrasse'),(22.5,'Tisch'),(34,'Zugang')]:
                 s.text(X(u),ground-19,label,3.2,'middle',c='soft')
+            s.text(X(27.5),ground-29,'Regal',3.2,'middle',c='soft')
+            s.line(X(28.6),ground-29.8,X(29.5),Z(10.5),.2,'soft')
+            s.circle(X(29.5),Z(10.5),.53,'bg','none')
+            s.text(X(27.5),ground-14,'Sofa',3.2,'middle',c='soft')
             for u,v,text in [(19,31,'4,80'),(31,34,'1,20')]:
                 dim(s,X(u),X(v),ground+12,text)
                 for k in (u,v):s.line(X(k),ground+4,X(k),ground+14,.16,'dim')
@@ -411,7 +422,7 @@ def sections(s,parts):
       (95,'A    Vom Garten zum Eingang',[
        'Die Schnittlinie verläuft zwischen zwei Trägern.',
        'Westen liegt links. Hinter der hohen Verglasung',
-       'stehen Tisch und Sofa. Über dem Sofa beginnt',
+       'stehen Tisch und Sofa. Über dem Regal beginnt',
        'das östliche Fensterband in 1,28 m Höhe.']),
       (131,'B    Licht von oben',[
        'Die Schnittebene trifft beide Oberlichter. Unter',
@@ -425,10 +436,56 @@ def sections(s,parts):
        ('Wohntrakt und Küche, Bl. 49',DOSSIER+'49'),('Bauantrag von 1960 · Feld 10, Bl. 54',DOSSIER+'54')])
 
 
+def study_svg():
+    s=Sheet(5,25)
+    innenansicht(s)
+    return s.svg('22 34 252 112','Open Brick Atlas · Studie nach Bild 03. Über dem Sofa läuft eine '
+                 'Bücherreihe bis zum Kamin. Rechts vom Sofa sind vier Reihen sichtbar.')
+
+
+def shelf(s,parts):
+    s.text(22,28,'01    Blick nach Osten',4.5,bold=True)
+    s.text(274,28,'NORDEN LINKS    /    STUDIE NACH BILD 03    /    OHNE MASSSTAB',3.1,'end',mono=True,space=.21)
+    s.line(22,31,274,31,.19,'dim')
+    innenansicht(s)
+    s.text(22,155,'02    Einbau im Modell',4.5,bold=True)
+    s.text(274,155,'14 NOPPEN    /    8 LAGEN    /    1 : 25',3.1,'end',mono=True,space=.21)
+    s.line(22,158,274,158,.19,'dim')
+    modellansicht(s,parts)
+    for x,label in [(92,'LEHNE'),(188,'VIER REIHEN'),(244,'ABSCHLUSS')]:
+        s.text(x,233,label,2.95,'middle',mono=True,space=.2)
+    for a,b,width in [(36,148,'2,80'),(148,228,'2,00'),(228,260,'0,80')]:
+        dim(s,a,b,243,width)
+    for x in (36,148,228,260):
+        s.line(x,226,x,255 if x in (36,260) else 245,.16,'dim')
+    dim(s,36,260,253,'5,60')
+    for y in (172.8,224):s.line(261,y,274,y,.16,'dim')
+    dim(s,172.8,224,272,'1,28',True)
+    frame(s,[
+      (95,'01    Vom Sofa zum Kamin',[
+       'Eine Reihe Bücher läuft hinter dem Ledersofa',
+       'weiter. Rechts davon reichen drei weitere Reihen',
+       'bis zum Boden. Im zweiten Fach von unten liegen',
+       'zwei Stapel neben den stehenden Büchern.',
+       'Die Buchrücken sind frei gezeichnet.']),
+      (136,'02    Lage für Lage',[
+       'Die Ansicht zeigt die Teile in der hinteren Reihe,',
+       'ohne Sitzfläche. Helle Felder fassen Bücher zu',
+       'Gruppen zusammen. Die dünnen Fachböden des',
+       'Vorbilds sind im Modell je eine Plattenlage stark.']),
+      (168,'Annahmen',[
+       'Die Länge folgt dem Fensterband. Die Regaltiefe',
+       'von einer Noppe entspricht im Raster 0,40 m.'])
+    ],[('Neutra Institute · Shulman Photo Archive, Bild 03',
+        'https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-3.jpg'),
+       ('Stadt Los Angeles · Familienbericht, Bl. 35',DOSSIER+'35'),
+       ('Stadt Los Angeles · Gesamtplan, Bl. 47',DOSSIER+'47')])
+
+
 def sheets():
     parts=json.loads((ROOT/'cytron.json').read_text(encoding='utf-8'))['parts']
-    for i,paint in enumerate((plan,site,elevations,sections),1):
-        s=Sheet(i,50 if i==4 else 100)
+    for i,paint in enumerate((plan,site,elevations,sections,shelf),1):
+        s=Sheet(i,(100,100,100,50,25)[i-1])
         paint(s,parts)
         yield s
 
@@ -445,7 +502,7 @@ def pdf(drawings,filename):
     canvas=Canvas(str(filename),pagesize=(420*mm,297*mm),invariant=True, pageCompression=1)
     canvas.setCreator('Open Brick Atlas')
     canvas.setSubject('Eigenzeichnungen nach dem Modell im Maßstab 1:50. A3 quer, Druck bei 100 %.')
-    canvas.setTitle('Cytron House | Vier Modellzeichnungen')
+    canvas.setTitle('Cytron House | Fünf Modellzeichnungen')
     canvas.setAuthor('Open Brick Atlas')
     canvas.setKeywords(fingerprint(drawings))
     for s in drawings:
@@ -492,6 +549,7 @@ if __name__=='__main__':
     drawings=list(sheets())
     for name,drawing in zip(NAMES,drawings):
         (ROOT/name).write_bytes(drawing.svg().encode())
+    (ROOT/'regal.svg').write_bytes(study_svg().encode())
     if '--pdf' in sys.argv:
         import os
         from reportlab import rl_config

@@ -101,11 +101,6 @@
 <rect x="63.28" y="163.28" width="7.44" height="15.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
 <rect x="95.28" y="163.28" width="7.44" height="15.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
 <rect x="95.28" y="179.28" width="7.44" height="3.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
-<rect x="115.28" y="155.28" width="15.44" height="7.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
-<rect x="131.28" y="155.28" width="3.44" height="7.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
-<rect x="135.28" y="151.28" width="23.44" height="7.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
-<rect x="159.28" y="151.28" width="3.44" height="11.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
-<rect x="135.28" y="159.28" width="23.44" height="3.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
 <rect x="139.28" y="135.28" width="15.44" height="7.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
 <rect x="155.28" y="135.28" width="3.44" height="7.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
 <rect x="179.28" y="131.28" width="7.44" height="7.44" fill="#2a587b" stroke="#88aec8" stroke-width="0.21"/>
@@ -239,9 +234,11 @@
 <rect x="64.2" y="128.2" width="5.6" height="13.6" fill="none" stroke="#cce2ed" stroke-width="0.22"/>
 <circle cx="81" cy="131" r="1.85" fill="none" stroke="#cce2ed" stroke-width="0.22"/>
 <circle cx="79" cy="139" r="2.55" fill="none" stroke="#cce2ed" stroke-width="0.22"/>
-<rect x="135.8" y="151" width="8.4" height="7.6" fill="none" stroke="#cce2ed" stroke-width="0.26"/>
-<rect x="143.8" y="151" width="8.4" height="7.6" fill="none" stroke="#cce2ed" stroke-width="0.26"/>
-<rect x="151.8" y="151" width="8.4" height="7.6" fill="none" stroke="#cce2ed" stroke-width="0.26"/>
+<rect x="107" y="159" width="56" height="4" fill="#2a587b" stroke="#cce2ed" stroke-width="0.25"/>
+<text font-family="Courier New,monospace" font-size="2.48" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.26" transform="translate(126 162.04) rotate(0)">REGAL   /   A–05</text>
+<rect x="135" y="151" width="8" height="8" fill="#2a587b" stroke="#cce2ed" stroke-width="0.26"/>
+<rect x="143" y="151" width="12" height="8" fill="#2a587b" stroke="#cce2ed" stroke-width="0.26"/>
+<rect x="155" y="151" width="8" height="8" fill="#2a587b" stroke="#cce2ed" stroke-width="0.26"/>
 <rect x="139" y="135" width="20" height="8" fill="#2a587b" stroke="#cce2ed" stroke-width="0.28"/>
 <circle cx="221.4" cy="127" r="1.12" fill="none" stroke="#cce2ed" stroke-width="0.22"/>
 <circle cx="224.8" cy="127" r="1.12" fill="none" stroke="#cce2ed" stroke-width="0.22"/>

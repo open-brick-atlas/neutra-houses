@@ -1,0 +1,343 @@
+"""Cytron House, 1961. Coordinates on sheet 47: +x north, +y east, z in plates.
+Interior/facade positions are raster interpretations. See cytron.md for evidence.
+"""
+import json
+from collections import Counter
+from pathlib import Path
+from itertools import product
+from audit import check
+
+WHITE, CHAR, STONE, SILVER, CREAM, CORK, WOOD, GLASS = 15, 0, 72, 71, 19, 28, 70, 47
+GREEN, PINE, OLIVE, LEAF, WATER, BLUE = 2, 288, 330, 378, 3, 1
+# LDraw ID, long dimension along x unless square.
+PLATES = {(1,1):'3024',(2,1):'3023',(3,1):'3623',(4,1):'3710',(6,1):'3666',
+          (8,1):'3460',(10,1):'4477',(12,1):'60479',(2,2):'3022',(3,2):'3021',
+          (4,2):'3020',(6,2):'3795',(8,2):'3034',(10,2):'3832',(12,2):'2445',
+          (14,2):'91988',(16,2):'4282',(4,4):'3031',(6,4):'3032',(8,4):'3035',
+          (10,4):'3030',(12,4):'3029',(6,6):'3958',(8,6):'3036',(10,6):'3033',
+          (12,6):'3028',(14,6):'3456',(16,6):'3027',(8,8):'41539',(16,8):'92438'}
+BRICKS = {(1,1):'3005',(2,1):'3004',(3,1):'3622',(4,1):'3010',(6,1):'3009',
+          (8,1):'3008',(10,1):'6111',(12,1):'6112',(2,2):'3003',(3,2):'3002',
+          (4,2):'3001',(6,2):'2456',(8,2):'3007'}
+TILES = {(1,1):'3070b',(2,1):'3069b',(3,1):'63864',(4,1):'2431',(6,1):'6636',
+         (8,1):'4162',(2,2):'3068b',(4,2):'87079'}
+SPECIAL = {'59349':(6,1,15,True),'4215b':(4,1,9,True),'2454b':(2,1,15,True),
+           '3941':(2,2,3,True),'4032a':(2,2,1,True),'14769':(2,2,1,False),
+           '4073':(1,1,1,True),'98138':(1,1,1,False)}
+CAT = {id:(w,d,h,top) for table,h,top in [(PLATES,1,True),(BRICKS,3,True),(TILES,1,False)]
+       for (w,d),id in table.items()} | SPECIAL
+FLOOR = 4
+WINGS = [(0,0,12,37),(12,19,17,12),(29,19,14,15)]
+CARPORT = (29,34,14,17)
+def rect(x,y,w,d):
+    return set(product(range(x,x+w),range(y,y+d)))
+def region(boxes):
+    return set().union(*(rect(*r) for r in boxes))
+ROOMS = region(WINGS)
+OUTLINE = ROOMS | rect(*CARPORT)
+SITE = rect(-6,-8,56,72)
+SOUTH = rect(0,-3,14,43)
+ROOF = SOUTH | rect(14,16,30,18) | rect(28,34,16,18)
+SKY = [(4,15),(4,22),(37,23)]
+
+def inventory(parts):
+    counts=Counter((p['id'],p['color']) for p in parts)
+    return 'id,color,count\n'+''.join(f'{i},{c},{counts[i,c]}\n' for i,c in sorted(counts))
+
+class Build:
+    def __init__(self):
+        self.parts=[]
+        self.g='base'
+
+    def part(self,id,c,x,y,z,vertical=False,flip=False):
+        w,d,h,top=CAT[id]
+        if vertical: w,d=d,w
+        self.parts.append(dict(id=id,color=c,x=x,y=y,z=z,w=w,d=d,h=h,top=top,group=self.g,
+                               rotation=int(vertical)+2*int(flip)))
+
+    def fill(self,c,cells,z,table=PLATES,axis=0,reverse=False,limit=16):
+        # Greedy exact cover. Sweep from different corners for successive courses.
+        todo=cells.copy()
+        variants=sorted(((a,b,i) for (w,d),i in table.items() if w<=limit
+                         for a,b in ([(w,d),(d,w)] if w!=d else [(w,d)])),
+                         key=lambda item:(item[0]*item[1],item[axis]),reverse=True)
+        for x,y in sorted(todo,key=lambda p:(p[1-axis],p[axis]),reverse=reverse):
+            if (x,y) not in todo: continue
+            for w,d,id in variants:
+                u,v=(x-w+1,y-d+1) if reverse else (x,y)
+                if (u,v) not in todo or (u+w-1,v+d-1) not in todo: continue
+                r=rect(u,v,w,d)
+                if r<=todo:
+                    self.part(id,c,u,v,z,w<d)
+                    todo-=r
+                    break
+        if todo: raise ValueError(f'Uncovered {todo}')
+
+    def box(self,c,x,y,w,d,z,h=1,**kw):
+        for k in range(h//3):
+            self.fill(c,rect(x,y,w,d),z+k*3,BRICKS,reverse=k%2==1,**kw)
+        for k in range(h%3):
+            self.fill(c,rect(x,y,w,d),z+h-h%3+k,reverse=bool(k),**kw)
+
+    def smooth(self,c,x,y,w,d,z):
+        self.fill(c,rect(x,y,w,d),z,TILES)
+
+    def foundation(self,offset=(2,12)):
+        self.g='base'
+        # Horizontal bottom grid and a perpendicular, offset bond.
+        for z in range(2):
+            u,v=(8,16) if z else (16,8)
+            for x in range(-6-z*offset[0],50,u):
+                for y in range(-8-z*offset[1],64,v):
+                    self.fill(CHAR,rect(x,y,u,v)&SITE,z,axis=z)
+        self.fill(STONE,SITE,2,axis=0,reverse=True)
+
+    def walls(self):
+        self.g='walls'
+        def wall(x,y,w,d,c=WHITE,z=4,h=15):
+            self.box(c,x,y,w,d,z,h,limit=8)
+        def panel(x,y,v=False,back=False):
+            self.part('59349',GLASS,x,y,4,v,back)
+        def band(x,y,n=1,back=False):
+            wall(x,y,4*n,1,WOOD,h=6)
+            for i in range(n): self.part('4215b',GLASS,x+4*i,y,10,False,back)
+        # South wing. Glazed end walls, studio, two bathrooms, hall.
+        panel(0,0); panel(6,0)
+        wall(0,1,1,12)
+        for y,n in [(13,7),(21,5)]:
+            wall(0,y,1,n,h=12)
+            self.fill(GLASS,rect(0,y,1,n),16,BRICKS,limit=2)
+        wall(0,20,1,1)
+        wall(0,26,1,8)
+        self.part('2454b',GLASS,0,34,4,True)
+        band(0,36,3,True)
+        panel(11,1,True,True)
+        wall(11,7,1,12)
+        wall(11,21,1,10)
+        self.part('4215b',GLASS,11,31,10,True,True)
+        wall(11,31,1,4,WOOD,h=6)
+        wall(11,35,1,1)
+        # Partitions around two bathrooms. Door openings stay clear.
+        for y in (13,20,26): wall(1,y,7,1)
+        for y,n in [(14,2),(18,2),(21,2),(25,1)]: wall(7,y,1,n)
+        for y in (10,22,25):
+            wall(9,y,2,1,WOOD,h=12)
+        wall(10,11,1,7,WOOD,h=12)
+        # Step from hall to living room. West glass doors and dining windows.
+        panel(12,19); panel(18,19); panel(24,19)
+        band(30,19,3)
+        wall(42,19,1,15)
+        band(12,30,3,True)
+        wall(24,30,2,1,WOOD)
+        self.part('2454b',GLASS,26,30,4,False,True)
+        wall(28,30,1,1)
+        # Cabinet, pantry and service door into the carport.
+        wall(29,28,1,6)
+        wall(30,27,6,1,WOOD)
+        wall(32,28,1,5,WOOD)
+        wall(36,27,2,1)
+        wall(37,28,1,5)
+        wall(30,33,8,1)
+        self.part('2454b',GLASS,38,33,4,False,True)
+        wall(40,33,2,1)
+        wall(35,21,1,5,WOOD,h=12)
+        # Screen toward the path. Open on the driveway and at the north side.
+        wall(29,34,1,17)
+        wall(42,49,1,1,STONE)
+        wall(42,40,1,1,STONE)
+        self.g='hearth'
+        wall(12,21,1,5,STONE)
+        wall(13,21,1,1)
+        wall(13,25,1,1)
+        wall(13,22,1,3,CHAR,h=6)
+        wall(13,22,1,3,WHITE,10,9)
+        self.smooth(STONE,14,21,1,7,4)
+
+    def furnish(self):
+        self.g='interior'
+        def cabinet(x,y,w,d,c=WOOD,high=2,finish=CREAM):
+            self.box(c,x,y,w,d,4,3*high)
+            self.smooth(finish,x,y,w,d,4+high*3)
+        # Bed runs across the plan, with two bedside tables and a headboard.
+        cabinet(1,4,1,6,WOOD,1,WOOD)
+        self.box(CORK,2,4,5,6,4,2)
+        self.smooth(WHITE,2,4,1,6,6)
+        self.smooth(LEAF,3,4,3,6,6)
+        self.smooth(CREAM,6,4,1,6,6)
+        for y in (2,10): cabinet(1,y,2,2,WOOD,1)
+        cabinet(9,7,2,3,WOOD,2)
+        for y in (14,21):
+            cabinet(1,y,2,4,WHITE,1,GLASS)
+            cabinet(4,y,3,2,WHITE,1,WHITE)
+            self.part('3941',WHITE,4,y+2,4)
+        cabinet(1,27,5,2,WOOD,2)
+        cabinet(7,27,4,1,WOOD,3,WOOD)
+        cabinet(1,30,2,4,WOOD,1,WOOD)
+        cabinet(9,30,2,5,CORK,1,CREAM)
+        cabinet(14,28,5,2,WOOD,2,WOOD)
+        # Built-in leather sofa and low table. Dining chairs, kitchen and laundry.
+        self.box(70,19,27,7,3,4,2); self.box(70,19,29,7,1,6,3)
+        self.smooth(70,19,27,7,2,6)
+        self.smooth(70,19,29,7,1,9)
+        cabinet(20,23,5,2,WOOD,1,CREAM)
+        self.box(WOOD,30,22,2,2,4,4); self.box(CORK,29,21,4,4,8)
+        self.smooth(CREAM,29,21,4,4,9)
+        for x,y in [(27,22),(33,22),(30,25),(30,20)]:
+            cabinet(x,y,2,1,STONE,1,WOOD)
+        cabinet(36,20,4,2,WOOD,2,WHITE)
+        cabinet(40,20,2,7,WOOD,2)
+        cabinet(36,22,1,4,WOOD,2,STONE)
+        cabinet(40,27,2,6,WHITE,2,WHITE)
+        cabinet(33,28,4,2,CORK,2)
+
+        cabinet(30,28,2,2,WOOD,3)
+
+    def ground(self):
+        self.g='floor'
+        # Smooth cork / carpet except under walls and furniture.
+        studs=set()
+        for p in self.parts:
+            if p['z']==4: studs |= rect(p['x'],p['y'],p['w'],p['d'])
+        self.fill(CORK,ROOMS & studs,3)
+        for cells,c in [(rect(0,0,12,13),CREAM),(rect(0,13,8,14),SILVER),(ROOMS,CORK)]:
+            area=(ROOMS & cells)-studs
+            self.fill(c,area,3,TILES)
+            studs |= area
+        self.g='garden'
+        path=region([(0,-6,17,6),(12,0,5,19),(17,11,10,8),(-2,33,2,7),
+                     (0,37,12,4),(12,31,17,3),(26,34,3,13),(22,43,5,4),
+                     (12,43,11,5),(12,56,11,8)])
+        drive=rect(29,34,14,30)
+        creek={(x,y) for x in range(-6,29) for y in range(48+(0,1,2,2,1,0,0,1,1,0,2,3)[(x+6)//3],56+(0,-1,-1,0,0,0,0,0,0,1,1,0)[(x+6)//3])}
+        glints=region([(-5,50,4,1),(3,52,4,1),(9,50,3,1),(22,53,4,1),(6,54,4,1)]) & creek
+        self.fill(323,glints,3,TILES)
+        self.fill(WATER,creek-glints,3,TILES)
+        anchors=region([(x,y,2,1) for x in (13,19) for y in (46,57)])
+        self.fill(SILVER,anchors,3)
+        self.fill(SILVER,path-OUTLINE-creek-anchors,3,TILES)
+        self.fill(STONE,drive & studs,3)
+        self.fill(STONE,drive-studs,3,TILES)
+        lawn=SITE-ROOMS-drive-path-creek
+        self.fill(LEAF,lawn,3,limit=8)
+        self.g='bridge'
+        for x in (13,19):
+            self.box(WOOD,x,46,2,12,4)
+        for y in range(46,58):
+            self.smooth(70,13,y,8,1,5)
+
+    def roof(self):
+        self.g='beams'
+        # Exposed red-brown rafters. The middle roof is tied together above.
+        for x in (18,23,28,33,38):
+            if x==38:
+                self.box(WOOD,x,15,1,8,19)
+                self.box(WOOD,x,23,1,12,19)
+                self.box(WOOD,x,15,1,20,20)
+            else:
+                self.box(WOOD,x,15,1,20 if x<=28 else 19,19,2)
+        for x in (0,5,11):
+            self.box(WOOD,x,-3,1,44,19,2)
+        for x in (29,42):
+            self.box(WOOD,x,34,1,18,19)
+            self.box(WOOD,x,34,1,15,20)
+        self.box(WOOD,29,49,14,2,20)
+        # Fill head of walls including thin white fascia at the eaves.
+        points=region([(p['x'],p['y'],p['w'],p['d']) for p in self.parts if p['z']+p['h']==19])
+        beams=region([(p['x'],p['y'],p['w'],p['d']) for p in self.parts if p['group']=='beams'])
+        for z in (19,20):
+            self.fill(WHITE,points-beams,z,axis=z%2,reverse=z==20)
+        self.g='roof'
+        lights=region([(x,y,2,2) for x,y in SKY])
+        flue=rect(12,21,2,3)
+        for z in (21,22):
+            self.fill(WHITE,ROOF-lights,z,axis=z%2,reverse=z==21)
+            self.fill(GLASS,lights,z)
+        self.fill(STONE,SOUTH-lights-flue,23,TILES,axis=1)
+        self.fill(SILVER,ROOF-SOUTH-lights,23,TILES)
+        self.g='lights'
+        for x,y in SKY:
+            self.part('4032a',WHITE,x,y,23)
+            self.part('14769',GLASS,x,y,24)
+        self.g='chimney'
+        self.box(WHITE,12,21,2,3,23,6)
+        self.smooth(STONE,12,21,2,3,29)
+
+    def planting(self):
+        self.g='plants'
+        def crown(x,y,z,c):
+            self.box(c,x-1,y-1,4,4,z)
+            self.box(c,x-2,y,6,2,z+1)
+            for i in (-1,2):
+                self.part('4032a',OLIVE if i<0 else LEAF,x+i,y,z+2)
+            self.box(GREEN,x,y-1,2,4,z+3)
+            self.part('4032a',OLIVE,x,y,z+4)
+        def tree(x,y,n):
+            for i in range(n): self.part('3941',WOOD,x,y,4+3*i)
+            z=4+3*n
+            self.box(WOOD,x-4,y,10,2,z)
+            self.box(WOOD,x,y-4,2,10,z+1)
+            for i,(dx,dy,num,c) in enumerate([(-4,0,2,GREEN),(4,0,1,PINE),
+                                             (0,-4,1,PINE),(0,4,2,GREEN),(0,0,3,OLIVE)]):
+                base=z+1+(i>=2)
+                for k in range(num):
+                    self.part('3941',WOOD if not k else c,x+dx,y+dy,base+k*3)
+                crown(x+dx,y+dy,base+num*3,c)
+        tree(19,38,8)
+        tree(37,2,4)
+        for x,y,n in [(-4,7,3),(-4,14,2),(-4,28,3),(5,43,2),(24,38,3),
+                      (21,6,2),(28,9,3),(44,12,2),(45,27,3),(45,36,2),
+                      (7,57,3),(25,58,2),(2,46,1),(32,13,1),(17,36,1)]:
+            for i in range(n): self.part('3941',PINE,x,y,4+i*3)
+            self.box(GREEN,x-1,y,4,2,4+n*3)
+            self.part('4032a',LEAF,x-1,y,5+n*3)
+            self.part('4032a',OLIVE,x+1,y,5+n*3)
+            self.part('4073',OLIVE,x,y,6+n*3)
+        for x,y in [(-5,17),(-5,21),(44,4),(43,7),(35,11),(26,4),(27,1),(43,45),
+                    (0,42),(21,40),(23,36),(1,60),(-4,57),(-5,45),(8,47),(24,48)]:
+            self.box(PINE,x,y,4,2,4)
+            self.part('3941',GREEN,x,y,5)
+            self.part('4032a',LEAF,x+2,y,5)
+            self.part('4032a',OLIVE,x,y,8)
+        for x,y in [(0,44),(21,35),(10,44),(34,9),(45,22),(21,9),(46,43),
+                    (2,57),(14,34),(25,60),(5,60),(30,5),(-3,4),(-3,24)]:
+            self.part('4032a',GREEN,x,y,4)
+            self.part('4073',OLIVE,x+1,y+1,5)
+            self.part('98138',14,x,y,5)
+
+def build():
+    b=Build()
+    b.foundation()
+    b.walls()
+    b.furnish()
+    b.ground()
+    b.roof()
+    b.planting()
+    return sorted(b.parts,key=lambda p:p['z'])
+
+def ldraw(parts):
+    rotations=['1 0 0 0 1 0 0 0 1','0 0 -1 0 1 0 1 0 0',
+               '-1 0 0 0 1 0 0 0 -1','0 0 1 0 1 0 -1 0 0']
+    lines=['0 Cytron House 1961 - 1:50 - study 01','0 Name: cytron.ldr','0 Author: Open Brick Atlas']
+    for p in parts:
+        x=10*(2*p['x']+p['w'])
+        y=-8*(p['z']+p['h'])
+        z=10*(2*p['y']+p['d'])
+        lines.append(f"1 {p['color']} {x} {y} {z} {rotations[p['rotation']]} {p['id']}.dat")
+    return '\n'.join(lines)+'\n'
+
+def outputs():
+    parts=build()
+    csv=inventory(parts)
+    report=check(parts,csv)
+    for offset in [(0,0),(2,12)]:
+        b=Build()
+        b.foundation(offset)
+        summary=check(b.parts,inventory(b.parts))
+        report['bond' if offset!=(0,0) else 'aligned']=summary
+    return {'cytron.json': json.dumps(dict(scale=50,parts=parts,report=report),separators=(',',':'))+'\n',
+            'cytron.csv':csv,'cytron.ldr':ldraw(parts)}
+
+if __name__=='__main__':
+    files=outputs()
+    for name,data in files.items(): Path(name).write_text(data,encoding='utf-8')
+    print(json.loads(files['cytron.json'])['report'])

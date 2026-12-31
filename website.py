@@ -1,4 +1,5 @@
-"""Generate the static English edition from the German page and its text catalogue."""
+"""Generate the English edition and refresh content versions for GitHub Pages."""
+import hashlib
 import json
 from html import escape, unescape
 from pathlib import Path
@@ -11,6 +12,23 @@ ATTR = re.compile(r'((?:alt|aria-label|title|data-description)=")([^"]+)(")')
 ASSET = re.compile(r'\b(cytron-a0[1-7]|ost-(?:foto|alt|neu))\.svg')
 VIEWS = {'regal':'shelf','kamin':'fireplace','wohnecke':'corner','schrank':'cabinet',
          'kueche':'kitchen','ost':'east','west':'west'}
+
+
+# GitHub Pages may cache the model, drawings and viewer for different lengths
+# of time. Keep public paths stable and refresh only links to changed files.
+RESOURCE = re.compile(
+    r"""((?:src|href)="|import\('\./)([\w.-]+\.(?:css|js|json|pdf|svg|ldr|mpd|csv))"""
+    r"""(?:\?v=[0-9a-f]+)?(?=["'])"""
+)
+
+
+def versioned(html):
+    def link(match):
+        prefix, name = match.groups()
+        digest = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:12]
+        return f'{prefix}{name}?v={digest}'
+
+    return RESOURCE.sub(link, html)
 
 
 def english(table):
@@ -40,9 +58,12 @@ def english(table):
         tag = tag.replace('href="massstab.html"','href="scale.html"')
         return re.sub(r'\?ansicht=([a-z]+)',lambda m:'?view='+VIEWS[m[1]],tag)
 
-    return TOKENS.sub(convert,(ROOT/'index.html').read_text(encoding='utf-8'))
+    return versioned(TOKENS.sub(convert,(ROOT/'index.html').read_text(encoding='utf-8')))
 
 
 if __name__ == '__main__':
+    for name in ('index.html', 'massstab.html', 'scale.html'):
+        page = ROOT / name
+        page.write_bytes(versioned(page.read_text(encoding='utf-8')).encode())
     words = json.loads((ROOT/'english_site.json').read_text(encoding='utf-8'))
     (ROOT/'en.html').write_bytes(english(words).encode())

@@ -702,7 +702,7 @@ function selftest(){
  state.test='passed';
 }
 async function start(){
- const r=await fetch('./cytron.json');if(!r.ok)throw Error(tr('Modell fehlt','Missing model'));
+ const r=await fetch($('#modelFile').href);if(!r.ok)throw Error(tr('Modell fehlt','Missing model'));
  const doc=await r.json();parts=doc.parts;dataPanel(doc.report);
  W=vp.clientWidth;H=vp.clientHeight;
  let canvas=document.createElement('canvas');vp.append(canvas);

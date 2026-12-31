@@ -38,6 +38,15 @@
 <line x1="115" y1="179" x2="115" y2="203" stroke-dasharray="2 1.4" fill="none" stroke="#cce2ed" stroke-width="0.26"/>
 <line x1="115" y1="203" x2="59" y2="203" stroke-dasharray="2 1.4" fill="none" stroke="#cce2ed" stroke-width="0.26"/>
 <line x1="59" y1="203" x2="59" y2="31" stroke-dasharray="2 1.4" fill="none" stroke="#cce2ed" stroke-width="0.26"/>
+<rect x="107" y="127" width="4" height="32" fill="#113e64" stroke="#cce2ed" stroke-width="0.26"/>
+<rect x="111" y="127" width="8" height="16" fill="#113e64" stroke="#cce2ed" stroke-width="0.26"/>
+<rect x="111" y="143" width="8" height="16" fill="#113e64" stroke="#cce2ed" stroke-width="0.26"/>
+<rect x="107" y="127" width="4" height="4" fill="#2a587b" stroke="#cce2ed" stroke-width="0.26"/>
+<rect x="107" y="131" width="4" height="8" fill="#2a587b" stroke="#cce2ed" stroke-width="0.26"/>
+<rect x="107" y="139" width="4" height="4" fill="#2a587b" stroke="#cce2ed" stroke-width="0.26"/>
+<rect x="107" y="143" width="4" height="8" fill="#2a587b" stroke="#cce2ed" stroke-width="0.26"/>
+<rect x="107" y="151" width="4" height="8" fill="#2a587b" stroke="#cce2ed" stroke-width="0.26"/>
+<text font-family="Courier New,monospace" font-size="2.45" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.26" transform="translate(122.84 143) rotate(-90)">KAMIN   /   A–06</text>
 <rect x="59" y="43" width="24" height="4" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
 <line x1="59" y1="44.6" x2="83" y2="44.6" fill="none" stroke="#fcfbeb" stroke-width="0.22"/>
 <line x1="59" y1="45.4" x2="83" y2="45.4" fill="none" stroke="#fcfbeb" stroke-width="0.22"/>
@@ -198,11 +207,7 @@
 <rect x="175" y="243" width="4" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <rect x="227" y="239" width="4" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <rect x="227" y="203" width="4" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
-<rect x="107" y="127" width="4" height="16" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
-<rect x="107" y="143" width="4" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
-<rect x="111" y="127" width="4" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
-<rect x="111" y="143" width="4" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
-<rect x="111" y="131" width="4" height="12" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
+<rect x="107" y="127" width="8" height="16" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <rect x="131" y="163" width="32" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <rect x="107" y="163" width="24" height="4" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.07"/>
 <line x1="107.8" y1="165" x2="114.2" y2="165" stroke-dasharray="2.6 1.2" fill="none" stroke="#113e64" stroke-width="0.4"/>

@@ -16,6 +16,13 @@
     "lower_bay_x": [248, 478],
     "sensitivity_px": 4
   },
+  "fireplace": {
+    "source": "https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-2.jpg",
+    "size": [1000, 806],
+    "cabinet_hood_x": [422, 490, 560, 710],
+    "ceiling_hood_ledge_floor_y": [284, 415, 465, 495],
+    "sensitivity_px": 5, "horizontal_tolerance_px": 6
+  },
   "east_bays": {
     "source": "https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-6.jpg",
     "size": [618, 768],

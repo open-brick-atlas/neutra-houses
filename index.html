@@ -12,7 +12,7 @@
 <header>
  <a href="./" class="brand"><svg width="37" height="32" viewBox="0 0 37 32" aria-hidden="true"><path fill="currentColor" d="M0 0H25V6H6V25H0ZM12 26H31V7H37V32H12Z"/><path fill="#b74122" d="M12 12H25V20H12Z"/></svg>Open Brick Atlas</a>
  <nav aria-label="Projekt">
-  <a href="#haus">Haus</a><a href="#plaene">Pläne</a><a href="#modell">3D-Modell</a><a href="#quellen">Quellen</a>
+  <a href="#haus">Haus</a><a href="#plaene">Pläne</a><a href="#fassaden">Fassaden</a><a href="#modell">3D-Modell</a><a href="#quellen">Quellen</a>
  </nav>
  <a class="git" href="https://github.com/open-brick-atlas/neutra-houses">GitHub<span aria-hidden="true" class="arrow">↑</span></a>
 </header>
@@ -74,6 +74,37 @@
    <div class="scroll" tabindex="0"><img id="largeSheet" alt=""></div>
   </dialog>
  </section>
+ <section id="fassaden" class="section">
+  <div class="label">02 B &nbsp; / &nbsp; Fassadenvergleich</div>
+  <h2>Das Fenster über dem Bücherregal</h2>
+  <div class="comparison">
+   <figure>
+    <nav id="variants" aria-label="Ostfenster vergleichen">
+     <a href="ost-foto.svg">Fotostudie</a>
+     <a href="ost-alt.svg">Erster Entwurf</a>
+     <a href="ost-neu.svg" aria-current="true">Modell heute</a>
+    </nav>
+    <img id="elevationDrawing" src="ost-neu.svg" width="640" height="314" alt="Ostfenster im Modell mit sieben Paneelen über einer Brüstung von acht Plattenlagen.">
+    <figcaption class="fine"><span>Die rote Linie zeigt die geschätzte Brüstungshöhe. Das Band zeigt, wie sich die Schätzung bei einer Verschiebung der drei Bildpunkte um jeweils bis zu zwei Pixel ändert.</span></figcaption>
+   </figure>
+   <div>
+    <h3>Ostseite am Eingang</h3>
+    <p>Über dem eingebauten Regal fällt Licht in den Wohnraum. Auf der Außenaufnahme nimmt die Brüstung etwa 53 % der Wandhöhe ein. Im ersten Modell waren es 40 %. Die Brüstung ist jetzt zwei Plattenlagen höher und die Scheiben reichen bis an die Tür.&nbsp;<a class="ref" href="#q6">[6]</a></p>
+    <p>Im Foto bilden je eine schmale und eine breite Scheibe drei Fensterfelder. Im Modell füllen sieben gleich breite Paneele die Öffnung. Die Fotostudie überträgt die Proportionen auf denselben Rahmen.</p>
+    <div class="links"><a href="?ansicht=ost" data-elevation="east">Ostfassade in 3D ↓</a><a href="https://github.com/open-brick-atlas/neutra-houses/blob/main/fassaden.md">Messprotokoll<span aria-hidden="true" class="arrow">↑</span></a></div>
+   </div>
+  </div>
+  <div class="facade-data">
+   <dl class="facts">
+    <div><dt>Wohnraum Ost</dt><dd>8 Lagen · 1,28 m</dd></div>
+    <div><dt>Küche West</dt><dd>6 Lagen · 0,96 m</dd></div>
+   </dl>
+   <div><h3>Westseite zum Garten</h3>
+    <p>An der Küche liegt die Brüstung tiefer. Das Foto ergibt rund 41 %, das Modell 40 %. Die fünf Balkenköpfe liegen im Bild nahezu gleich weit auseinander. Die Höhen in Metern und das Achsmaß von 2 m stammen aus dem Modellraster.&nbsp;<a class="ref" href="#q6">[6]</a></p>
+    <div class="links"><a href="?ansicht=west" data-elevation="front">Westfassade in 3D ↓</a><a href="fotopunkte.json" download>Bildpunkte als JSON ↓</a></div>
+   </div>
+  </div>
+ </section>
  <section id="modell" class="section">
  <div class="label">03 &nbsp; / &nbsp; LEGO® Architekturstudie</div>
  <div class="modelhead"><h2>Modell 1 : 50</h2><a href="massstab.html">Maßstabsrechner<span aria-hidden="true" class="arrow">↑</span></a></div>
@@ -81,7 +112,7 @@
   <div id="viewport" tabindex="0" role="application" aria-label="Haus drehen mit Pfeiltasten oder Ziehen, zoomen mit Plus und Minus, Startansicht mit Pos1."></div>
   <div id="status" role="status">Die Steine werden geladen …</div>
   <div class="tool views" aria-label="Ansicht wählen">
-   <button data-view="garden" aria-pressed="true">Garten</button><button data-view="entry">Eingang</button><button data-view="plan">Grundriss</button><button data-view="front">Westfassade</button><button data-view="base">Sockel</button><button data-view="lift">Dachhub</button>
+   <button data-view="garden" aria-pressed="true">Garten</button><button data-view="entry">Eingang</button><button data-view="plan">Grundriss</button><button data-view="front" aria-label="Westfassade">West<span>fassade</span></button><button data-view="east" aria-label="Ostfassade">Ost<span>fassade</span></button><button data-view="base">Sockel</button><button data-view="lift">Dachhub</button>
   </div>
   <div class="tool zoom">
    <button id="plus" aria-label="Vergrößern" title="Vergrößern">+</button>
@@ -150,6 +181,9 @@
      <div class="links"><a href="https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=54">Bauantrag S. 54</a><a href="https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=56">Nutzungsgenehmigung S. 56</a><a href="https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=79">Gebäuderegister S. 79</a></div></li>
     <li id="q4"><b>Los Angeles City Planning</b><p><a href="https://planning.lacity.gov/odocument/24f6fce7-f73d-4bca-87bc-c77ed3fc5d4f/Historical%20Cultural%20Monuments%20List.pdf#page=21">Historic-Cultural Monuments</a> · Eintrag 1148, 4. Oktober 2017.</p></li>
     <li id="q5"><b>Getty Research Institute</b><p><a href="https://www.getty.edu/research/collections/component/10TYB6">Julius Shulman, Job 3679</a> · Fotografien des Cytron House, 1964.</p></li>
+    <li id="q6"><b>Neutra Institute · Galerie zum Cytron House</b>
+     <p>Julius Shulman, Getty Research Institute. Nummern nach den Bilddateien des Instituts.</p>
+     <div class="links"><a href="https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-3.jpg">03 Regal</a><a href="https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-6.jpg">06 Fensterteilung</a><a href="https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-10.jpg">10 Westseite</a><a href="https://neutra.org/wp-content/uploads/2023/05/Mr.-and-Mrs.-Leo-Cytron-House-11.jpg">11 Eingang</a></div></li>
    </ol>
    <div class="credit">
     <h3>Zeichnungen von Open Brick Atlas</h3>

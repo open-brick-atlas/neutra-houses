@@ -22,7 +22,7 @@ const camera=new T.OrthographicCamera(-1,1,1,-1,.1,500), scene=new T.Scene();
 const params=new URLSearchParams(location.search);
 const presets={
  garden:[-2.57,.54,20,24,3.8,1],entry:[.63,.43,21,30,4,1],plan:[0,Math.PI/2,22,28,0,1.0],
- front:[Math.PI,.025,21,22,5,1.23],base:[-.42,.84,22,28,0,1],
+ front:[Math.PI,0,21.5,24,5,1.27],east:[0,0,21.5,24,5,1.27],base:[-.42,.84,22,28,0,1],
  lift:[-2.56,.36,22,27,17,1.08],pads:[0,Math.PI/2,22,25,0,1.07],deck:[0,1.25,22,25,9,1.16]
 };
 let view='garden',az,el,cx,cy,cz,zoom,px,W,H,parts,renderer,pick,display,point,frame=0;
@@ -122,7 +122,7 @@ function world(context,canvas){
  for(const p of parts){
    const [x,z,y]=position(p),w=p.w-.027,d=p.d-.027,h=p.h*.4-.016;
    if(round(p))add(p,'round',()=>cylinder,[x,z,y],[w,h,d],p.color===47);
-   else if(['59349','4215b'].includes(p.id)){
+   else if(['59349','4215b','87552'].includes(p.id)){
      // Face, top and bottom rails and returns of transparent wall panels.
      const along=p.d===1,t=along?w:d;
      const pane=(u,v,a,b,h0,off,alpha)=>box(p,[x+(along?u:v),z+off,y+(along?v:u)],along?a:b,h0,along?b:a,alpha,alpha?0x84b9c3:0xa0b9b9);
@@ -258,7 +258,9 @@ function software(canvas){
      const path=new Path2D();points.forEach(v=>path.lineTo(...proj(...v)));path.closePath();return path;
    };
    const disc=(u,v,r)=>{const a=new Path2D();a.ellipse(u,v,r,r*Math.sin(el),0,0,Math.PI*2);return a};
-   for(const course of layers){
+   // A tall rear pane can span multiple courses in front projection.
+   // At eye level paint strictly by depth and omit the edge-on caps.
+   for(const course of (el===0?[layers.flat()]:layers)){
      if(!course)continue;
      course.sort((a,b)=>depth(a.p)-depth(b.p));
      if(el<1.56)for(const {p,sides} of course){
@@ -277,6 +279,7 @@ function software(canvas){
          fill(p,path,shade(c,vertical ? .56 : .78));ctx.globalAlpha=1;
        }
      }
+     if(el===0)continue;
      for(const {p,cap} of course){
        const {x,y,w,d}=p,t=(level(p)+p.h)*.4,c=colors[p.color];
        if(!cap.length)continue;
@@ -395,7 +398,7 @@ function preset(v,sub='lift'){
    if(W<580&&mode==='pads'){zoom=.98;cy=27}
  }
  if(W<580&&['garden','entry'].includes(v)){zoom=1.015;el+=.19;az=v==='garden'?-2.79:.39}
- setOn('roof',view!=='plan');setOn('plants',!['plan','front'].includes(v));setOn('inside',true);
+ setOn('roof',view!=='plan');setOn('plants',!['plan','front','east'].includes(v));setOn('inside',true);
  $('#layer').value='3';refresh();
 }
 function magnify(n){zoom=T.MathUtils.clamp(zoom*n,.55,4.2);redraw()}
@@ -409,6 +412,13 @@ function pan(x,y){
 }
 function wire(){
  $$('[data-view]').forEach(b=>b.onclick=()=>preset(b.dataset.view));
+ $$('[data-elevation]').forEach(a=>a.onclick=e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   preset(a.dataset.elevation);
+   vp.focus({preventScroll:true});
+   $('#stage').scrollIntoView({block:'center'});
+ });
  for(const key of ['plants','inside','roof'])$('#'+key).onclick=()=>{setOn(key,!enabled(key));refresh()};
  for(const id of ['layer','height','step'])$('#'+id).oninput=refresh;
  $$('[data-mode]').forEach(b=>b.onclick=()=>preset('lift',b.dataset.mode));
@@ -481,6 +491,19 @@ function selftest(){
  let n=0;
  for(let i=3;i<buffer.length;i+=40)if(buffer[i]>200)n++;
  assert(n>buffer.length/1200,'Leere Darstellung');
+ const variants=$$('#variants a');
+ assert(variants.length===3,'Fassadenvergleich');
+ for(const tab of variants){
+   tab.click();
+   assert(tab.matches('[aria-current=true]')&&$('#elevationDrawing').src===tab.href,'Fassadenwechsel');
+ }
+ $('[data-view=east]').click();
+ const facadePick=(x,y,z)=>pick(...projection(new T.Vector3(x,z*.4,y)));
+ assert(!enabled('plants')&&facadePick(24.5,31,15)?.id==='87552'&&
+        facadePick(20.5,31,8)?.color===70,'Ostfassade');
+ $('[data-view=front]').click();
+ assert(!enabled('plants')&&facadePick(37.5,19,14)?.id==='4215b','Westfassade');
+ preset('garden');
  $('#roof').click();assert(!enabled('roof')&&parts.filter(visible).length<parts.length,'Dach');
  $('[data-view=plan]').click();assert(!$('#tags').hidden&&pick(W/2,H/2),'Grundriss');
  $('[data-view=base]').click();assert(parts.filter(visible).every(p=>p.group==='base'),'Sockel');
@@ -513,10 +536,12 @@ async function start(){
  W=vp.clientWidth;H=vp.clientHeight;
  if(renderer)renderer.setSize(W,H,false);else{canvas.width=W;canvas.height=H}
  const deepLink=({dach:'lift',auflager:'pads',dachbau:'deck'})[params.get('ansicht')];
- if(typeof deepLink==='string')preset('lift',deepLink);else preset('garden');
+ const elevation=({ost:'east',west:'front'})[params.get('ansicht')];
+ if(typeof deepLink==='string')preset('lift',deepLink);
+ else preset(typeof elevation==='string'?elevation:'garden');
  wire();
  $('#status').hidden=true;
- if(typeof deepLink==='string'&&!location.hash)$('#stage').scrollIntoView({block:'center'});
+ if((typeof deepLink==='string'||typeof elevation==='string')&&!location.hash)$('#stage').scrollIntoView({block:'center'});
  if(params.has('test'))selftest();
 }
 start().catch(e=>{state.test='failed';$('#status').hidden=false;$('#status').textContent='Ansicht konnte nicht geladen werden. '+e.message;console.error(e)});

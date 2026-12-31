@@ -2,6 +2,7 @@
 import json
 import re
 import unittest
+from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 import plaene
@@ -54,8 +55,10 @@ class Plaene(unittest.TestCase):
         for url in re.findall(r'(?:href|src)="([^"]+)"', html):
             if url.startswith("#"):
                 self.assertIn(url[1:], ids)
+            elif url.startswith("?"):
+                self.assertIn(url, ("?ansicht=ost", "?ansicht=west"))
             elif not url.startswith("https://"):
-                self.assertTrue((plaene.ROOT/url).exists(), url)
+                self.assertTrue((plaene.ROOT/urlsplit(url).path).exists(), url)
         for page in [3, 34, 47, 48, 49, 54, 56, 79]:
             self.assertIn(plaene.DOSSIER+str(page), html)
             self.assertIn(plaene.DOSSIER+str(page), readme)
@@ -95,7 +98,7 @@ class Plaene(unittest.TestCase):
 
         a = cut(21.5, 10, 39)
         self.assertEqual({y for y,z in a if z == 23}, set(range(16,34)))
-        self.assertEqual([a[19,4], a[30,4], a[30,10]], [47,70,47])
+        self.assertEqual([a[19,4], a[30,4], a[30,11], a[30,12], a[30,18]], [47,70,70,47,15])
         b = cut(4.5, 9, 29)
         self.assertEqual({y for y in range(9,29) if (y,21) not in b}, {15,16,22,23})
         for y in (15,16,22,23):

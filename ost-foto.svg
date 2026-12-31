@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 314" role="img">
+<title>Cytron House · Ostfenster · Fotostudie</title>
+<desc>Drei Achsfelder · schmal und breit. Brüstung bei 53 Prozent. Gestrichelte Linie und Band zeigen die fotografische Schätzung und den Einfluss der Punktwahl.</desc>
+<defs><pattern id="grain" width="7" height="9" patternUnits="userSpaceOnUse"><rect width="7" height="9" fill="#dec3a4"/><path d="M1 0V9" stroke="#946c50" stroke-width=".75"/></pattern></defs>
+<rect width="640" height="314" fill="#f6f3e9"/>
+<g stroke="#17282d" fill="none" stroke-width="1.8">
+<text x="26" y="35" fill="#17282d" stroke="none" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="23">Fotostudie</text>
+<text x="446" y="34" fill="#17282d" stroke="none" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="18">OST  /  WOHNEN</text>
+<rect x="28" y="64" width="420" height="180" fill="url(#grain)"/>
+<rect x="28" y="64" width="420.0" height="84.00" fill="#f6f3e9"/>
+<rect x="28" y="64.00" width="420.0" height="84.00" fill="#c4d6d4"/>
+<path d="M28.00 148.00L28.00 64.00" stroke-width="3" />
+<path d="M168.00 148.00L168.00 64.00" stroke-width="3" />
+<path d="M308.00 148.00L308.00 64.00" stroke-width="3" />
+<path d="M448.00 148.00L448.00 64.00" stroke-width="3" />
+<path d="M73.33 148.00L73.33 64.00" stroke-width="1.6" />
+<path d="M213.44 148.00L213.44 64.00" stroke-width="1.6" />
+<path d="M351.83 148.00L351.83 64.00" stroke-width="1.6" />
+<path d="M38.00 130.00L50.00 112.00" stroke-width="1" stroke="#698b89"/>
+<path d="M44.00 130.00L51.00 120.00" stroke-width="1" stroke="#698b89"/>
+<path d="M178.00 130.00L190.00 112.00" stroke-width="1" stroke="#698b89"/>
+<path d="M184.00 130.00L191.00 120.00" stroke-width="1" stroke="#698b89"/>
+<path d="M318.00 130.00L330.00 112.00" stroke-width="1" stroke="#698b89"/>
+<path d="M324.00 130.00L331.00 120.00" stroke-width="1" stroke="#698b89"/>
+<rect x="448" y="64" width="60" height="180" fill="#c4d6d4"/>
+<path d="M458.00 149.00L458.00 164.00" stroke-width="3" />
+<path d="M16.00 244.00L518.00 244.00" stroke-width="3" />
+<path d="M16.00 64.00L518.00 64.00" stroke-width="3" />
+<path d="M524.00 244.00L536.00 244.00" stroke-width="1.2" />
+<path d="M524.00 232.00L530.00 232.00" stroke-width="1.2" />
+<path d="M524.00 220.00L530.00 220.00" stroke-width="1.2" />
+<path d="M524.00 208.00L530.00 208.00" stroke-width="1.2" />
+<path d="M524.00 196.00L530.00 196.00" stroke-width="1.2" />
+<path d="M524.00 184.00L536.00 184.00" stroke-width="1.2" />
+<path d="M524.00 172.00L530.00 172.00" stroke-width="1.2" />
+<path d="M524.00 160.00L530.00 160.00" stroke-width="1.2" />
+<path d="M524.00 148.00L530.00 148.00" stroke-width="1.2" />
+<path d="M524.00 136.00L530.00 136.00" stroke-width="1.2" />
+<path d="M524.00 124.00L536.00 124.00" stroke-width="1.2" />
+<path d="M524.00 112.00L530.00 112.00" stroke-width="1.2" />
+<path d="M524.00 100.00L530.00 100.00" stroke-width="1.2" />
+<path d="M524.00 88.00L530.00 88.00" stroke-width="1.2" />
+<path d="M524.00 76.00L530.00 76.00" stroke-width="1.2" />
+<path d="M524.00 64.00L536.00 64.00" stroke-width="1.2" />
+<rect x="19" y="138.40" width="420" height="19.20" stroke="none" fill="#a43b1d" fill-opacity=".21"/>
+<path d="M19.00 148.00L447.00 148.00" stroke-width="2.6" stroke="#a43b1d" stroke-dasharray="9 5"/>
+<path d="M534.00 148.00L534.00 244.00" stroke-width="2" />
+<path d="M529.00 153.00L539.00 143.00" stroke-width="2" />
+<path d="M529.00 249.00L539.00 239.00" stroke-width="2" />
+<text x="545" y="154.0" fill="#a43b1d" stroke="none" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="20">≈ 53 %</text>
+<text x="26" y="285" fill="#17282d" stroke="none" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="19">Drei Achsfelder · schmal und breit</text>
+<text x="461" y="285" fill="#17282d" stroke="none" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-size="17">Tür</text>
+</g></svg>

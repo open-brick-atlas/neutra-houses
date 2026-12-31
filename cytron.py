@@ -21,7 +21,7 @@ BRICKS = {(1,1):'3005',(2,1):'3004',(3,1):'3622',(4,1):'3010',(6,1):'3009',
           (4,2):'3001',(6,2):'2456',(8,2):'3007'}
 TILES = {(1,1):'3070b',(2,1):'3069b',(3,1):'63864',(4,1):'2431',(6,1):'6636',
          (8,1):'4162',(2,2):'3068b',(4,2):'87079'}
-SPECIAL = {'59349':(6,1,15,True),'4215b':(4,1,9,True),'2454b':(2,1,15,True),
+SPECIAL = {'87552':(2,1,6,True),'59349':(6,1,15,True),'4215b':(4,1,9,True),'2454b':(2,1,15,True),
            '3941':(2,2,3,True),'4032a':(2,2,1,True),'14769':(2,2,1,False),
            '4073':(1,1,1,True),'98138':(1,1,1,False)}
 CAT = {id:(w,d,h,top) for table,h,top in [(PLATES,1,True),(BRICKS,3,True),(TILES,1,False)]
@@ -132,8 +132,14 @@ class Build:
         panel(12,19); panel(18,19); panel(24,19)
         band(30,19,3)
         wall(42,19,1,15)
-        band(12,30,3,True)
-        wall(24,30,2,1,WOOD)
+        # East living room. The high sill continues to the door (photos 6, 11).
+        # The 87552 front is at local +Z, facing east here. The seven
+        # unit widths do not reproduce the historic mullions.
+        wall(12,30,14,1,WOOD,h=8)
+        for x in range(12,26,2):
+            self.part('87552',GLASS,x,30,12)
+        for x,w in [(12,4),(16,6),(22,4)]:
+            self.part(PLATES[w,1],WHITE,x,30,18)
         self.part('2454b',GLASS,26,30,4,False,True)
         wall(28,30,1,1)
         # Cabinet, pantry and service door into the carport.

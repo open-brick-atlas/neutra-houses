@@ -48,16 +48,19 @@ class LovellDetails(unittest.TestCase):
                     for x, y, z, w, d, h, c, *_ in step
                     for i in range(x, x+w) for j in range(y, y+d) for k in range(z, z+h)}
         hearth = cells(self.details['hearth'])
-        for x in (28, 29):
+        for x in (28, 29, 30):
             for z in range(2, 7):
                 self.assertNotIn((x, 25, z), hearth)
                 self.assertEqual(hearth[x, 26, z], build.SLATE)
             self.assertEqual(hearth[x, 25, 7], build.WHITE)
-            self.assertEqual(hearth[x, 26, 17], build.WHITE)
+            self.assertEqual(hearth[x, 27, 17], build.WHITE)
+        for x in (26, 27, 31):
+            self.assertEqual(hearth[x, 25, 4], build.SLATE)
         seat = cells(self.details['couch'])
-        for x in range(28, 36):
+        for x in range(24, 36):
             self.assertEqual(seat[x, 15, 2], build.GREEN)
-            self.assertEqual(seat[x, 14, 4], build.GREEN)
+            self.assertEqual(seat[x, 14, 5], build.GREEN)
+            self.assertEqual(seat.get((x, 16, 2)), build.GREEN if x >= 30 else None)
             self.assertNotIn((x, 15, 3), seat)
         library = cells(self.details['library'])
         for z in (1, 5, 9, 13):

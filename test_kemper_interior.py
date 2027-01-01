@@ -23,7 +23,7 @@ class KemperInteriors(unittest.TestCase):
         self.assertEqual(max(wanted.values()),1)
         self.assertFalse(any(p[8] for p in wanted))
         self.assertEqual({name:sum(map(len,item['steps'])) for name,item in self.details.items()},
-                         {'kitchen':37, 'sofa':32, 'panelling':18})
+                         {'kitchen':37, 'sofa':32, 'panelling':56})
 
     def test_each_prefix_and_export(self):
         for name,item in self.details.items():
@@ -60,8 +60,25 @@ class KemperInteriors(unittest.TestCase):
         self.assertEqual([c[35,y,z] for y,z in ((43,6),(45,5),(47,7),(48,6),(49,10))],
                          [build.GLASS,build.WHITE,build.WHITE,build.WOOD,build.GLASS])
         # Panelling, dark horizontal top and an unbroken roof bearing strip.
-        self.assertEqual(c[32,35,8],build.SLATE)
-        for x in range(32,38):
+        self.assertEqual(c[39,35,8],build.SLATE)
+        for x in range(39,45):
             self.assertEqual(c[x,34,13],build.WOOD)
-            self.assertEqual(c[x,34,19],build.WHITE)
-            self.assertEqual(c[x,34,20],build.WHITE)
+            for z in (16,20,21):
+                self.assertEqual(c[x,34,z],build.WHITE)
+
+    def test_projecting_hearth(self):
+        # UCLA 828/4. The fire bed projects on the left. The hood starts
+        # above a clear opening and reaches the roof beneath the flue.
+        c = self.cells
+        for x in range(34,39):
+            self.assertEqual(c[x,36,5],build.SLATE)
+            self.assertNotIn((x,36,4),c)
+            for z in (6,7,8):
+                self.assertNotIn((x,36,z),c)
+        for x in range(35,39):
+            self.assertEqual(c[x,34,7],build.SLATE)
+            for z in range(9,21):
+                self.assertEqual(c[x,36,z],build.WHITE)
+        for x in range(35,38):
+            self.assertEqual(c[x,34,23],build.SLATE)
+        self.assertIn("zz00091tkw", self.details["panelling"]["source"])

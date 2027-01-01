@@ -13,7 +13,7 @@ TINT = {15: '#fffefa', 28: '#d3c4ad', 72: '#354b50', 70: '#996849',
         47: '#9abdc5', 3: '#468c99', 378: '#bed0ba'}
 CUT = {'kemper': 48, 'lovell': 61}
 # Exclusive plan cut height, corresponding walking plane.
-LEVELS = {'kemper': ((14, 3), (33, 23), (None, 39)),
+LEVELS = {'kemper': ((14, 3), (32, 20), (None, 35)),
           'lovell': ((16, 3), (38, 27), (58, 47))}
 TITLES = {
     'kemper': ('Erdgeschoss|Ground floor', 'Obergeschoss|Upper floor', 'Dachaufsicht|Roof plan'),
@@ -29,15 +29,15 @@ MARKS = {
         ((24, 18, 'Außentreppe|Outdoor stair'), (33, 18, 'Galerie|Gallery'),
          (43, 26, 'Schlaftrakt|Bedroom wing'), (48, 40, 'Innentreppe|Indoor stair'),
          (66, 42, 'Schlafzimmer|Bedroom'), (78, 42, 'Loggia|Loggia')),
-        ((10, 21, 'Hallendach|Pool roof'), (42, 17, 'Nordflügel|North wing'),
-         (31, 36, 'Schornstein|Chimney'), (33, 47, 'Dachbecken|Roof pool'),
+        ((10, 21, 'Hallendach|Pool roof'), (12, 47, 'Pergola|Pergola'), (42, 17, 'Nordflügel|North wing'),
+         (36, 35, 'Schornstein|Chimney'), (33, 47, 'Dachbecken|Roof pool'),
          (64, 42, 'Querflügel|Cross wing')),
-        ((10, 12, 'Schwimmhalle|Indoor pool'), (31, 36, 'Schornstein|Chimney'),
-         (35, 12, 'Wohnraum|Living room'), (65, 32, 'Fensterband|Ribbon window'),
+        ((10, 12, 'Schwimmhalle|Indoor pool'), (36, 35, 'Schornstein|Chimney'),
+         (35, 12, 'Wohnraum|Living room'), (65, 29, 'Fensterband|Ribbon window'),
          (68, 12, 'Carport|Carport'), (78, 30, 'Loggia|Loggia')),
         ((15, 11, 'Schwimmhalle|Indoor pool'), (20, 31, 'Galerie|Gallery'),
-         (37, 35, 'Schornstein|Chimney'), (40, 12, 'Wohnraum|Living room'),
-         (49, 21, 'Dachkante|Roof edge')),
+         (35, 35, 'Schornstein|Chimney'), (40, 12, 'Wohnraum|Living room'),
+         (49, 22, 'Dachkante|Roof edge')),
         ((11, 11, 'Wirtschaftsräume|Utility rooms'), (23, 12, 'Küche|Kitchen'),
          (25, 30, 'Schlaftrakt|Bedroom wing'), (41, 12, 'Innentreppe|Indoor stair'),
          (42, 31, 'Obergeschoss|Upper floor'))),
@@ -256,11 +256,11 @@ def draw(parts, name, kind, en=False, *, north=False):
             f'fill="{tone}" stroke="{INK}"/>')
     text(42, 766, '0', 16)
     text(round(42+25*u), 766, '10 m', 16, anchor='end')
-    a, b = (('TU Darmstadt · Speicher, 2018  /  Neutra-Gesellschaft',
-             'Planvariante und Fotos. Flügelmaße geschätzt.|'
-             'Design variant and photographs. Wing dimensions estimated.')
+    a, b = (('Neutra-Gesellschaft  /  UCLA · 1967',
+             'Planvariante und Fotos. Schwimmhalle geschätzt.|'
+             'Design variant and photographs. Pool hall estimated.')
             if name == 'kemper' else
-            ('Library of Congress · HABS CA-1936, 1969',
+            ('UCLA · 1928  /  HABS CA-1936 · 1969',
              'Bauaufnahme im Noppenraster. Details vereinfacht.|'
              'Measured survey adapted to the stud grid. Details simplified.'))
     text(1158, 737, a, 17, anchor='end', bold=True)

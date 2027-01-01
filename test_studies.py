@@ -43,7 +43,7 @@ class Studies(unittest.TestCase):
 
     def test_kemper(self):
         parts,cells=geometry('kemper')
-        for x,y,z in ((22,26,3),(8,17,3),(29,47,22)):
+        for x,y,z in ((22,26,3),(8,17,3),(29,47,23)):
             self.assertEqual(cells[x,y,z],build.WATER)
         for y in range(34,50):
             self.assertNotIn((69,y,10),cells)
@@ -51,10 +51,10 @@ class Studies(unittest.TestCase):
         self.assertEqual(cells[69,49,32],build.GLASS)
         self.assertEqual(cells[55,17,29],build.GLASS)
         self.assertEqual(cells[55,17,11],build.GLASS)
-        self.assertEqual(cells[83,44,25],build.WOOD)
+        self.assertEqual(cells[83,44,22],build.WOOD)
         self.assertNotIn((80,45,33),cells)
         self.assertEqual([max(k for i,j,k in cells if (i,j)==pt)
-                          for pt in ((10,14),(36,45),(44,18),(67,42))],[20,22,38,40])
+                          for pt in ((10,14),(36,45),(44,18),(67,42))],[20,23,37,36])
         self.assertEqual([max(k for i,j,k in cells if (i,j)==(x,17))
                           for x in range(18,30)],[2+3*i//2 for i in range(1,13)])
 
@@ -72,9 +72,10 @@ class Studies(unittest.TestCase):
         self.assertIsNone(at(38,25,43))
         self.assertIsNone(at(35,25,23))
         self.assertIsNone(at(32,28,8))
-        self.assertTrue(all(at(45,31,k)==build.GLASS for k in range(24,60)))
+        self.assertTrue(all(at(45,31,k)==build.GLASS for k in range(36,60)))
+        self.assertEqual(at(45,31,35),build.WHITE)
         self.assertEqual(at(72,16,43),build.WHITE)
-        self.assertEqual(at(27,26,71),build.WHITE)
+        self.assertEqual(at(27,27,71),build.WHITE)
         self.assertEqual(at(20,31,45),build.WHITE)
         self.assertEqual(at(21,31,55),build.GLASS)
         self.assertEqual(at(59,25,62),build.WHITE)

@@ -38,6 +38,9 @@ window.addEventListener('load', () => {
       const check = (ok, label) => { if (!ok) throw Error(label); };
       check(root.lang === expected.searchParams.get('lang'), 'wrong language');
       check(root.scrollWidth <= root.clientWidth, 'horizontal overflow');
+      check(one('#massvergleich table').scrollWidth <= root.clientWidth, 'comparison width');
+      check(all('#massvergleich tbody tr').length === (page.startsWith('/lovell/') ? 5 : 7),
+            'measured dimensions');
       if (page.startsWith('/lovell/')) {
         const survey = one('#quellen details#habs');
         survey.querySelector('summary').click();

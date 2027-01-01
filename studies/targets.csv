@@ -8,8 +8,8 @@ lovell,HABS-5,west to stair opening,x,220,458,0.13333333,45,29,25,15,32,0.6
 lovell,HABS-5,stair glazing width,x,458,578,0.13333333,52,35,52,window,16,0.6
 lovell,HABS-5,sleeping porch width,x,309,458,0.13333333,45,33,34,15,20,0.6
 lovell,HABS-5,projecting porch depth,y,496,526,0.13333333,45,32,32,porch,4,0.6
-kemper,Speicher-EG,service wing width,x,167,224,0.46,19,23,36,15,26,2
-kemper,Speicher-EG,lounge width,x,143,202,0.46,20,45,33,15,28,2
-kemper,Speicher-OG,north wing width,x,488,532,0.46,26,10,45,any,20,2
-kemper,Speicher-OG,south window band,x,510,570,0.46,33,49,60,any,28,2
-kemper,Speicher-OG,balcony extension,x,570,593,0.46,22,42,76,balcony,10,2
+kemper,NG-EG,service wing width,x,500,710,0.13020833333333334,19,23,36,15,27,0.8
+kemper,NG-EG,lounge width,x,409,627,0.13020833333333334,21,45,33,15,28,0.8
+kemper,NG-OG,north wing width,x,546,708,0.13020833333333334,26,10,45,any,21,0.8
+kemper,NG-OG,south window band,x,626,844,0.13020833333333334,32,49,60,any,28,0.8
+kemper,NG-OG,balcony extension,x,844,923,0.13020833333333334,19,42,76,balcony,10,0.8

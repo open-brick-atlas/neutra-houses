@@ -10,6 +10,8 @@ Jede Projektseite enthält eine illustrierte Gartenperspektive, neun Planblätte
 
 [Beide Modelle im Vergleich](studies/index.html) · [Maße und Quellen](studies/README.md) · [UCLA-Findstellen](studies/archive.md)
 
+Maßvergleich mit den Archivquellen · [Haus Kemper](studies/kemper-review.md) · [Lovell Health House](studies/lovell-review.md) · [Entwurfsvarianten und Baufotos](studies/lovell-collections.md)
+
 ## Studie 01 · Cytron House, 1961
 
 ![Gartenperspektive des Cytron House mit den beiden versetzten Flügeln, der Terrasse und der verglasten Ecke](perspektive.webp)

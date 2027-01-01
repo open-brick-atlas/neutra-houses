@@ -10,6 +10,8 @@ Each project page includes a garden illustration, nine drawings, three built-ins
 
 [Deutsch](README.md) · [English site](https://open-brick-atlas.github.io/neutra-houses/en.html) · [3D model](https://open-brick-atlas.github.io/neutra-houses/en.html#modell) · [Scale calculator](https://open-brick-atlas.github.io/neutra-houses/scale.html) · [Sources](https://open-brick-atlas.github.io/neutra-houses/en.html#quellen) · [CI](https://github.com/open-brick-atlas/neutra-houses/actions)
 
+Archive comparisons (German) · [Haus Kemper](studies/kemper-review.md) · [Lovell Health House](studies/lovell-review.md) · [Design variants and construction photographs](studies/lovell-collections.md)
+
 ## Study 01 · Cytron House, Los Angeles, 1961
 
 [![Garden view of the Cytron House with two offset wings and a glazed corner](perspektive.webp)](perspektive.svg)

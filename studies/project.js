@@ -68,7 +68,7 @@ course.max=courses.length
 const floors=new Map(model.levels.map((r,i)=>[r[0],i]))
 let inside=true,plants=true,mode,detail,context,roof,labels,level,studs=!!gpu,angle,tilt,zoom,deck,pads,selected=null,hit=null
 const keys=pieces=>new Set(pieces.map(p=>p.join()))
-const interior=keys(model.details.flatMap(d=>d.steps.flat()))
+const interior=keys([...model.details.flatMap(d=>d.steps.flat()),...model.studySeat])
 const contact=new Set()
 for(const [x,y,z,w,d,,,,top] of model.parts)if(top){
  for(let i=x;i<x+w;i++)for(let j=y;j<y+d;j++)contact.add(i+128*j+16384*z)

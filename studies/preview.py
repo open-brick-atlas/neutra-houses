@@ -52,6 +52,17 @@ def check(dest):
         page.screenshot(path=dest/'mobile.png')
         page.click('#expand')
         assert page.evaluate('document.body.scrollWidth')==375
+        # The current selection must override the Lovell landing URL on reload.
+        page.click('#a')
+        page.wait_for_function("location.hash==='#kemper' && n===0")
+        page.reload()
+        assert page.inner_text('h1')=='Haus Kemper'
+        assert '2569' in page.inner_text('output')
+        assert page.locator('#cytron').get_attribute('href').endswith('en.html?lang=en')
+        page.click('#b')
+        page.wait_for_function("n===1")
+        page.go_back()
+        page.wait_for_function("n===0")
         assert not errors,errors
         browser.close()
 

@@ -31,7 +31,7 @@ footer{padding-bottom:24px}output{margin-left:auto;font:13px monospace}input{acc
 }
 </style>
 <header><b>Open Brick Atlas / Neutra</b><button id="lang">English</button></header>
-<nav><button id="a">02 · Haus Kemper</button><button id="b">03 · Lovell Health House</button></nav>
+<nav><a id="cytron" href="../index.html?lang=de">01 · Cytron House</a><button id="a">02 · Haus Kemper</button><button id="b">03 · Lovell Health House</button></nav>
 <small id="place"></small><h1></h1>
 <div id="readout"><span id="figures"></span><output></output></div>
 <canvas tabindex="0" aria-label="3D"></canvas>
@@ -203,11 +203,18 @@ if(!location.search.includes('canvas')){
 }
 const ctx=renderer?null:canvas.getContext('2d')
 let showStuds=true,which=0
+function selectedHouse(){
+ const id=location.hash.slice(1)
+ if(id==='kemper'||id==='lovell')return Number(id==='lovell')
+ return Number(new URLSearchParams(location.search).get('house')==='lovell')
+}
 const query=new URLSearchParams(location.search)
-let en=query.has('en')||query.get('lang')==='en'||(!query.has('lang')&&navigator.language.startsWith('en')), n=location.hash==='#lovell'||query.get('house')==='lovell'?1:0, angle, tilt, zoom, hide, drag
+let en=query.has('en')||query.get('lang')==='en'||(!query.has('lang')&&navigator.language.startsWith('en')), n=selectedHouse(), angle, tilt, zoom, hide, drag
 const tr=(de,english)=>en?english:de
 function labels(){
  document.documentElement.lang=en?'en':'de'
+ const home=location.protocol==='file:'?'https://open-brick-atlas.github.io/neutra-houses/':'../'
+ $('#cytron').href=home+tr('index.html?lang=de','en.html?lang=en')
  $('#lang').textContent=tr('English','Deutsch')
  $('#a').setAttribute('aria-pressed',!n);$('#b').setAttribute('aria-pressed',!!n)
  $('h1').textContent=n?'Lovell Health House':'Haus Kemper'
@@ -298,8 +305,22 @@ $('#stud').onclick=()=>{showStuds=!showStuds;$('#stud').setAttribute('aria-press
 $('#ldr').onclick=()=>download('ldr');$('#csv').onclick=()=>download('csv')
 $('#a').onclick=()=>{if(location.hash==='#kemper')reset();else location.hash='kemper'}
 $('#b').onclick=()=>{if(location.hash==='#lovell')reset();else location.hash='lovell'}
-onhashchange=()=>{n=location.hash==='#lovell'||(!location.hash&&query.get('house')==='lovell')?1:0;which=0;reset()}
-$('#lang').onclick=()=>{en=!en;labels();draw()}
+onhashchange=()=>{
+ n=selectedHouse()
+ const params=new URLSearchParams(location.search)
+ if(location.protocol!=='file:'&&params.has('lang'))en=params.get('lang')==='en'
+ which=0;reset()
+}
+$('#lang').onclick=()=>{
+ en=!en
+ if(location.protocol==='https:'||location.protocol==='http:'){
+   const url=new URL(location.href)
+   url.searchParams.delete('en')
+   url.searchParams.set('lang',en?'en':'de')
+   history.replaceState(null,'',url)
+ }
+ labels();draw()
+}
 $('#plan').onclick=()=>{angle=0;tilt=Math.PI/2;zoom=1;draw()}
 $('#reset').onclick=reset
 $('#roof').onclick=()=>{hide=!hide;labels();draw()}

@@ -1,4 +1,13 @@
 .other{margin-top:16px}
+.scans{margin-top:6px;font-size:15px}
+.scans summary{color:var(--red);font-weight:600;cursor:pointer;padding:9px 0}
+.scans table{border-collapse:collapse;width:100%}
+.scans caption{text-align:left;padding-bottom:8px}
+.scans tr{border-top:1px solid var(--line)}
+.scans th{text-align:left;font-weight:400;padding:5px 4px 5px 0}
+.scans td{width:1%;padding:0}
+.scans a{display:block;padding:11px 8px;text-align:center;font-weight:600;color:var(--blue)}
+.scans a:hover,.scans summary:hover{color:var(--red);text-decoration:underline}
 .intro>div:first-child{min-width:0}
 .lovell h1{font-size:clamp(44px,6.1vw,104px)}
 .year,.byline{white-space:nowrap}

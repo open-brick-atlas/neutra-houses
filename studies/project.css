@@ -31,6 +31,7 @@
 #stage .controls label[hidden]{display:none}
 #stage .controls[hidden]{display:none}
 #modell{scroll-margin:10px}
+#modell noscript img{display:block;width:100%;height:auto}
 #haus dd{max-width:63%}
 .links button{font-size:14px}
 @media(min-width:681px) and (max-width:920px){.lovell h1{font-size:5.35vw}.year{font-size:3.85vw}.byline{font-size:13px}.intro{gap:12px}}

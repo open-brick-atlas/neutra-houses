@@ -21,6 +21,8 @@ HARNESS = """<!doctype html>
 <iframe width="1200" height="850" src="/kemper/en.html?lang=en"></iframe>
 <iframe width="1200" height="850" src="/lovell/index.html?lang=de"></iframe>
 <iframe width="390" height="844" src="/lovell/en.html?lang=en&amp;canvas=1"></iframe>
+<iframe sandbox="allow-same-origin" width="320" height="700" src="/kemper/index.html?lang=de"></iframe>
+<iframe sandbox="allow-same-origin" width="390" height="844" src="/lovell/en.html?lang=en"></iframe>
 <script>
 window.addEventListener('load', () => {
   const result = document.documentElement.dataset;
@@ -35,12 +37,19 @@ window.addEventListener('load', () => {
       const all = selector => [...doc.querySelectorAll(selector)];
       const check = (ok, label) => { if (!ok) throw Error(label); };
       check(root.lang === expected.searchParams.get('lang'), 'wrong language');
+      check(root.scrollWidth <= root.clientWidth, 'horizontal overflow');
+      if (frame.hasAttribute('sandbox')) {
+        const image = one('#modell noscript img');
+        check(image && image.naturalWidth && image.clientWidth, 'static plan');
+        check(!one('#stage').getClientRects().length, 'inactive viewer');
+        check(one('a[download][href*=".pdf"]') && one('a[download][href*=".ldr"]'), 'downloads');
+        continue;
+      }
       const engine = expected.searchParams.has('canvas') ? 'canvas' : 'webgl';
       check(root.dataset.renderer === engine, 'expected ' + engine + ', got ' + root.dataset.renderer);
       const surface = one('canvas#stage, #stage canvas');
       check(surface && surface.width > 0 && surface.height > 0 && surface.clientWidth > 0,
             'missing canvas');
-      check(root.scrollWidth <= root.clientWidth, 'horizontal overflow');
 
       const sheets = all('#sheets a');
       check(sheets.length === 9 && new Set(sheets.map(a => a.href)).size === 9, 'nine sheets');

@@ -38,6 +38,14 @@ window.addEventListener('load', () => {
       const check = (ok, label) => { if (!ok) throw Error(label); };
       check(root.lang === expected.searchParams.get('lang'), 'wrong language');
       check(root.scrollWidth <= root.clientWidth, 'horizontal overflow');
+      if (page.startsWith('/lovell/')) {
+        const survey = one('#quellen details#habs');
+        survey.querySelector('summary').click();
+        check(survey.open && all('#habs tr').length === 9, 'survey sheet selector');
+        check(all('#habs a[aria-label]').length === 18, 'survey sheet links');
+        check(root.scrollWidth <= root.clientWidth, 'survey table overflow');
+        survey.open = false;
+      }
       if (frame.hasAttribute('sandbox')) {
         const image = one('#modell noscript img');
         check(image && image.naturalWidth && image.clientWidth, 'static plan');

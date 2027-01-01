@@ -41,7 +41,7 @@ footer{padding-bottom:24px}output{margin-left:auto;font:13px monospace}input{acc
 <label><span id="cut"></span> <input type="range" min="1" id="level"></label><button id="stud"></button></nav>
 <nav id="views"></nav><p id="hint"></p>
 <article><p id="desc"></p><p id="note"></p></article>
-<footer><button id="ldr">LDraw ↓</button><button id="csv">CSV ↓</button><a id="source"></a> · <a id="archives" href="https://oac.cdlib.org/findaid/static/ark:/13030/tf7d5nb4js">UCLA · 1179 ↗</a></footer>
+<footer><button id="ldr">LDraw ↓</button><button id="csv">CSV ↓</button><a id="source"></a> · <a id="archives" href="https://oac.cdlib.org/findaid/static/ark:/13030/tf7d5nb4js">OAC · Findbuch ↗</a> · <a id="ucla" href="https://www.library.ucla.edu/collections/explore/neutra-richard-and-dion-papers/">UCLA · Bestand 1179 ↗</a> · <a id="references"></a></footer>
 <section id="plates"><div id="plans"></div><nav id="sheets"></nav><div id="plate"></div>
 <nav><button id="expand"></button><button id="svg">SVG ↓</button><button id="print"></button></nav></section>
 <p id="about"></p><small>Open Brick Atlas · 02 + 03 / 2027</small>
@@ -97,6 +97,10 @@ function labels(){
  $('#about').textContent=tr('Die Downloads enthalten auch ausgeblendete Teile. Pro Haus ist ein zusammenhängender Noppenverbund geprüft. Gläser sind zur besseren Lesbarkeit blau getönt. Montagefolge, Belastbarkeit und Lieferbarkeit bleiben offen.','Downloads include hidden pieces. The stud connections form one component per house. Glazing is tinted blue for readability. Assembly sequence, load capacity and availability remain unverified.')
  $('#source').href=n?'https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca0200/ca0236/data/ca0236data.pdf#page=4':'https://www.ebk.architektur.tu-darmstadt.de/lehre_ebk/auszeichnungen_ebk/stillger_preis_ebk/index.de.jsp'
  $('#source').textContent=n?'HABS · Library of Congress ↗':'TU Darmstadt · Speicher ↗'
+ $('#archives').textContent=tr('OAC · Findbuch ↗','OAC · Finding aid ↗')
+ $('#ucla').textContent=tr('UCLA · Bestand 1179 ↗','UCLA · Collection 1179 ↗')
+ $('#references').href=$('#project').href+'#quellen'
+ $('#references').textContent=tr('Alle Quellen und Digitalisate ↗','All sources and scans ↗')
  const views=n?[[tr('Pool','Pool'),23],[tr('Wohnen','Living'),41],[tr('Eingang','Entrance'),59]]:[[tr('Erdgeschoss','Ground floor'),17],[tr('Obergeschoss','Upper floor'),36]]
  $('#views').replaceChildren()
  for(const [text,level] of views){

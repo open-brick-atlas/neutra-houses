@@ -12,6 +12,31 @@ from . import build, sheets, detail_sheet, exports, validation
 ROOT=Path(__file__).resolve().parents[1]
 WEB='https://open-brick-atlas.github.io/neutra-houses/'
 GIT='https://github.com/open-brick-atlas/neutra-houses'
+UCLA='https://www.library.ucla.edu/collections/explore/neutra-richard-and-dion-papers/'
+HABS='https://www.loc.gov/item/ca0236/'
+UCSB='https://cdn.calisphere.org/data/13030/b4/c8wd41b4/files/c8wd41b4.pdf#page=2'
+HABS_SHEETS=[
+    ('Titel und Lageplan','Title and site plan'),
+    ('Isometrie von Südwesten','Isometric view from the southwest'),
+    ('Beckenebene','Pool level'),
+    ('Wohnebene','Living level'),
+    ('Eingangsebene','Entry level'),
+    ('Süd- und Ostansicht','South and east elevations'),
+    ('Nord- und Westansicht','North and west elevations'),
+    ('Schnitte','Sections'),
+    ('Garage und Atelier','Garage and studio'),
+]
+# IIIF image identifiers from UCLA's digitized Neutra Papers, collection 1179.
+UCLA_IMAGES={
+    'kemper':[
+        ('zz001ndqv1','Gartenansicht, 1967','Garden view, 1967'),
+        ('zz00091tkw','Wohnraum mit Kamin','Living room with fireplace'),
+        ('zz00091tqz','Schwimmhalle','Indoor pool')],
+    'lovell':[
+        ('zz001hcnj9%2Fsm04qc2d','Grundriss der Wohnebene','Living floor plan'),
+        ('zz001h9cs5','Innenansichten und Details','Interior elevations and details'),
+        ('zz001h920x','Ost-, West- und Südansicht','East, west and south elevations')],
+}
 DATA={
     'kemper':dict(
         title='Haus Kemper',number='02',year='1961–67',height=846,
@@ -56,10 +81,28 @@ DATA={
         floors=[('pool','Becken','Pool',23),('living','Wohnen','Living',41),('entryfloor','Eingangsebene','Entry level',59)],
         buttons=[('Kamin','Fireplace'),('Sofa','Sofa'),('Bibliothek','Library')],
         sources=[
-            ('Library of Congress · HABS CA-1936','https://www.loc.gov/item/ca0236/','Grundrisse, Ansichten und Schnitte, Blätter 3–8','Plans, elevations and sections, sheets 3–8'),
+            ('Library of Congress · HABS CA-1936',HABS,'Grundrisse, Ansichten und Schnitte, Blätter 3–8','Plans, elevations and sections, sheets 3–8'),
             ('Historic American Buildings Survey, 1969','https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca0200/ca0236/data/ca0236data.pdf#page=4','Maße, Raumfolge und Einbauten, S. 3–7','Dimensions, room sequence and fitted furniture, pp. 3–7'),
-            ('UC Santa Barbara · 0000318','https://cdn.calisphere.org/data/13030/b4/c8wd41b4/files/c8wd41b4.pdf#page=2','Verzeichnis der Blaupausen von 1928','Inventory of the 1928 blueprints')])
+            ('UC Santa Barbara · 0000318',UCSB,'Verzeichnis der Blaupausen von 1928 (PDF, S. 2)','Inventory of the 1928 blueprints (PDF, p. 2)')])
 }
+
+
+def habs_scans(t):
+    base='https://tile.loc.gov/storage-services'
+    folder='pnp/habshaer/ca/ca0200/ca0236/sheet'
+    rows=[]
+    for i,labels in enumerate(HABS_SHEETS,1):
+        title=t(*labels)
+        label=f'{t("Blatt","Sheet")} {i} · {title}'
+        jpg=f'{base}/service/{folder}/{i:05}v.jpg'
+        tif=f'{base}/master/{folder}/{i:05}a.tif'
+        rows.append(f'<tr><th scope="row">{i:02} · {title}</th>'
+                    f'<td><a href="{jpg}" aria-label="{label} · JPG">JPG</a></td>'
+                    f'<td><a href="{tif}" aria-label="{label} · TIFF">TIFF</a></td></tr>')
+    return f"""<details class="scans" id="habs">
+ <summary>{t('Bauaufnahme 1969 · Alle neun Blätter direkt öffnen','1969 survey · Direct links to all nine sheets')}</summary>
+ <table><caption>{t('JPG für die Ansicht, TIFF für Details','JPG for viewing, TIFF for detail')}</caption>
+ {''.join(rows)}</table></details>"""
 
 
 def version(path):
@@ -138,7 +181,19 @@ def edition(name,parts,details,files,en):
    <p class="fine">{t('Vorlage','Reference')} · {link(det['source'],det['credit'])}</p></div>
   </div>
  </section>"""
-    examples=''.join(f'<li><b>{a(credit)}</b><p>{link(url,t(de,eng))}</p></li>' for credit,url,de,eng in d['sources'])
+    def source(credit,url,de,eng):
+        extra=''
+        if url==HABS:
+            extra=habs_scans(t)
+        elif url==UCSB:
+            directory=link('https://www.museum.ucsb.edu/search-collection/#n',t('UCSB-Verzeichnis unter N','UCSB directory under N'))
+            extra=f"""<p>{directory} · {link('https://neutra.org/resources/#neutra_archives',t('Bestandsbeschreibung beim Neutra Institute','Collection description at the Neutra Institute'))}</p>
+ <p>{t('Das Findbuch verzeichnet 35 Blaupausen einschließlich Dubletten. Die beiden weiteren Links führen zu Bestandsnachweisen.','The finding aid lists 35 blueprints including duplicates. The two additional links lead to collection records.')}</p>"""
+        return f'<li><b>{a(credit)}</b><p>{link(url,t(de,eng))}</p>{extra}</li>'
+    examples=''.join(source(*entry) for entry in d['sources'])
+    medium=t('Fotografien','Photographs') if name=='kemper' else t('Zeichnungen von 1928','Drawings from 1928')
+    images=' · '.join(link(f'https://iiif.library.ucla.edu/iiif/2/ark%3A%2F21198%2F{key}/full/1600,/0/default.jpg',t(de,eng))
+                      for key,de,eng in UCLA_IMAGES[name])
     labels=[t('Süden','South'),t('Westen','West'),t('Norden','North')]
     alts=[(3,labels[0]),(4,labels[1]),(5,t('Schnitt','Section'))]
     if name=='kemper':
@@ -254,10 +309,12 @@ def edition(name,parts,details,files,en):
  <div class="links">{download(name+'.ldr','LDraw')}{download(name+'.mpd','MPD')}{download(name+'.csv',t('Stückliste','Inventory'))}{download('model.json','JSON')}</div></article></div></section>
  <section class="section" id="quellen"><div class="label">04 &nbsp; / &nbsp; {t('Nachweise','References')}</div>
  <h2>{t('Quellen und Bildnachweis','Sources and credits')}</h2><div class="pair"><ol class="sources">{examples}
- <li><b>UCLA · Richard and Dion Neutra Papers</b><p>{link(GIT+'/blob/main/studies/archive.md',t('Findbuch und Signaturen','Finding aid and references'))}</p></li></ol>
+ <li id="ucla"><b>UCLA · Richard and Dion Neutra Papers</b>
+ <p>{link(UCLA,t('Bestand 1179 und Zugang','Collection 1179 and access'))} · {link(GIT+'/blob/main/studies/archive.md',t('Findbuch und Signaturen','Finding aid and references'))}</p>
+ <p><b>{medium} (JPG)</b><br>{images}</p></li></ol>
  <article class="credit"><h3>{t('Was die Zeichnungen zeigen','Reading the drawings')}</h3>
  <p>{t('Die Gartenperspektive ist eine KI-generierte Interpretation des Modells. Vegetation, Licht, Verglasung und Ausstattung sind zeichnerische Ergänzungen. Die Pläne zeigen die tatsächlichen Positionen der Steine.','The garden illustration is an AI interpretation of the model. Planting, light, glazing and furnishing are illustrative. The drawings use the actual brick positions.')}</p>
- <p>{t('Die UCLA-Signaturen wurden im Findbuch geprüft. Die Originalblätter lagen für diese Studie nicht vor.','The UCLA references were checked in the finding aid. The original drawings were unavailable for this study.')}</p>
+ <p>{t('Die Signaturen stammen aus dem UCLA-Findbuch. Die hier verlinkten Digitalisate kamen nach der Modellierung zum Vergleich hinzu.','The archival references come from the UCLA finding aid. We added the digitized items for comparison after building the model.')}</p>
  <div class="links"><a href="{picture}" download>{t('Gartenperspektive','Garden view')} ↓</a><a href="{GIT}/tree/main/studies">{t('Zeichnungscode','Drawing code')} ↗</a></div></article></div></section>
  <p class="fine notice">{t('LEGO® ist eine Marke der LEGO Gruppe. Diese unabhängige Studie wurde von der LEGO Gruppe weder unterstützt noch autorisiert.','LEGO® is a trademark of the LEGO Group, which does not sponsor or endorse this independent study.')}</p>
 </main><footer><span>Open Brick Atlas · 2027</span><a href="#anfang">{t('Nach oben','Top')} ↑</a></footer>

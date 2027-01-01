@@ -25,6 +25,39 @@ class Links(HTMLParser):
 
 
 class Projects(unittest.TestCase):
+    def test_ucla_access(self):
+        editions = [ROOT / folder / page for folder in ("", "kemper", "lovell")
+                    for page in ("index.html", "en.html")]
+        legacy = ROOT / "studies/index.html"
+        self.assertIn("https://oac.cdlib.org/findaid/static/ark:/13030/tf7d5nb4js", Links(legacy).targets)
+        for path in editions + [legacy]:
+            with self.subTest(page=path):
+                self.assertIn("https://www.library.ucla.edu/collections/explore/neutra-richard-and-dion-papers/",
+                              Links(path).targets)
+
+    def test_house_archive_images(self):
+        for house, items in (("kemper", {"zz001ndqv1", "zz00091tkw", "zz00091tqz"}),
+                             ("lovell", {"zz001hcnj9%2Fsm04qc2d", "zz001h9cs5", "zz001h920x"})):
+            for page in ("index.html", "en.html"):
+                with self.subTest(house=house, page=page):
+                    links = Links(ROOT / house / page).targets
+                    base = "https://iiif.library.ucla.edu/iiif/2/ark%3A%2F21198%2F"
+                    self.assertCountEqual([u for u in links if u.startswith(base)],
+                                          [base + key + "/full/1600,/0/default.jpg" for key in items])
+
+    def test_lovell_survey_and_inventory(self):
+        for page in ("index.html", "en.html"):
+            with self.subTest(page=page):
+                links = Links(ROOT / "lovell" / page).targets
+                self.assertIn("https://www.loc.gov/item/ca0236/", links)
+                self.assertIn("https://cdn.calisphere.org/data/13030/b4/c8wd41b4/files/c8wd41b4.pdf#page=2", links)
+                self.assertIn("https://www.museum.ucsb.edu/search-collection/#n", links)
+                self.assertIn("https://neutra.org/resources/#neutra_archives", links)
+                for kind, suffix in (("master", "a.tif"), ("service", "v.jpg")):
+                    base = f"https://tile.loc.gov/storage-services/{kind}/pnp/habshaer/ca/ca0200/ca0236/sheet/"
+                    self.assertEqual([u for u in links if u.startswith(base)],
+                                     [f"{base}{n:05}{suffix}" for n in range(1, 10)])
+
     def test_published(self):
         for house in projects.DATA:
             for filename, body in projects.generate(house).items():

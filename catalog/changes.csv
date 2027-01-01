@@ -1,0 +1,11 @@
+id,color,target,factor,layout
+14769,47,3069b,2,strips
+2454b,47,46212a,1,mould
+3031,28,3020,2,crosswise
+3031,288,3020,2,strips
+3031,330,3020,2,crosswise
+3035,378,3034,2,strips
+3795,330,3666,2,strips
+3941,330,4032a,3,stack
+4032a,47,3022,1,square
+87079,47,2431,2,strips

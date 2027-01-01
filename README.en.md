@@ -1,4 +1,6 @@
-# Richard Neutra · California houses
+# Richard Neutra · Houses
+
+Studies 02 and 03 · [Haus Kemper and Lovell Health House](studies/index.html) · Open locally in a browser and select English for both studies. LDraw and CSV exports are preliminary.
 
 [Deutsch](README.md) · [English site](https://open-brick-atlas.github.io/neutra-houses/en.html) · [3D model](https://open-brick-atlas.github.io/neutra-houses/en.html#modell) · [Scale calculator](https://open-brick-atlas.github.io/neutra-houses/scale.html) · [Sources](https://open-brick-atlas.github.io/neutra-houses/en.html#quellen) · [CI](https://github.com/open-brick-atlas/neutra-houses/actions)
 

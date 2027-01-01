@@ -53,6 +53,8 @@ def english(table):
         if 'data-lang="en"' in tag:
             return tag.replace('href="en.html"', 'href="en.html" aria-current="page"')
         tag = ATTR.sub(lambda m:m[1]+phrase(m[2])+m[3],tag)
+        if 'href="studies/index.html?' in tag:
+            tag = tag.replace('lang=de"', 'lang=en"')
         tag = ASSET.sub(r'\1-en.svg',tag)
         tag = tag.replace('Cytron-House-Plaene-A3.pdf','Cytron-House-Plans-A3.pdf')
         tag = tag.replace('href="massstab.html"','href="scale.html"')

@@ -4,7 +4,7 @@
 
 ## Studien 02 und 03 · Haus Kemper und Lovell Health House
 
-[Interaktive Entwürfe](studies/index.html) lokal im Browser öffnen. [Maße und Quellen](studies/README.md) · LDraw und CSV im Viewer.
+[Interaktive Entwürfe](studies/index.html) lokal im Browser öffnen. [Maße und Quellen](studies/README.md) · [UCLA-Findstellen](studies/archive.md) · LDraw, CSV und je sechs Planblätter in beiden Sprachen im Viewer.
 
 ## Studie 01 · Cytron House, 1961
 

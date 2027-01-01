@@ -1,31 +1,59 @@
-# Richard Neutra · 02 / 03
+# Richard Neutra · Haus Kemper und Lovell Health House
 
-Die eigenständige index.html im Browser öffnen. Mit der Maus, per Touch oder mit den Pfeiltasten drehen. Die Draufsicht zeigt Norden oben. Der Schieber blendet Teile aus, die über die gewählte Plattenhöhe hinausragen. Die Exporte enthalten immer das vollständige Haus. Gläser erscheinen zur besseren Lesbarkeit als blaue Flächen. Noppen sind nur in LDraw sichtbar.
+[Viewer und Planmappe](index.html) herunterladen und als lokale HTML-Datei im Browser öffnen. Die Datei enthält beide Modelle und je sechs Zeichnungen in Deutsch und Englisch. Die Pläne lassen sich einzeln als SVG sichern oder pro Haus als A3-Satz drucken. Der Modellmaßstab beträgt nominell 1:50. Die Druckgröße der Ansichten variiert. Maßgeblich ist jeweils der grafische Maßstab.
 
-## 02 · Haus Kemper, Wuppertal-Ronsdorf
+[UCLA-Findstellen](archive.md) · [Koordinaten der Vergleichsstrecken](targets.csv) · [Teile- und Farbnachweise](catalog.csv)
 
-Die [Neutra-Gesellschaft](https://neutra-gesellschaft.de/haus-kemper/) beschreibt den Entwurfszeitraum 1961–67, den nördlichen Hof, zwei versetzte Obergeschosse, den südwestlichen Wohnbereich und die im Westen ergänzte Schwimmhalle. Die Studie zeigt das Schwimmbad vor der Umnutzung. [Baukunst NRW](https://baukunst-nrw.de/objekte/716-haus-dr-kemper) bestätigt den Südhang und 390 m² Wohnfläche.
+| Modell | Teile mit Sockel | Teil/Farbe | Sockel | Noppenverbund vorher → jetzt |
+|---|---:|---:|---|---:|
+| Haus Kemper | 2.569 | 62 | 92 × 64 Noppen, 736 × 512 mm | 35 → 1 |
+| Lovell Health House | 4.324 | 63 | 104 × 40 Noppen, 832 × 320 mm | 38 → 1 |
 
-Ohne bemaßten Plan sind alle Abmessungen Entwurfsannahmen. Ostflügel 16 × 36, Querflügel 28 × 12, Wohnbereich 36 × 16, Badehalle 20 × 22 Noppen. 3 Platten Dachversatz entsprechen 48 cm am Gebäude. Die Wohnfläche wurde nicht in Außenmaße umgerechnet. Hang, Türen, Treppen und private Raumteilung bleiben offen.
+„Vorher“ bezieht sich auf [b585a7a](https://github.com/open-brick-atlas/neutra-houses/commit/b585a7af28eec23eab2109ce2f4ebe2897e093e1). Ein Verbund umfasst alle Teile, die direkt oder indirekt durch vertikal übereinanderliegende Noppen verbunden sind. Beide Häuser bleiben auch nach dem digitalen Ausblenden der Dachteile zusammenhängend. Die Dachfunktion ist eine Sichtbarkeitswahl. Die Platten können im realen Modell über viele Noppen fest mit den Wänden verbunden sein.
 
-## 03 · Lovell Health House, Los Angeles
+## 02 · Haus Kemper, Wuppertal-Ronsdorf, 1961–67
 
-[HABS CA-1936, Bauaufnahme, Abschnitt II](https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca0200/ca0236/data/ca0236data.pdf#page=4) und [MoMA, Grundrisse](https://assets.moma.org/documents/moma_catalogue_2705_300296448.pdf#page=45). Maßgeblich ist die Beschreibung der Bauaufnahme einschließlich späterer Veränderungen. Die Veranden sind als offene Entwurfsformen dargestellt.
+![Südöstlicher Blick auf das Modell mit Wohnpavillon, Loggia und Carport](kemper.png)
 
-| Größe | Bericht | Raster bei 1:50 |
-|---|---|---|
-| Kern | 78′ 9″ × 42′ | 60 × 32 Noppen |
-| Achsen | 15 × 8 Felder zu 5′ 1½″ | 4 Noppen je Feld (+2,43 %) |
-| Ost-West einschließlich Vorsprüngen | 130′ | 99 Noppen |
-| Kamin | 5′ 4″ × 3′ 2″, Höhe 4′ 7″ | 4 × 2 Noppen, 9 Platten |
+Die [Neutra-Gesellschaft](https://neutra-gesellschaft.de/haus-kemper/) beschreibt drei Hauptflügel und eine im Westen ergänzte Schwimmhalle. Die Studie zeigt das Schwimmbad vor der Umnutzung. [Historische Gartenseite](https://neutra-gesellschaft.de/wp-content/uploads/2023/02/Haus-Kemper_ul-832-sw.png) und [Terrasse mit Außentreppe](https://neutra-gesellschaft.de/wp-content/uploads/2023/01/Haus-Kemper_ol-864.png) stützen die Lage der tiefen Loggia, der Holzblenden, des Schornsteins und des Spiegelbeckens. Die Aufnahmen in [Schüco Profile 26, S. 26–27](https://www.schueco.com/resource/blob/2506468/5a1770aefc833c8b3b505d4455877471/Profile_26.pdf?domain=il#page=26) zeigen den Zustand nach der Restaurierung. Am Hof sind der offene Carport unter einer geschlossenen Schieferfläche und die Fensterbänder des gegenüberliegenden Flügels erkennbar.
 
-Achssumme und Außenmaß unterscheiden sich. Die Studie priorisiert das Außenmaß. Der Pool liegt teilweise unter dem Haus. Das hohe südöstliche Treppenfenster bleibt über beide Wohnebenen sichtbar. Geschosshöhen, Verandentiefe, Gelände, Fensterteilung und Innenräume sind schematisch. Der Teilkeller fehlt.
+Die [Arbeit von Ann-Kathrin Speicher, TU Darmstadt, 2018](https://www.ebk.architektur.tu-darmstadt.de/lehre_ebk/auszeichnungen_ebk/stillger_preis_ebk/index.de.jsp) unterscheidet Entwurfsstände. [Abbildung 2 des Posters](https://www.ebk.architektur.tu-darmstadt.de/media/ebk/ebk_auszeichnungen/stillgerpreis/stillger_2018/a_k_speicher.jpg) vergleicht eine undatierte Variante mit dem Endstand. Speicher verweist auf Richard Neutra, *Naturnahes Bauen*, 1970, S. 154. Abbildung 1 nennt für eine frühe Axonometrie vom Juni 1963 UCLA 1179, Box 828, Folder 03. Die westliche Schwimmhalle lässt sich aus dieser Planvariante allein nicht dimensionieren.
 
-## Reproduktion
+**Annahme zur Skalierung.** Im 706 × 1000 Pixel großen Poster wurde ein gemeinsamer Faktor von 0,46 Noppen je Bildpixel für beide kleinen Grundrisse gewählt. Ein 60 Pixel langer Abschnitt des südlichen Obergeschosses ergibt damit knapp 28 Noppen. Bei rund 2–3 Pixeln Ableseunsicherheit und Abweichungen zwischen Varianten ist dies nur eine Proportionsstudie. Die Angaben 390 m² Wohnfläche der Neutra-Gesellschaft und 380 m² Hauptnutzfläche bei Schüco erlauben keine direkte Kalibrierung. Die Positionen der ergänzten Schwimmhalle, die Inneneinrichtung, die Stufen, die Öffnungen und alle Geschosshöhen sind Modellannahmen. Ein bemaßter Ausführungsplan würde eine erneute Kalibrierung erfordern.
 
-Vom Repository-Stamm aus mit Python 3 und Standardbibliothek ausführen.
+## 03 · Lovell Health House, Los Angeles, 1927–29
 
-    python3 studies/build.py
-    python3 -m unittest -v test_studies
+![Blick von Südwesten auf den Pool, die vorspringende Schlafveranda und die Treppenverglasung](lovell.png)
 
-Eine Noppe entspricht 40 cm, eine Platte 16 cm am Bau. LDraw verwendet 20 bzw. 8 Einheiten und negative Y-Werte nach oben. STEP gruppiert nach Unterkante. Die Tests prüfen Dateigleichheit, Teilemaße, Kollisionen und ausgewählte Merkmale. Die Entwürfe enthalten frei spannende und unverbundene Teile. Vor einem realen Bau sind insbesondere Deckenverbund, Auflager, Materialfarben und Montagefolge zu überarbeiten. Keine Bestelllisten.
+Grundlage sind [HABS CA-1936](https://www.loc.gov/item/ca0236/), [Erläuterungsbericht, Abschnitt II](https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca0200/ca0236/data/ca0236data.pdf#page=4) und die 1969 gezeichneten Blätter [3](https://www.metalocus.es/sites/default/files/metalocus_richard-neutra_lovell-house_12.jpg), [4](https://www.metalocus.es/sites/default/files/metalocus_richard-neutra_lovell-house_13.jpg), [5](https://www.metalocus.es/sites/default/files/metalocus_richard-neutra_lovell-house_14.jpg), [6](https://www.metalocus.es/sites/default/files/metalocus_richard-neutra_lovell-house_15.jpg), [7](https://www.metalocus.es/sites/default/files/metalocus_richard-neutra_lovell-house_16.jpg) und [8](https://www.metalocus.es/sites/default/files/metalocus_richard-neutra_lovell-house_17.jpg). Die Bauaufnahme stützt sich teilweise auf Pläne vom 6. April 1928. Die [UCLA-Schlussfassung](archive.md) ist im Findbuch auf Juni datiert. Ein direkter Blattvergleich steht aus.
+
+| Bezug | Quelle | Modellraster | Abweichung im Gebäudemaß |
+|---|---|---|---:|
+| Bezugsrechteck | 78′ 9″ × 42′ | 60 × 32 Noppen | −3 mm und −1,6 mm |
+| Achsabstand | 5′ 1½″ | 4 Noppen | +37,9 mm |
+| Gesamtlänge mit Vorsprüngen | 130′ | 98 Noppen ohne Sockel | −424 mm |
+| Wohnebene über südlichem Beckenweg | 781′ 5″ − 769′ | 24 Platten | +55,4 mm |
+| Eingang über Beckenweg | 792′ − 769′ | 44 Platten | +29,6 mm |
+| Attika über Beckenweg | 804′ − 769′ | 67 Platten | +52 mm |
+
+Eine Noppe entspricht 0,40 m, eine Platte 0,16 m. Außenmaß und Summe der Achsabstände sind unterschiedliche Größen. Die globale Rasterung des Bezugsrechtecks ordnet die 15 × 8 Felder gleichmäßig an. Die tatsächlichen Geschosse springen gegeneinander zurück. Das Hauptdach überdeckt 48 × 32 Noppen. Es folgen die schmalen Träger im Osten. Der obere Luftraum an der Treppe bleibt offen. Der Pool liegt im Südwesten teilweise unter der Wohnebene. Das vereinfachte Gelände, die zusätzlichen Stützen, Pergola, Wandstärken, Treppenläufe und Ausstattung sind Modellinterpretationen. Gefälle des Daches, Teilkeller, nördliche Nebentreppen, Garage und Atelier fehlen.
+
+## Vergleich und Reproduktion
+
+Die in [targets.csv](targets.csv) erfassten Pixelstrecken beziehen sich auf die oben verlinkten Scans in 1000 Pixel Breite für Lovell und 706 Pixel Breite für Kemper. Bei Lovell entspricht ein rund 30 Pixel breites Feld vier Noppen. Im Modell liegt der lokale Ursprung um 16 Noppen nach Osten und vier nach Süden versetzt. Der Beckenweg liegt drei Platten über der Sockelunterkante. Die Spalten `slice`, `along`, `at` bezeichnen die Lage z, die fixe Querkoordinate und eine Startposition im Streifen, jeweils ab vollständigem Modellsockel. Für zusammengesetzte Strecken führt [measure.py](measure.py) die Messung über mehrere Schnittlinien aus. Die Toleranzen markieren bewusst gewählte Grenzen zur Erkennung von Änderungen. Der Vergleich benutzt die Vorlagen, aus denen das Modell entstand, und ist keine unabhängige Bestätigung der historischen Maße.
+
+```sh
+python3 studies/build.py
+python3 -m studies.measure
+python3 -m unittest -v test_studies test_study_validation test_study_sheets
+```
+
+Der Generator und die Tests benötigen nur Python 3 mit Standardbibliothek. Die optionale Browserprüfung setzt Playwright und Chromium mit WebGL 2 voraus. Bei Bedarf verweist `CHROME_HEADLESS_SHELL` auf die lokale Browserdatei.
+
+```sh
+python3 -m studies.preview /tmp/neutra-preview
+```
+
+Der Viewer exportiert LDraw und CSV immer vollständig. Negative LDraw-Y-Werte bezeichnen Höhen. STEP gruppiert nach Unterkante. Die Browserprüfung liest alle Platzierungen, Drehungen und Mengen wieder ein und vergleicht sie mit dem Python-Export. Die Baufolge ist ungetestet. In der 3D-Ansicht wird Glas zur besseren Lesbarkeit blau getönt. Die Noppenoption setzt WebGL 2 voraus.
+
+Die Farbauswahl ist auf einen [festen Nachweisstand aus der Cytron-Prüfung](https://github.com/open-brick-atlas/neutra-houses/blob/36be3710c33550773123dc4297dbe334459c279e/catalog/evidence.csv) begrenzt. [catalog.csv](catalog.csv) ist ein Auszug der dabei in beiden Katalogen belegten Kombinationen einschließlich Alternativen. Jeder verwendete Eintrag braucht eine positive Rebrickable-Setanzahl, Beispielset, Katalogkennungen und einen positiven BrickLink-Farbnachweis. Diese Auswertung verwendet vorhandene Nachweise. Es gab keine neue Abfrage von Händlerangeboten. Die reale Verfügbarkeit der Mengen, Klemmkraft, Durchbiegung und Montierbarkeit sind offen. Keine Bestellfreigabe.

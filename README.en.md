@@ -1,6 +1,12 @@
 # Richard Neutra · Houses
 
-Studies 02 and 03 · [Haus Kemper and Lovell Health House](studies/index.html) · Open locally in a browser and select English for both studies. [Archive references](studies/archive.md) · Six sheets per house, in both languages. LDraw and CSV exports are preliminary.
+## Studies 02 and 03
+
+[Haus Kemper in Wuppertal-Ronsdorf](https://open-brick-atlas.github.io/neutra-houses/kemper/en.html) · [Lovell Health House in Los Angeles](https://open-brick-atlas.github.io/neutra-houses/lovell/en.html)
+
+Each project page includes a garden illustration, nine drawings, three built-ins with interactive assembly steps and the full 3D model. Download the A3 drawings for [Kemper](kemper/plans.pdf) and [Lovell](lovell/plans.pdf).
+
+[Standalone comparison](studies/index.html) · [Archive references](studies/archive.md)
 
 [Deutsch](README.md) · [English site](https://open-brick-atlas.github.io/neutra-houses/en.html) · [3D model](https://open-brick-atlas.github.io/neutra-houses/en.html#modell) · [Scale calculator](https://open-brick-atlas.github.io/neutra-houses/scale.html) · [Sources](https://open-brick-atlas.github.io/neutra-houses/en.html#quellen) · [CI](https://github.com/open-brick-atlas/neutra-houses/actions)
 

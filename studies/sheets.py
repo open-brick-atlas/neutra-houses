@@ -155,7 +155,7 @@ def _faces(cells, width, height):
     return areas, lines
 
 
-def draw(parts, name, kind, en=False):
+def draw(parts, name, kind, en=False, *, north=False):
     """Return one self-contained SVG. Kinds 0–2 are plans, 3–5 elevations and cut."""
     if name not in MARKS or kind not in range(6):
         raise ValueError((name, kind))
@@ -168,6 +168,16 @@ def draw(parts, name, kind, en=False):
     title = 'Haus Kemper' if name == 'kemper' else 'Lovell Health House'
     subtitle = tr((TITLES[name]+VIEWS)[kind])
     code = ('02' if name == 'kemper' else '03') + f' / A–{kind+1:02}'
+    marks = MARKS[name][kind]
+    if north:
+        if (name,kind)!=('kemper',3):
+            raise ValueError('North study is for Kemper only')
+        parts=[[92-x-w,64-y-d,z,w,d,h,*rest] for x,y,z,w,d,h,*rest in parts]
+        subtitle=tr('Nordansicht|North elevation')
+        code='02 / N'
+        marks=((21,11,'Carport|Carport'),(26,31,'Schiefer|Slate'),
+               (41,30,'Fensterband|Window band'),(56,12,'Wirtschaftstrakt|Service wing'),
+               (82,12,'Schwimmhalle|Pool hall'))
     root = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" '
             f'viewBox="0 0 1200 800" role="img"><title>{title} · {subtitle}</title>',
             f'<rect width="1200" height="800" fill="{PAPER}"/>',
@@ -230,8 +240,8 @@ def draw(parts, name, kind, en=False):
     text(908, 166, tr('LEGENDE|KEY'), 16, RUST, bold=True)
     direction = ('Norden oben|North up' if plan else
                  'Blick nach Norden|Looking north' if kind == 3 else 'Blick nach Osten|Looking east')
-    text(908, 195, tr(direction), 17, MUTED)
-    for i, (a, b, label) in enumerate(MARKS[name][kind]):
+    text(908, 195, tr('Blick nach Süden|Looking south' if north else direction), 17, MUTED)
+    for i, (a, b, label) in enumerate(marks):
         mark(round(x0+a*u), round(y0+(b if plan else height-b)*v), i+1)
         mark(921, 238+i*41, i+1)
         text(944, 244+i*41, tr(label), 17)

@@ -4,7 +4,11 @@
 
 ## Studien 02 und 03 · Haus Kemper und Lovell Health House
 
-[Interaktive Entwürfe](studies/index.html) lokal im Browser öffnen. [Maße und Quellen](studies/README.md) · [UCLA-Findstellen](studies/archive.md) · LDraw, CSV und je sechs Planblätter in beiden Sprachen im Viewer.
+[Haus Kemper in Wuppertal-Ronsdorf](https://open-brick-atlas.github.io/neutra-houses/kemper/?lang=de) · [Lovell Health House in Los Angeles](https://open-brick-atlas.github.io/neutra-houses/lovell/?lang=de)
+
+Jede Projektseite enthält eine illustrierte Gartenperspektive, neun Planblätter, drei Einbauten mit interaktiven Bauschritten und das vollständige 3D-Modell. Die A3-Planmappen für [Kemper](kemper/plaene.pdf) und [Lovell](lovell/plaene.pdf) können separat heruntergeladen werden.
+
+[Beide Modelle im Vergleich](studies/index.html) · [Maße und Quellen](studies/README.md) · [UCLA-Findstellen](studies/archive.md)
 
 ## Studie 01 · Cytron House, 1961
 

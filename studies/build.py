@@ -129,7 +129,7 @@ class House:
         return sorted(self.parts,key=lambda p:p[2])
 
 
-def lovell():
+def lovell(details=None):
     """HABS CA-1936, sheets 3–8. NW grid origin is (16,4) on the plinth."""
     model = House()
     model.foundation(104,40)
@@ -287,10 +287,17 @@ def lovell():
     b(27,26,63,4,2,9,WHITE,True)
     b(13,8,63,12,2,3,WHITE,True)
     b(12,21,63,4,3,4,WHITE,True)
+    if __package__:
+        from .lovell_interior import furnish
+    else:
+        from lovell_interior import furnish
+    assemblies = furnish(model)
+    if details is not None:
+        details.extend(assemblies)
     return model.finish()
 
 
-def kemper():
+def kemper(details=None):
     """Interpretation of Speicher fig. 2 and photographs, not a measured survey."""
     model = House()
     model.foundation(92,64)
@@ -405,6 +412,13 @@ def kemper():
     b(82,48,23,1,1,16,SLATE)
     b(75,48,23,7,1,2,GREEN)
     model.deck(region((46,34,84,52)),39,True)
+    if __package__:
+        from .kemper_interior import furnish
+    else:
+        from kemper_interior import furnish
+    assemblies = furnish(model)
+    if details is not None:
+        details.extend(assemblies)
     return model.finish()
 
 

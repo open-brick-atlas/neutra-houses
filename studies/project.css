@@ -1,0 +1,53 @@
+.other{margin-top:16px}
+.intro>div:first-child{min-width:0}
+.lovell h1{font-size:clamp(44px,6.1vw,104px)}
+.year,.byline{white-space:nowrap}
+#sheets a{padding:10px 6px}
+#sheets a[aria-current]{padding:10px 9px}
+.preview{position:sticky;top:15px;align-self:start}
+.comparison img,#sheet{border:1px solid var(--line);background:#f8f6ef}
+#stage{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:clamp(590px,77svh,960px);background:#e7eae0}
+#stage canvas{width:100%;height:100%;position:relative;cursor:grab;min-width:0;min-height:0;touch-action:pan-y pinch-zoom}
+#stage canvas:active{cursor:grabbing}
+#stage .views{position:static;display:flex;flex-wrap:wrap;justify-content:start;padding:5px;border:0;border-bottom:1px solid var(--line);box-shadow:none;background:var(--paper)}
+#stage .views button{flex:auto;min-height:40px;padding:0 10px;font-size:14px}
+#stage .zoom{bottom:auto;top:50%;transform:translateY(-50%);z-index:3}
+#detail{bottom:122px;max-width:calc(100% - 34px);z-index:3}
+#pins{position:absolute;inset:0;pointer-events:none}
+#pins span{position:absolute;background:var(--ink);color:white;transform:translate(-50%,-50%);font-size:13px;white-space:nowrap;padding:1px 5px}
+.workbar,.controls{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:14px}
+.workbar{padding:8px;border-top:1px solid var(--line);background:var(--paper);z-index:1}
+.workbar button{padding:7px 11px;border:1px solid var(--line)}
+.workbar button:hover{background:#e1e8e1}
+.workbar button:disabled{opacity:.42}
+.workbar button[aria-pressed=true]{color:white;background:var(--ink)}
+.workbar label{display:flex;gap:5px;align-items:center}
+.workbar input{accent-color:var(--red);max-width:24vw}
+#stepTitle{min-width:260px}#buildSteps input{width:clamp(120px,24vw,300px)}
+#stage canvas:focus,body.big #stage canvas{touch-action:none}
+#stage #measure{bottom:auto;left:8px;right:auto;font-size:12px;pointer-events:none}
+#stage .compass{right:10px;font-size:10px;pointer-events:none}
+#stage [hidden]{display:none}
+#stage .controls label[hidden]{display:none}
+#stage .controls[hidden]{display:none}
+#modell{scroll-margin:10px}
+#haus dd{max-width:63%}
+.links button{font-size:14px}
+@media(min-width:681px) and (max-width:920px){.lovell h1{font-size:5.35vw}.year{font-size:3.85vw}.byline{font-size:13px}.intro{gap:12px}}
+@media(max-width:800px){.preview{position:static}#sheets a{font-size:14px;gap:6px}#stage .views button{padding:2px 6px;font-size:13px}.workbar,.controls{font-size:13px;gap:5px}}
+@media(max-width:680px){
+ .lovell h1{font-size:10vw}.byline{white-space:normal}.year{font-size:7vw}
+ .intro{gap:12px 5px}.garden figcaption>span{display:block}
+ #stage{height:clamp(475px,73svh,630px)}
+ #stage .views{display:grid;grid-template-columns:repeat(5,1fr);gap:1px}
+ #stage .views button{padding:2px 0;font-size:clamp(10px,2.95vw,14px)}
+ .workbar button{padding:7px 6px}.workbar{gap:6px;padding:7px 2px}
+ #stepTitle{text-align:center;width:100%;min-width:0}#sheets span{font-size:11px}
+ #pins span{font-size:10px;padding:0 2px}
+ #stage .zoom button{font-size:19px;width:26px;min-height:32px}
+ #stage .zoom{right:4px;padding:2px}
+ #sheets a,#sheets a[aria-current]{font-size:13px;padding:9px 3px}
+ .fitting figcaption{flex-wrap:wrap}.other{margin-top:12px}
+ .byline b{font-size:15px}.modelhead h2{font-size:27px}
+}
+@media(max-width:365px){#sheets{grid-template-columns:1fr}.workbar,.controls{font-size:12px}#stage .views button{font-size:10px}}

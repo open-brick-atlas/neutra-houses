@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 from xml.etree import ElementTree
 
-from . import build, detail_sheet, sheets
+from . import build, detail_sheet, sheets, terrain_sheet
 
 ROOT = Path(__file__).resolve().parents[1]
 HOUSES = {
@@ -40,8 +40,10 @@ svg{display:block;width:100%;height:auto}
 
 def _cover(name,en):
     code,title,location,verse,note = HOUSES[name]
-    sentence = ('Gartenperspektive · frühere Modellfassung', 'Garden view · earlier model')[en]
-    chapters = ('6 Planblätter   /   3 Einbauten', '6 drawings   /   3 interiors')[en]
+    sentence = ('Gartenperspektive · KI-Illustration des Modells',
+                'Garden view · AI illustration of the model')[en]
+    chapters = ('6 Planblätter   /   3 Einbauten   /   Geländerelief',
+                '6 drawings   /   3 interiors   /   Site relief')[en]
     label = ('Modell','Model')[en]
     image = b64encode((ROOT/name/'garten.webp').read_bytes()).decode('ascii')
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"
@@ -64,13 +66,14 @@ def _cover(name,en):
 
 
 def _document(name,en):
-    details = []
-    parts = {'kemper': build.kemper, 'lovell': build.lovell}[name](details)
+    details, terrain = [], []
+    parts = {'kemper': build.kemper, 'lovell': build.lovell}[name](details, terrain=terrain)
     if len(details) != 3:
         raise ValueError(f'Expected three separate fittings for {name}')
     pages = [_cover(name,en)]
     pages.extend(sheets.draw(parts,name,kind,en) for kind in range(6))
     pages.extend(detail_sheet.draw(item,name,i,en) for i,item in enumerate(details,1))
+    pages.append(terrain_sheet.draw(name,parts,terrain,en))
     headings = [ElementTree.fromstring(s).find('{*}title').text for s in pages]
     title = HOUSES[name][1]+' · '+('Planmappe','Drawings')[en]
     html = (f'<!doctype html><html lang="{"en" if en else "de"}"><meta charset="utf-8">'
@@ -110,14 +113,17 @@ def export(browser,name,en):
     finally:
         tab.close()
     reader = PdfReader(BytesIO(pdf))
-    if len(reader.pages)!=10:
-        raise ValueError(f'{name} has {len(reader.pages)} pages instead of ten')
+    if len(reader.pages)!=11:
+        raise ValueError(f'{name} has {len(reader.pages)} pages instead of eleven')
     writer = PdfWriter()
     for i,(page,label) in enumerate(zip(reader.pages,headings)):
         if abs(page.mediabox.width-1190.55)>1 or abs(page.mediabox.height-841.89)>1:
             raise ValueError(f'Unexpected page size for {label}')
-        if HOUSES[name][1] not in ' '.join(page.extract_text().split()):
+        page_text = ' '.join(page.extract_text().split())
+        if HOUSES[name][1] not in page_text:
             raise ValueError(f'Title text missing from {label}')
+        if i==10 and 'G–01' not in page_text:
+            raise ValueError(f'Terrain sheet missing from {name}')
         writer.add_page(page)
         writer.add_outline_item(label, i)
     digest = sha256(html.encode('utf-8')).hexdigest()

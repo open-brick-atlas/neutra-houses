@@ -95,8 +95,8 @@ if __name__=='__main__':
     from . import build
     for name in ('kemper','lovell'):
         print(name)
-        for r in readout(getattr(build,name)(),name):
+        for r in readout(getattr(build,name)(terrain=False),name):
             print(f"{r['feature']:34s} {r['reference']:6.2f} {r['measured']:3d} {r['residual']:+6.2f}")
         print('Reference / previous / current / residual (m)')
-        for label,ref,old,new in comparison(getattr(build,name)(),name):
+        for label,ref,old,new in comparison(getattr(build,name)(terrain=False),name):
             print(f"{label[1]:34s} {ref:7.3f} {old:7.3f} {new:7.3f} {new-ref:+7.3f}")

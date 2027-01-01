@@ -80,3 +80,15 @@
  .audit th,.audit td{padding:8px 3px}
  .audit th:first-child{overflow-wrap:anywhere;hyphens:auto}
 }
+
+.garden figcaption{flex-wrap:wrap;gap:12px 24px}
+.gardenChoice{display:flex;gap:0;border:1px solid var(--ink)}
+.gardenChoice a{display:block;padding:9px 13px;text-decoration:none}
+.gardenChoice a[aria-current]{background:var(--ink);color:var(--paper)}
+.gardenChoice a:focus-visible{outline:3px solid var(--red)}
+#gelaende .download{margin:12px 0}
+@media(max-width:680px){
+ .gardenChoice{width:100%;order:-1}
+ .gardenChoice a{flex:auto;text-align:center;padding:11px 5px}
+ #stage{height:clamp(530px,78svh,690px)}
+}

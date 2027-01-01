@@ -4,7 +4,7 @@
 
 [Haus Kemper in Wuppertal-Ronsdorf](https://open-brick-atlas.github.io/neutra-houses/kemper/en.html) · [Lovell Health House in Los Angeles](https://open-brick-atlas.github.io/neutra-houses/lovell/en.html)
 
-Each project page includes a garden illustration, nine drawings, three built-ins with interactive assembly steps and the full 3D model. Download the A3 drawings for [Kemper](kemper/plans.pdf) and [Lovell](lovell/plans.pdf).
+Each project page includes a garden illustration paired with a render of the bricks, ten drawings, three built-ins with interactive assembly steps and the full 3D model. Explore the terrain around [Haus Kemper](https://open-brick-atlas.github.io/neutra-houses/kemper/en.html?lang=en#gelaende) and [Lovell Health House](https://open-brick-atlas.github.io/neutra-houses/lovell/en.html?lang=en#gelaende) with or without the buildings. Download the A3 drawings for [Kemper](kemper/plans.pdf) and [Lovell](lovell/plans.pdf).
 
 [Standalone comparison](studies/index.html) · [Archive references](studies/archive.md)
 

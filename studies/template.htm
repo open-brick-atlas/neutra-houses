@@ -36,7 +36,7 @@ footer{padding-bottom:24px}output{margin-left:auto;font:13px monospace}input{acc
 <a id="project"></a>
 <div id="readout"><span id="figures"></span><output></output></div>
 <canvas tabindex="0" aria-label="3D"></canvas>
-<nav><button id="reset"></button><button id="plan"></button><button id="roof"></button>
+<nav><button id="reset"></button><button id="plan"></button><button id="roof"></button><button id="terrain"></button>
 <button id="minus">−</button><button id="plus">+</button>
 <label><span id="cut"></span> <input type="range" min="1" id="level"></label><button id="stud"></button></nav>
 <nav id="views"></nav><p id="hint"></p>
@@ -47,7 +47,7 @@ footer{padding-bottom:24px}output{margin-left:auto;font:13px monospace}input{acc
 <p id="about"></p><small>Open Brick Atlas · 02 + 03 / 2027</small>
 <div id="paper"></div>
 <script>
-const models=/*DATA*/, $=s=>document.querySelector(s)
+const models=/*DATA*/, sites=/*TERRAIN*/.map(rows=>new Set(rows)), $=s=>document.querySelector(s)
 let canvas=$('canvas')
 const palette={15:'#fffdf4',28:'#d1bea1',72:'#51585a',70:'#845439',47:'#8eb7be',3:'#319499',378:'#8aab8e',19:'#e6ceaa',0:'#292928'}
 /*RENDERER*/
@@ -62,7 +62,7 @@ if(!location.search.includes('canvas')){
  }
 }
 const ctx=renderer?null:canvas.getContext('2d')
-let showStuds=true,which=0
+let showStuds=true,showSite=true,which=0
 function selectedHouse(){
  const id=location.hash.slice(1)
  if(id==='kemper'||id==='lovell')return Number(id==='lovell')
@@ -83,6 +83,8 @@ function labels(){
  $('#place').textContent=(n?'Los Angeles · 1927–29':'Wuppertal–Ronsdorf · 1961–67')+tr(' / Entwurf 1:50',' / Study 1:50')
  $('#reset').textContent=tr('Perspektive','Reset view')
  $('#plan').textContent=tr('Draufsicht','Top view')
+ $('#terrain').textContent=tr('Gelände','Terrain')
+ $('#terrain').setAttribute('aria-pressed',showSite)
  $('#roof').textContent=tr('Ohne Dach','Roof off')
  $('#roof').setAttribute('aria-pressed',hide)
  $('#stud').hidden=!renderer
@@ -116,6 +118,7 @@ function labels(){
  planLabels()
 }
 function reset(){
+ showSite=true
  angle=n?.54:-.53;tilt=.42;zoom=1;hide=false
  $('#level').max=Math.max(...models[n].map(p=>p[2]+p[5]))
  $('#level').value=$('#level').max
@@ -137,9 +140,9 @@ function draw(){
    ctx.fillStyle=shade;ctx.fill();ctx.strokeStyle='#1b373634';ctx.lineWidth=.55*ratio;ctx.stroke()
  }
  const level=+$('#level').value
- const parts=models[n].filter(p=>p[2]+p[5]<=level&&!(hide&&p[8]))
+ const parts=models[n].filter((p,i)=>(showSite||!sites[n].has(i))&&p[2]+p[5]<=level&&!(hide&&p[8]))
  $('output').textContent=level+' / '+$('#level').max+tr(' Platten · ',' plates · ')+parts.length+tr(' Teile',' parts')
- if(renderer)return renderer(parts,[n,level,hide,showStuds].join(),w,d,h,c,s,u,v,scale,W,H,showStuds)
+ if(renderer)return renderer(parts,[n,level,hide,showStuds,showSite].join(),w,d,h,c,s,u,v,scale,W,H,showStuds)
  const depth=([x,y,z,a,b])=>(y+b/2)*c-(x+a/2)*s
  parts.sort((a,b)=>a[2]+a[5]-b[2]-b[5]||depth(a)-depth(b))
  for(const [x,y,z,a,b,t,color] of parts){
@@ -189,6 +192,7 @@ $('#lang').onclick=()=>{
 }
 $('#plan').onclick=()=>{angle=0;tilt=Math.PI/2;zoom=1;draw()}
 $('#reset').onclick=reset
+$('#terrain').onclick=()=>{showSite=!showSite;labels();draw()}
 $('#roof').onclick=()=>{hide=!hide;labels();draw()}
 $('#level').oninput=draw
 $('#minus').onclick=()=>{zoom=Math.max(.5,zoom/1.2);draw()}

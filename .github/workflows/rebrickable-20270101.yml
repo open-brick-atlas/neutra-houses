@@ -1,0 +1,60 @@
+name: Rebrickable · 2027-01-01 16:50 UTC
+on:
+  pull_request:
+    paths:
+      - .github/workflows/rebrickable-20270101.yml
+      - .github/stage-20270101.sh
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/rebrickable-20270101.yml
+
+permissions:
+  contents: read
+
+env:
+  TAG: rebrickable-20270101T1650Z
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash .github/stage-20270101.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  publish:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'open-brick-atlas/neutra-houses'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash .github/stage-20270101.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Datenstand veröffentlichen und alle Anhänge erneut herunterladen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          files=(raw/*.csv.gz catalog/{rebrickable.sha256,downloads.csv,evidence.csv,recheck-diff.csv,recheck.json,sources.md})
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" "${files[@]}" --target "$GITHUB_SHA" --latest=false \
+              --title 'Rebrickable · 1. Januar 2027 · 16:50 UTC' --notes-file catalog/release-20270101.md
+          fi
+          gh release download "$TAG" --dir downloaded
+          for file in "${files[@]}"; do
+            cmp "$file" "downloaded/${file##*/}"
+          done
+          (cd downloaded && sha256sum -c rebrickable.sha256)
+          python3 catalog/recheck.py downloaded --verify

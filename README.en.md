@@ -2,6 +2,14 @@
 
 [Deutsch](README.md) · [English site](https://open-brick-atlas.github.io/neutra-houses/en.html) · [3D model](https://open-brick-atlas.github.io/neutra-houses/en.html#modell) · [Scale calculator](https://open-brick-atlas.github.io/neutra-houses/scale.html) · [Sources](https://open-brick-atlas.github.io/neutra-houses/en.html#quellen) · [CI](https://github.com/open-brick-atlas/neutra-houses/actions)
 
+## Parts and catalogue review
+
+The [audit of all 212 combinations](catalog/audit.csv) flags ten lines covering 31 pieces. The [separate proposal](catalog/proposal.ldr) uses 1,720 pieces in 207 lots and gives the three skylights a square outline. The original model is unchanged.
+
+[BrickLink Wanted List](catalog/bricklink.xml) · [Rebrickable CSV](catalog/rebrickable.csv) · [Evidence and substitutions (German)](catalog/README.md)
+
+Choose one import file. Both contain the entire proposal. Seller stock and physical assembly remain unverified.
+
 ## Study 01 · Cytron House, Los Angeles, 1961
 
 [![Garden view of the Cytron House with two offset wings and a glazed corner](perspektive.webp)](perspektive.svg)

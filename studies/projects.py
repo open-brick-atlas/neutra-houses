@@ -7,16 +7,17 @@ import hashlib
 import json
 from html import escape
 from pathlib import Path
-from . import build, sheets, detail_sheet, exports, validation
+from . import build, sheets, detail_sheet, exports, validation, measure
 
 ROOT=Path(__file__).resolve().parents[1]
 WEB='https://open-brick-atlas.github.io/neutra-houses/'
 GIT='https://github.com/open-brick-atlas/neutra-houses'
 UCLA='https://www.library.ucla.edu/collections/explore/neutra-richard-and-dion-papers/'
 HABS='https://www.loc.gov/item/ca0236/'
-UCSB='https://cdn.calisphere.org/data/13030/b4/c8wd41b4/files/c8wd41b4.pdf#page=2'
+UCSB='https://oac.cdlib.org/findaid/ark:/13030/c8wd41b4'
+UCSB_PDF='https://cdn.calisphere.org/data/13030/b4/c8wd41b4/files/c8wd41b4.pdf#page=2'
 HABS_SHEETS=[
-    ('Titel und Lageplan','Title and site plan'),
+    ('Titel und Übersichtskarte','Title and location map'),
     ('Isometrie von Südwesten','Isometric view from the southwest'),
     ('Beckenebene','Pool level'),
     ('Wohnebene','Living level'),
@@ -27,16 +28,23 @@ HABS_SHEETS=[
     ('Garage und Atelier','Garage and studio'),
 ]
 # IIIF image identifiers from UCLA's digitized Neutra Papers, collection 1179.
+UCLA_CATALOG='https://digital.library.ucla.edu/catalog/ark:/21198/'
 UCLA_IMAGES={
     'kemper':[
         ('zz001ndqv1','Gartenansicht, 1967','Garden view, 1967'),
-        ('zz00091tkw','Wohnraum mit Kamin','Living room with fireplace'),
-        ('zz00091tqz','Schwimmhalle','Indoor pool')],
+        ('zz00091t87','Von Südwesten, 1967 · Karl-Hugo Schmölz','From the southwest, 1967 · Karl-Hugo Schmölz'),
+        ('zz00091tkw','Wohnraum mit Kamin, 1967','Living room with fireplace, 1967'),
+        ('zz00091tqz','Schwimmhalle, 1967 · Karl-Hugo Schmölz','Indoor pool, 1967 · Karl-Hugo Schmölz')],
     'lovell':[
-        ('zz001hcnj9%2Fsm04qc2d','Grundriss der Wohnebene','Living floor plan'),
-        ('zz001h9cs5','Innenansichten und Details','Interior elevations and details'),
-        ('zz001h920x','Ost-, West- und Südansicht','East, west and south elevations')],
+        ('zz001hcnj9%2Fsm04qc2d','Blatt 2 · Wohnebene, 6. April 1928','Sheet 2 · Living floor plan, 6 April 1928'),
+        ('zz001h920x','Blatt 4 · Ost-, West- und Südansicht, 6. April 1928','Sheet 4 · East, west and south elevations, 6 April 1928'),
+        ('zz001h9cs5','Blatt 9 · Innenansichten und Details, Juni 1928','Sheet 9 · Interior elevations and details, June 1928')],
 }
+LOVELL_FOLDERS=[
+    ('zz0025j6rm','Studien I','Studies I'),('zz0025j7ff','Studien II','Studies II'),
+    ('zz0025fk1q','Baufotos I','Construction I'),('zz0025fkdd','Baufotos II','Construction II'),
+    ('zz0025h4nn','Baufotos III','Construction III')]
+KEMPER_PLANS='https://neutra-gesellschaft.de/wp-content/uploads/2023/01/Grundrsiss-'
 DATA={
     'kemper':dict(
         title='Haus Kemper',number='02',year='1961–67',height=846,
@@ -48,15 +56,15 @@ DATA={
         headline=('Zwei Gesichter eines Hauses','Two faces of a house'),
         intro=[('Vom Hof aus sieht man zuerst die geschlossene Schieferwand über dem Carport. Geht man darunter hindurch, öffnet sich die andere Seite des Hauses. Ein Fensterband zieht sich bis zur Loggia, die Decke des Wohnraums reicht über die Glasfront in den Garten.',
                 'From the court, a solid slate wall rises above the carport. Walk beneath it and the other face of the house opens up. A ribbon of windows runs to the loggia. The living room ceiling continues beyond the glass into the garden.'),
-               ('Eine Außentreppe verbindet den Sitzplatz am Wasser mit der oberen Galerie. Im Westen zeigt das Modell die Schwimmhalle in ihrer früheren Nutzung. Die Küche, die Sitzecke und die Schrankwand orientieren sich an Fotografien nach der Restaurierung.',
-                'An outdoor stair links the poolside terrace to the upper gallery. The western hall is shown in its earlier use as a swimming pool. The kitchen, seating and cabinetry take their cues from photographs after restoration.')],
+               ('Eine Außentreppe verbindet den Sitzplatz am Wasser mit der oberen Galerie. Im Westen zeigt das Modell die Schwimmhalle in ihrer früheren Nutzung. Am Kamin treffen zwei Zeitschichten aufeinander. Die Feuerstelle folgt einer Aufnahme von 1967, Küche und Sitzgruppe orientieren sich an Fotos nach der Restaurierung.',
+                'An outdoor stair links the poolside terrace to the upper gallery. The western hall is shown in its earlier use as a swimming pool. The fireplace follows a 1967 photograph. The kitchen and seating refer to photographs taken after restoration.')],
         compare=('Vom Hof in den Garten','From the court to the garden'),
-        readings=('Die Nordansicht zeigt die Schieferfläche über der Durchfahrt. Auf der Südseite enden die Holzpfosten am Rand der Loggia. Am niedrigen Wohnflügel zeichnet eine braune Blende das Dachbecken nach.',
-                  'The slate surface above the drive is visible from the north. On the south, timber mullions stop at the loggia. A brown fascia traces the roof basin on the lower living wing.'),
-        notes=('Die Maße der Flügel sind geschätzt. Auf der undatierten Planvariante im Darmstädter Vergleich misst das obere Fensterband rund 60 Bildpunkte. Mit dem gewählten Faktor von 0,46 Noppen je Bildpunkt ergibt das 27,6 Noppen. Im Modell sind es 28. Ein bemaßter Ausführungsplan zur Kalibrierung fehlt.',
-               'Wing dimensions are estimates. On the undated variant in the Darmstadt comparison the upper window band spans about 60 pixels. Our assumed scale of 0.46 studs per pixel gives 27.6 studs, rounded to 28. A dimensioned working drawing is still needed for calibration.'),
-        floors=[('ground','Erdgeschoss','Ground floor',17),('upper','Obergeschoss','Upper floor',36)],
-        buttons=[('Küche','Kitchen'),('Sitzecke','Seating'),('Schrank','Cabinet')],
+        readings=('Die Nordansicht zeigt die Schieferfläche über der Durchfahrt. Im Süden stehen helle Fensterpfosten unter dem dunklen Sturz, der über die Ecke zur Loggia auskragt. Am niedrigen Wohnflügel zeichnet eine braune Blende das Dachbecken nach.',
+                  'The slate surface above the drive is visible from the north. On the south side, pale mullions stand beneath a dark lintel that extends beyond the corner towards the loggia. A brown fascia traces the roof basin on the lower living wing.'),
+        notes=('Die Schnitte der Neutra-Gesellschaft zeigen drei versetzte Baukörper. Der Wohnraum ist höher als die einzelnen Geschosse des Querflügels. Die Zeichnungen zeigen eine Variante ohne Schwimmhalle. Ihre Maße lassen sich nur bedingt auf das ausgeführte Haus übertragen.',
+               'Sections published by the Neutra Society show three offset volumes. The living room is taller than either storey of the cross wing. The drawings show a scheme without the pool hall. Their dimensions may differ from the finished house.'),
+        floors=[('ground','Erdgeschoss','Ground floor',17),('upper','Obergeschoss','Upper floor',35)],
+        buttons=[('Küche','Kitchen'),('Sitzecke','Seating'),('Kamin + Schrank','Hearth + cabinet')],
         sources=[
             ('Neutra-Gesellschaft','https://neutra-gesellschaft.de/haus-kemper/','Baugeschichte, Fotografien und Lage der Schwimmhalle','Building history, photographs and location of the pool hall'),
             ('Ann-Kathrin Speicher · TU Darmstadt, 2018','https://www.ebk.architektur.tu-darmstadt.de/lehre_ebk/auszeichnungen_ebk/stillger_preis_ebk/index.de.jsp','Vergleich der Grundrissvarianten','Comparison of design variants'),
@@ -74,16 +82,16 @@ DATA={
                ('Die nächste Treppe führt zur Terrasse Belle Vue. Ein Teil des Beckens liegt im Schatten des Hauses. Darüber springt das Wohngeschoss um ein Feld zurück. Der Vorsprung der Schlafebene wird erst vom Garten aus ganz sichtbar.',
                 'The next stair leads to the Belle Vue terrace. Part of the pool lies in the shadow of the house. The living level steps back by one bay. From the garden the projection of the sleeping floor becomes clear.')],
         compare=('Ein Geschoss tritt zurück','One floor steps back'),
-        readings=('An der Südseite verbindet die hohe Verglasung den Eingang mit der Wohnebene. Von Westen erkennt man die unterschiedlichen Tiefen der Geschosse. Die zusätzlichen Stützen unter der Terrasse gehören zur Modellkonstruktion.',
-                  'On the south, double-height glass connects the entrance and living levels. The west view reveals the different floor depths. Additional supports below the terrace belong to the model.'),
-        notes=('Das Achsmaß der Bauaufnahme beträgt 1,562 m. Vier Noppen entsprechen 1,60 m. Über dem südlichen Beckenweg liegen die Wohn- und Eingangsebene bei 24 und 44 Platten, die Attika bei 67. Der Teilkeller, die nördlichen Nebentreppen und das separate Atelier fehlen.',
-               'The survey gives a 1.562 m bay. Four studs represent 1.60 m. The living and entry floors sit 24 and 44 plates above the south pool walk and the parapet reaches 67. The partial basement, northern service stairs and separate studio are omitted.'),
+        readings=('Die Unterkante des Treppenfensters steigt nach Osten in zwei Stufen an. In der Westansicht liegt der nördliche Dachrand höher als der südliche. Die Dachplatte selbst bleibt im Modell waagerecht.',
+                  'The base of the stair window steps up to the east. From the west, the north parapet is higher than the south one. The roof slab itself remains horizontal in the model.'),
+        notes=('Ein Achsfeld misst laut Bauaufnahme 1,562 m. Vier Noppen entsprechen 1,60 m. Beim Vergleich der Geschosse zählen die Höhen über dem südlichen Beckenweg. Der Teilkeller, die nördlichen Nebentreppen und das separate Atelier fehlen.',
+               'The survey gives a 1.562 m bay. Four studs represent 1.60 m. Floor heights are measured above the south pool walk. The partial basement, northern service stairs and separate studio are omitted.'),
         floors=[('pool','Becken','Pool',23),('living','Wohnen','Living',41),('entryfloor','Eingangsebene','Entry level',59)],
         buttons=[('Kamin','Fireplace'),('Sofa','Sofa'),('Bibliothek','Library')],
         sources=[
             ('Library of Congress · HABS CA-1936',HABS,'Grundrisse, Ansichten und Schnitte, Blätter 3–8','Plans, elevations and sections, sheets 3–8'),
             ('Historic American Buildings Survey, 1969','https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca0200/ca0236/data/ca0236data.pdf#page=4','Maße, Raumfolge und Einbauten, S. 3–7','Dimensions, room sequence and fitted furniture, pp. 3–7'),
-            ('UC Santa Barbara · 0000318',UCSB,'Verzeichnis der Blaupausen von 1928 (PDF, S. 2)','Inventory of the 1928 blueprints (PDF, p. 2)')])
+            ('UC Santa Barbara · 0000318',UCSB,'Findbuch bei OAC · FlatFile 1, 1928','OAC finding aid · FlatFile 1, 1928')])
 }
 
 
@@ -101,7 +109,7 @@ def habs_scans(t):
                     f'<td><a href="{tif}" aria-label="{label} · TIFF">TIFF</a></td></tr>')
     return f"""<details class="scans" id="habs">
  <summary>{t('Bauaufnahme 1969 · Alle neun Blätter direkt öffnen','1969 survey · Direct links to all nine sheets')}</summary>
- <table><caption>{t('JPG für die Ansicht, TIFF für Details','JPG for viewing, TIFF for detail')}</caption>
+ <table><caption>{t('JPG zur Ansicht · TIFF für Details, je 0,43–0,60 MB. Auf Mobilgeräten kann ein Download starten.','JPG for viewing · TIFF for detail, 0.43–0.60 MB each. Mobile devices may start a download.')}</caption>
  {''.join(rows)}</table></details>"""
 
 
@@ -186,14 +194,60 @@ def edition(name,parts,details,files,en):
         if url==HABS:
             extra=habs_scans(t)
         elif url==UCSB:
-            directory=link('https://www.museum.ucsb.edu/search-collection/#n',t('UCSB-Verzeichnis unter N','UCSB directory under N'))
-            extra=f"""<p>{directory} · {link('https://neutra.org/resources/#neutra_archives',t('Bestandsbeschreibung beim Neutra Institute','Collection description at the Neutra Institute'))}</p>
- <p>{t('Das Findbuch verzeichnet 35 Blaupausen einschließlich Dubletten. Die beiden weiteren Links führen zu Bestandsnachweisen.','The finding aid lists 35 blueprints including duplicates. The two additional links lead to collection records.')}</p>"""
+            formats=[link('https://oac.cdlib.org/findaid/static/ark:/13030/c8wd41b4',t('Druckansicht','Print view')),
+                     link(UCSB_PDF,t('PDF, S. 2','PDF, p. 2'))]
+            record=link('https://neutra.org/resources/#neutra_archives',t('Bestandsbeschreibung beim Neutra Institute','Collection description at the Neutra Institute'))
+            extra=f"""<p>{' · '.join(formats)}</p>
+ <p>{t('Die HTML- und PDF-Fassung verzeichnen 35 Blaupausen einschließlich Dubletten. Der Archivzugriff kann eingeschränkt sein.','The HTML and PDF editions list 35 blueprints including duplicates. Archive access may be restricted.')}</p>
+ <p>{record}</p>"""
+        elif url=='https://neutra-gesellschaft.de/haus-kemper/':
+            plans=link(KEMPER_PLANS+'1_Haus-Kemper_1309.png',t('Grundrisse mit Maßstab','Plans with scale bar'))
+            sections=link(KEMPER_PLANS+'2_Haus-Kemper_1309.png',t('Bemaßte Schnitte','Dimensioned sections'))
+            extra=f'<p>{plans} · {sections}</p>'
         return f'<li><b>{a(credit)}</b><p>{link(url,t(de,eng))}</p>{extra}</li>'
     examples=''.join(source(*entry) for entry in d['sources'])
-    medium=t('Fotografien','Photographs') if name=='kemper' else t('Zeichnungen von 1928','Drawings from 1928')
-    images=' · '.join(link(f'https://iiif.library.ucla.edu/iiif/2/ark%3A%2F21198%2F{key}/full/1600,/0/default.jpg',t(de,eng))
-                      for key,de,eng in UCLA_IMAGES[name])
+    images=''
+    for key,de,eng in UCLA_IMAGES[name]:
+        jpg=link(f'https://iiif.library.ucla.edu/iiif/2/ark%3A%2F21198%2F{key}/full/1600,/0/default.jpg',t(de,eng)+' (JPG)')
+        catalog=''
+        if name=='kemper':
+            label=t('Katalog','Catalogue')
+            catalog=f' · <a href="{UCLA_CATALOG}{key}" aria-label="{label} · {a(t(de,eng))}">{label}</a>'
+        images+=f'<p class="archive-item">{jpg}{catalog}</p>'
+    if name=='lovell':
+        folders=' · '.join(link(UCLA_CATALOG+key,t(de,eng)) for key,de,eng in LOVELL_FOLDERS)
+        images+=f"""<p>{t('Die Blattnummern und Daten stehen im Schriftfeld. Für diese drei Blätter fanden wir keinen aufrufbaren Einzelkatalogeintrag. Die Zuordnung zu Karton und Rolle bleibt offen.','Sheet numbers and dates come from the title blocks. We found no accessible individual catalogue records for these three sheets. Their boxes and rolls remain unidentified.')}</p>
+ <p><b>{t('Weitere Mappen, 1927–29','Related folders, 1927–29')}</b><br>{folders}</p>
+ <p>{link(GIT+'/blob/main/studies/lovell-collections.md',t('Bildvergleich und Signaturen','Image comparison and references (German)'))}</p>"""
+    else:
+        images+=f"""<p>{t('Die Katalogeinträge enthalten die Signaturen und Rechtehinweise. Die UCLA kennzeichnet beide Innenaufnahmen als urheberrechtlich geschützt.','Catalogue records give archival references and rights information. UCLA marks both interiors as copyrighted.')}</p>"""
+    def metres(value,signed=False):
+        result=(f'{value:+.2f}' if signed and abs(value)>=.005 else f'{value:.2f}').replace('-','−')
+        return result if en else result.replace('.',',')
+    rows=''.join(f'<tr><th scope="row">{t(*labels)}</th><td>{metres(ref)}</td>'
+                 f'<td>{metres(old)}</td><td>{metres(now)}</td><td>{metres(now-ref,True)}</td></tr>'
+                 for labels,ref,old,now in measure.comparison(parts,name))
+    if name=='kemper':
+        basis=t('Die ersten beiden Zeilen zeigen Breiten, abgelesen am 10-m-Balken der Grundrisse. Die übrigen Werte sind Höhen aus den Schnitten. Der flache Sockel vereinfacht den Geländesprung. Für die spätere Schwimmhalle fehlen gesicherte Maße.',
+                'The first two widths use the 10 m scale bar on the plans. Heights come from the sections. The flat base simplifies the change in ground level. Dimensions of the later pool hall remain uncertain.')
+        result=t('Der Boden des oberen Querflügels liegt jetzt drei Platten tiefer. Die Gartenansicht von 1967 zeigt den auskragenden Fenstersturz, die Aufnahme von Südwesten die Pergola. Im Wohnraum sitzt die Feuerstelle unter einer hellen Haube.',
+                 'The upper floor of the cross wing now sits three plates lower. The 1967 garden photograph shows the projecting lintel, the southwest view the pergola. A pale hood hangs above the living room hearth.')
+    else:
+        basis=t('Die Bauaufnahme von 1969 gibt die Gesamtlänge einschließlich der Vorsprünge und die Höhen über dem Beckenweg an. Der letzte Wert bezeichnet den Unterschied zwischen den beiden Dachrändern.',
+                'The 1969 survey gives the overall length including projections and the heights above the pool walk. The last row compares the two roof edges.')
+        result=t('Zwei Grundrisse vom 6. April 1928 tragen dieselbe Blattnummer. Die Variante mit Gästezimmern stimmt in diesem Bereich mit der späteren Bauaufnahme überein. Der Vergleich zeigt sich auch im Modell am gestuften Treppenfenster, am Badoberlicht und an der längeren Sitzbank.',
+                 'Two plans dated 6 April 1928 carry the same sheet number. The guest room layout matches that part of the later survey. The revised model also shows the stepped stair window, bathroom skylight and longer built-in seat.')
+    comparison_html=f"""<section id="massvergleich" class="section">
+ <div class="label">02 C &nbsp; / &nbsp; {t('Maßvergleich','Dimension check')}</div>
+ <h2>{t('Vom Plan zum Modell','From drawing to model')}</h2>
+ <div class="audit"><div><p>{result}</p><p>{basis}</p>
+ <a href="{GIT}/blob/main/studies/{name}-review.md">{t('Prüfprotokoll mit Quellen','Review with references (German)')} ↗</a></div>
+ <div><table><caption>{t('Gebäudemaße in Metern','Full-scale dimensions in metres')}</caption>
+ <thead><tr><th scope="col">{t('Messgröße','Dimension')}</th><th scope="col">{t('Plan','Plan')}</th>
+ <th scope="col">{t('Zuvor','Before')}</th><th scope="col">{t('Jetzt','Now')}</th><th scope="col">Δ</th></tr></thead>
+ <tbody>{rows}</tbody></table>
+ <p class="fine">{t('Δ = heutiges Modellmaß minus Planmaß, gerundet. Vergleich mit dem Modell aus PR #14. Eine Noppe entspricht 40 cm, eine Platte 16 cm.',
+ 'Δ = current model minus reference, rounded. Comparison with the model in PR #14. One stud represents 40 cm, one plate 16 cm.')}</p></div></div></section>"""
     labels=[t('Süden','South'),t('Westen','West'),t('Norden','North')]
     alts=[(3,labels[0]),(4,labels[1]),(5,t('Schnitt','Section'))]
     if name=='kemper':
@@ -249,7 +303,7 @@ def edition(name,parts,details,files,en):
  <div class="intro"><div><div class="label">{t(*d['label'])} &nbsp; / &nbsp; {t('Studie','Study')} {d['number']}</div>
  <h1>{title}</h1></div><div class="byline"><b>Richard J. Neutra</b><span>{city}</span></div><span class="year">{year}</span></div>
  <figure class="garden"><img fetchpriority="high" src="{picture}" width="1860" height="{d['height']}" alt="{t(*d['alt'])}">
- <figcaption><span><b>{t('Abb.','Fig.')} 01</b>{t(*d['caption'])} · {t('KI-Illustration nach dem Modell','AI illustration based on the model')}</span>
+ <figcaption><span><b>{t('Abb.','Fig.')} 01</b>{t(*d['caption'])} · {t('KI-Illustration des früheren Modellstands','AI illustration of the earlier model')}</span>
  <div><a href="#plaene">{t('Planmappe','Plan set')} ↓</a><a href="#modell">{t('Modell','Model')} 1 : 50 ↓</a></div></figcaption></figure>
  <section class="pair section" id="haus"><div><div class="label">01 &nbsp; / &nbsp; {t('Das Haus','The house')}</div>
  <h2>{t(*d['headline'])}</h2><p>{t(*d['intro'][0])} <a class="ref" href="#quellen">[1]</a></p>
@@ -271,6 +325,7 @@ def edition(name,parts,details,files,en):
  <img id="elevationDrawing" loading="lazy" width="1200" height="800" src="{elevation(alts[0][0])}" alt="{alts[0][1]}"></figure>
  <div><p>{t(*d['readings'])}</p><p>{t(*d['notes'])}</p>
  <a href="{GIT}/blob/main/studies/README.md">{t('Maßvergleich und Quellen','Measurements and sources')} ↗</a></div></div></section>
+ {comparison_html}
  <div id="einbauten"></div>{interiors}
  <section id="modell" class="section">
  <div class="label">03 &nbsp; / &nbsp; {t('Architekturstudie aus LEGO® Steinen','Architectural study in LEGO® bricks')}</div>
@@ -311,10 +366,10 @@ def edition(name,parts,details,files,en):
  <h2>{t('Quellen und Bildnachweis','Sources and credits')}</h2><div class="pair"><ol class="sources">{examples}
  <li id="ucla"><b>UCLA · Richard and Dion Neutra Papers</b>
  <p>{link(UCLA,t('Bestand 1179 und Zugang','Collection 1179 and access'))} · {link(GIT+'/blob/main/studies/archive.md',t('Findbuch und Signaturen','Finding aid and references'))}</p>
- <p><b>{medium} (JPG)</b><br>{images}</p></li></ol>
+ {images}</li></ol>
  <article class="credit"><h3>{t('Was die Zeichnungen zeigen','Reading the drawings')}</h3>
- <p>{t('Die Gartenperspektive ist eine KI-generierte Interpretation des Modells. Vegetation, Licht, Verglasung und Ausstattung sind zeichnerische Ergänzungen. Die Pläne zeigen die tatsächlichen Positionen der Steine.','The garden illustration is an AI interpretation of the model. Planting, light, glazing and furnishing are illustrative. The drawings use the actual brick positions.')}</p>
- <p>{t('Die Signaturen stammen aus dem UCLA-Findbuch. Die hier verlinkten Digitalisate kamen nach der Modellierung zum Vergleich hinzu.','The archival references come from the UCLA finding aid. We added the digitized items for comparison after building the model.')}</p>
+ <p>{t('Die Gartenperspektive illustriert den früheren Modellstand mit KI. Vegetation, Licht, Verglasung und Ausstattung sind zeichnerische Ergänzungen. Die Pläne zeigen die tatsächlichen Positionen der Steine.','The AI garden illustration shows an earlier version of the model. Planting, light, glazing and furnishing are illustrative. The drawings use the actual brick positions.')}</p>
+ <p>{t('Die überarbeiteten Modellpläne nutzen die hier verlinkten Archivquellen. Die Bilddateien bleiben bei den Sammlungen.','The revised model drawings reflect the archive comparisons. Images remain with the collections.')}</p>
  <div class="links"><a href="{picture}" download>{t('Gartenperspektive','Garden view')} ↓</a><a href="{GIT}/tree/main/studies">{t('Zeichnungscode','Drawing code')} ↗</a></div></article></div></section>
  <p class="fine notice">{t('LEGO® ist eine Marke der LEGO Gruppe. Diese unabhängige Studie wurde von der LEGO Gruppe weder unterstützt noch autorisiert.','LEGO® is a trademark of the LEGO Group, which does not sponsor or endorse this independent study.')}</p>
 </main><footer><span>Open Brick Atlas · 2027</span><a href="#anfang">{t('Nach oben','Top')} ↑</a></footer>
@@ -327,9 +382,10 @@ def edition(name,parts,details,files,en):
 
 def generate(name):
     details=[]
-    parts=getattr(build,name)(details)
+    study_seat=[]
+    parts=build.lovell(details,study_seat) if name=='lovell' else build.kemper(details)
     files=exports.outputs(name,parts,details)
-    data=dict(name=name,parts=parts,details=details,levels=DATA[name]['floors'],
+    data=dict(name=name,parts=parts,details=details,studySeat=study_seat,levels=DATA[name]['floors'],
               rooms=[sheets.MARKS[name][i] for i in range(len(DATA[name]['floors']))])
     files['model.json']=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()
     files['model.js']=b'const atlasModel='+files['model.json']+b';\n'

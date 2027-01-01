@@ -19,13 +19,13 @@ HOUSES = {
     'kemper': ('02', 'Haus Kemper', 'Wuppertal-Ronsdorf   /   1961–67',
                ('Unter dem weiten Dach reicht der Garten bis ans Sofa.',
                 'Beneath the deep eaves, the garden reaches the sofa.'),
-               ('Flügelmaße nach Planvariante und Fotos geschätzt.',
-                'Wing dimensions estimated from an earlier plan and photographs.')),
+               ('Planvariante und Fotografien von 1967.',
+                'Design variant and photographs from 1967.')),
     'lovell': ('03', 'Lovell Health House', 'Los Angeles   /   1927–29',
                ('Vom Eingang führt der Weg durchs Haus hinab zum Wasser.',
                 'From the entrance, the house steps down to the water.'),
-               ('Nach der Bauaufnahme HABS CA-1936 von 1969.',
-                'Based on the 1969 measured survey, HABS CA-1936.')),
+               ('Nach Zeichnungen von 1928 und HABS CA-1936 von 1969.',
+                'Based on the 1928 drawings and the 1969 HABS survey.')),
 }
 STYLE = """
 @page{size:A3 landscape;margin:0}
@@ -40,7 +40,7 @@ svg{display:block;width:100%;height:auto}
 
 def _cover(name,en):
     code,title,location,verse,note = HOUSES[name]
-    sentence = ('Gartenperspektive · freie Illustration', 'Garden view · artist’s impression')[en]
+    sentence = ('Gartenperspektive · frühere Modellfassung', 'Garden view · earlier model')[en]
     chapters = ('6 Planblätter   /   3 Einbauten', '6 drawings   /   3 interiors')[en]
     label = ('Modell','Model')[en]
     image = b64encode((ROOT/name/'garten.webp').read_bytes()).decode('ascii')

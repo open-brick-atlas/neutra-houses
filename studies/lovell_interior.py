@@ -1,7 +1,7 @@
 """Living floor fittings. All dimensions below are relative to the HABS grid.
 
-HABS CA-1936, p. 7 (PDF p. 8), sections 6 and 8a, and measured drawing 4.
-The report locates the pieces. Widths, joinery and palette interpret the plan.
+HABS CA-1936, p. 7 (PDF p. 8), sections 6 and 8a, and drawings 4 and 8.
+See lovell-review.md for the UCLA photographs and remaining approximations.
 """
 
 WHITE, STONE, SLATE, WOOD, GREEN = 15, 28, 72, 70, 378
@@ -41,49 +41,52 @@ def furnish(model):
     start('hearth', ['Kamin im Wohnraum', 'Living-room fireplace'], [
         'An der Südseite liegen drei Feuerstellen übereinander. Der Wohnraum teilt '
         'sich den Schornstein mit der Terrasse am Pool und dem Arbeitszimmer. '
-        'Die Öffnung und den vorspringenden Sims haben wir im Noppenraster ergänzt.',
+        'Die dunklen Wangen unter dem hellen Schacht folgen einer UCLA-Aufnahme. '
+        'Die Öffnung überspannt drei Noppen.',
         'Three fireplaces share a stack on the south side. This one sits between '
-        'the pool terrace below and the study above. The opening and projecting '
-        'mantel are interpretations on the stud grid.'], 'north')
+        'the pool terrace below and the study above. The dark jambs below the '
+        'light stack follow a UCLA photograph. The opening spans three studs.'], 'north')
     step('Herdplatte', 'Hearth slab', (26, 25, 0, 6, 4, 1, STONE))
     step('Dunkle Feuerbank', 'Dark hearth', (26, 25, 1, 6, 1, 1, SLATE),
          (26, 26, 1, 6, 1, 1, SLATE),
          (26, 27, 1, 6, 2, 1, WHITE))
     step('Rückwand der Feuerstelle', 'Fireback',
-         (26, 27, 2, 6, 2, 5, WHITE), (28, 26, 2, 2, 1, 5, SLATE))
+         (26, 27, 2, 6, 2, 5, WHITE), (28, 26, 2, 3, 1, 5, SLATE))
     step('Seitliche Wangen', 'Jambs',
-         (26, 25, 2, 2, 2, 5, WHITE), (30, 25, 2, 2, 2, 5, WHITE))
+         (26, 25, 2, 2, 2, 5, SLATE), (31, 25, 2, 1, 2, 5, SLATE))
     step('Sturz über der Öffnung', 'Fireplace lintel',
          (26, 25, 7, 6, 4, 1, WHITE))
     step('Vorkragender Sims', 'Projecting mantel',
          (26, 24, 8, 6, 4, 1, STONE))
     step('Rücksprung des Kamins', 'Recessed chimney breast',
-         (27, 26, 9, 4, 2, 3, WHITE))
+         (27, 27, 9, 4, 2, 3, WHITE))
     step('Anschluss zum Obergeschoss', 'Stack to the floor above',
-         (27, 26, 12, 4, 2, 6, WHITE))
+         (27, 27, 12, 4, 2, 6, WHITE))
 
     start('couch', ['Einbausofa an der Nordwand', 'North wall sofa'], [
-        'Das fest eingebaute Sofa steht gegenüber dem Kamin. HABS beschreibt '
-        'schwarz glänzenden Lack, den im Modell Dunkelgrau vertritt. '
-        'Die sandgrünen Polster und die seitliche Ablage sind frei gestaltet.',
-        'The fitted sofa faces the fireplace. Dark grey stands in for the '
-        'glossy black enamel recorded by HABS. The sand-green upholstery '
-        'and the side ledge are our interpretation.'])
-    step('Durchgehende Bodenplatte', 'Continuous base',
-         (21, 14, 0, 16, 2, 1, WHITE))
+        'Drei schmale und drei tiefe Sitze bilden eine Stufe in der Vorderkante. '
+        'Die Teilung folgt den HABS-Blättern 4 und 8. Dunkelgrau vertritt den '
+        'schwarzen Lack. Die Polsterfarbe ist frei gewählt.',
+        'Three shallow seats meet three deeper ones at a step in the front edge. '
+        'The layout follows HABS sheets 4 and 8. Dark grey represents black '
+        'enamel. The cushion colour is a model choice.'])
+    step('Westliche Bodenplatte', 'Western base plate',
+         (24, 14, 0, 6, 2, 1, WHITE))
     step('Sockel unter der Sitzfläche', 'Seat support',
-         (28, 14, 1, 8, 1, 1, SLATE), (28, 15, 1, 8, 1, 1, SLATE),
-         (36, 14, 1, 1, 2, 1, SLATE))
-    step('Niedrige Schrankzeile', 'Low cabinet run',
-         (21, 14, 1, 7, 1, 3, SLATE), (21, 15, 1, 7, 1, 3, SLATE))
-    step('Sitzpolster', 'Seat cushions',
-         (28, 14, 2, 4, 2, 1, GREEN), (32, 14, 2, 4, 2, 1, GREEN))
+         (30, 14, 0, 7, 2, 1, WHITE),
+         (24, 14, 1, 5, 1, 1, SLATE), (29, 14, 1, 8, 1, 1, SLATE),
+         (24, 15, 1, 6, 1, 1, SLATE),
+         *((x, 15, 1, 1, 2, 1, SLATE) for x in range(30, 37)))
+    step('Drei kurze Sitzpolster', 'Three shallow seats',
+         *((x, 14, 2, 2, 2, 1, GREEN) for x in (24, 26, 28)))
+    step('Drei tiefe Sitzpolster', 'Three deep seats',
+         *((x, 14, 2, 2, 3, 1, GREEN) for x in (30, 32, 34)))
     step('Abschluss der Sitzbank', 'End panel',
-         (36, 14, 2, 1, 2, 2, SLATE))
-    step('Gepolsterte Lehne', 'Upholstered back',
-         (28, 14, 3, 8, 1, 2, GREEN))
-    step('Ablage neben dem Sofa', 'Side ledge',
-         (21, 14, 4, 4, 2, 1, STONE), (25, 14, 4, 3, 2, 1, WOOD))
+         (36, 14, 2, 1, 3, 6, SLATE))
+    step('Westliche Lehnen', 'Western backrests',
+         *((x, 14, 3, 2, 1, 3, GREEN) for x in (24, 26, 28)))
+    step('Östliche Lehnen', 'Eastern backrests',
+         *((x, 14, 3, 2, 1, 3, GREEN) for x in (30, 32, 34)))
 
     start('library', ['Bibliothek mit Sitznische', 'Library and reading nook'], [
         'Regale an der Nordwand und eine kurze Sitzbank im Osten begrenzen die '

@@ -1,6 +1,6 @@
 """Kemper interiors. Each step adds the actual pieces used in the full model.
 
-Coordinates follow build.House. Furniture is based on post-restoration photos.
+Coordinates follow build.House. The hearth follows UCLA 828/4. Furniture follows restoration photos.
 One horizontal stud corresponds to 40 cm and one vertical plate to 16 cm.
 """
 
@@ -11,17 +11,7 @@ KITCHEN = PHOTOS + 'Haus-Kemper_ur_832.png'
 
 
 def furnish(model):
-    """Replace six schematic blocks with connected, separately viewable modules."""
-    # The original placeholders participate in the slab layout. Replace after
-    # the roof is tiled, preserving the bearing line at (32:38, 34, 20).
-    proxy = type(model)()
-    for box in ((48, 17, 3, 6, 2, 5), (48, 21, 3, 2, 6, 5),
-                (32, 34, 3, 6, 1, 17), (31, 42, 3, 7, 1, 3),
-                (40, 40, 3, 2, 6, 3), (33, 45, 3, 5, 2, 2)):
-        proxy.box(*box, WOOD)
-    for part in proxy.parts:
-        model.parts.remove(part)
-
+    """Add the fitted units before tiling the ceiling over the hearth."""
     details = []
     b = model.box
 
@@ -119,35 +109,50 @@ def furnish(model):
     b(37, 48, 9, 2, 1, 1, LEAF)
     step('Buch und Pflanze', 'Book and plant')
 
-    # The wall panel carries the original roof at z=20. The sideboard front
-    # projects by one stud. A dark horizontal band represents the worktop.
-    begin('panelling', ['Schrankwand im Wohnraum', 'Living room cabinetry'], [
-        'Dunkle Wandfelder stehen unter einem hellen Abschluss. Davor sitzt ein '
-        'niedriger Schrank mit dunkler Deckplatte. Das Foto belegt die Gliederung, '
-        'die Schrankbreite von sechs Noppen ist eine Modellannahme.',
-        'Dark wall panels meet a pale strip above. A low cabinet with a dark top '
-        'stands in front. The photograph documents this arrangement. The six-stud '
-        'cabinet width is an estimate.'],
-        'https://www.schueco.com/resource/blob/2506468/5a1770aefc833c8b3b505d4455877471/Profile_26.pdf?domain=il#page=28',
-        'Frank Peterschroeder · Schüco Profile 26 · 28', 'south')
-    b(32, 34, 3, 6, 2, 1, ASH)
-    step('Gemeinsamer Sockel', 'Shared base')
-    b(32, 34, 4, 6, 1, 3, WOOD)
-    b(32, 35, 4, 6, 1, 1, SLATE)
-    step('Rückwand und Schattenfuge', 'Back and shadow line')
-    for x in (32, 34, 36):
+    # The 1967 photograph records a low projecting fire bed and a pale
+    # box hood, open below. The adjacent cabinet follows the restored room.
+    begin('panelling', ['Kamin und Schrankwand', 'Fireplace and cabinetry'], [
+        'Die Aufnahme von 1967 zeigt die helle Haube über der auskragenden '
+        'Feuerstelle. Der Grundriss der Neutra-Gesellschaft gibt die Lage vor. '
+        'Der niedrige Schrank daneben folgt dem restaurierten Zustand. '
+        'Die Höhe der Feueröffnung ist im Modell geschätzt.',
+        'The 1967 photograph shows a pale hood over a projecting hearth. '
+        'The Neutra-Gesellschaft plan guides its placement. The low cabinet '
+        'beside it follows the restored room. The opening height is an estimate.'],
+        'https://digital.library.ucla.edu/catalog/ark:/21198/zz00091tkw',
+        'UCLA · 1179 · 828/4 · 1967', 'south')
+    b(35, 34, 3, 10, 2, 1, ASH)
+    step('Zurückgesetzter Sockel', 'Recessed base')
+    b(34, 34, 4, 4, 2, 1, WHITE)
+    b(38, 34, 4, 1, 2, 1, WHITE)
+    b(39, 34, 4, 6, 1, 3, WOOD)
+    b(39, 35, 4, 6, 1, 1, SLATE)
+    step('Auskragung und Schrankfuß', 'Hearth projection and cabinet plinth')
+    for x in range(34, 39):
+        b(x, 34, 5, 1, 3, 1, SLATE)
+    for x in (39, 41, 43):
         b(x, 35, 5, 2, 1, 3, WOOD)
-    step('Drei Schrankfelder', 'Three cabinet bays')
-    b(32, 35, 8, 6, 1, 1, SLATE)
-    b(32, 34, 7, 6, 1, 3, WOOD)
-    step('Durchlaufende Deckplatte', 'Continuous cabinet top')
-    b(32, 35, 9, 2, 1, 1, WHITE)
-    b(36, 35, 9, 1, 1, 3, GLASS)
-    step('Helle Objekte und Glas', 'Pale objects and glass')
+    step('Dunkle Feuerplatte und drei Fronten', 'Dark hearth and three cabinet doors')
+    b(35, 34, 6, 4, 1, 3, SLATE)
+    b(36, 35, 6, 2, 1, 1, WOOD)
+    b(39, 35, 8, 6, 1, 1, SLATE)
+    b(39, 34, 7, 6, 1, 3, WOOD)
+    step('Feuerrückwand und Deckplatte', 'Fireback and cabinet top')
+    for x in (35, 37):
+        b(x, 34, 9, 2, 3, 1, WHITE)
+    b(39, 35, 9, 2, 1, 1, WHITE)
+    b(43, 35, 9, 1, 1, 3, GLASS)
+    step('Haubenansatz und Glas', 'Hood soffit and glass')
+    b(35, 34, 10, 4, 2, 6, WHITE)
+    for x in range(35, 39):
+        b(x, 36, 10, 1, 1, 6, WHITE)
     for z in (10, 13):
-        b(32, 34, z, 2, 1, 3, WOOD)
-        b(34, 34, z, 4, 1, 3, WOOD)
-    step('Holzfelder bis zum Fries', 'Timber panels up to the frieze')
-    b(32, 34, 16, 6, 1, 4, WHITE)
-    step('Heller Fries unter der Decke', 'Pale frieze below the ceiling')
+        b(39, 34, z, 2, 1, 3, WOOD)
+        b(41, 34, z, 4, 1, 3, WOOD)
+    step('Helle Haube und Holzfelder', 'Pale hood and timber panels')
+    b(35, 34, 16, 4, 2, 5, WHITE)
+    for x in range(35, 39):
+        b(x, 36, 16, 1, 1, 5, WHITE)
+    b(39, 34, 16, 6, 1, 5, WHITE)
+    step('Haube und Fries bis zur Decke', 'Hood and frieze to the ceiling')
     return details

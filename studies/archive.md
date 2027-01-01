@@ -12,7 +12,18 @@ Die Tabellen verlinken auf Textstellen der langen HTML-Druckansicht. Falls der B
 
 ## 02 · Haus Kemper, Wuppertal-Ronsdorf
 
-**UCLA-Fotografien zum Vergleich.** Die [Gartenansicht von 1967](https://iiif.library.ucla.edu/iiif/2/ark%3A%2F21198%2Fzz001ndqv1/full/1600,/0/default.jpg) (Box 829, Folder 3), der [Wohnraum mit Kamin](https://iiif.library.ucla.edu/iiif/2/ark%3A%2F21198%2Fzz00091tkw/full/1600,/0/default.jpg) (Box 828, Folder 4) und die [Schwimmhalle](https://iiif.library.ucla.edu/iiif/2/ark%3A%2F21198%2Fzz00091tqz/full/1600,/0/default.jpg) (Box 829, Folder 2) lassen sich direkt beim Bilddienst der UCLA öffnen.
+### UCLA-Fotografien von 1967
+
+| Motiv | UCLA 1179 · Box / Folder | Nachweis | Bilddienst |
+|---|---|---|---|
+| Gartenansicht | 829 / 3 | [Katalog](https://digital.library.ucla.edu/catalog/ark:/21198/zz001ndqv1) | [JPG](https://iiif.library.ucla.edu/iiif/2/ark%3A%2F21198%2Fzz001ndqv1/full/1600,/0/default.jpg) |
+| Südwesten · Karl-Hugo Schmölz | 829 / 2 | [Katalog](https://digital.library.ucla.edu/catalog/ark:/21198/zz00091t87) | [JPG](https://iiif.library.ucla.edu/iiif/2/ark%3A%2F21198%2Fzz00091t87/full/1600,/0/default.jpg) |
+| Wohnraum mit Kamin | 828 / 4 | [Katalog](https://digital.library.ucla.edu/catalog/ark:/21198/zz00091tkw) | [JPG](https://iiif.library.ucla.edu/iiif/2/ark%3A%2F21198%2Fzz00091tkw/full/1600,/0/default.jpg) |
+| Schwimmhalle · Karl-Hugo Schmölz | 829 / 2 | [Katalog](https://digital.library.ucla.edu/catalog/ark:/21198/zz00091tqz) | [JPG](https://iiif.library.ucla.edu/iiif/2/ark%3A%2F21198%2Fzz00091tqz/full/1600,/0/default.jpg) |
+
+Die UCLA kennzeichnet die beiden Innenaufnahmen als *copyrighted*. Alle Bilder bleiben auf dem Server der UCLA. Das [Prüfprotokoll](kemper-review.md) trennt die Bildbeobachtungen von den aus einer Planvariante gewonnenen Maßen.
+
+### Fundstellen im Findbuch
 
 | Findstelle | Box | Kennung oder Folder | Datierung im Findbuch | Inhalt und Mengenprüfung |
 |---|---|---|---|---|
@@ -28,7 +39,14 @@ Die [Projektakte Wilhelm und Ingeborg Kemper](https://oac.cdlib.org/findaid/stat
 
 ## 03 · Lovell Health House, Los Angeles
 
-**UCLA-Zeichnungen von 1928 zum Vergleich.** [Grundriss der Wohnebene](https://iiif.library.ucla.edu/iiif/2/ark%3A%2F21198%2Fzz001hcnj9%2Fsm04qc2d/full/1600,/0/default.jpg) · [Innenansichten und Details](https://iiif.library.ucla.edu/iiif/2/ark%3A%2F21198%2Fzz001h9cs5/full/1600,/0/default.jpg) · [Ost-, West- und Südansicht](https://iiif.library.ucla.edu/iiif/2/ark%3A%2F21198%2Fzz001h920x/full/1600,/0/default.jpg). Die Zuordnung zu den einzelnen Planrollen in der Tabelle ist offen.
+### UCLA-Zeichnungen von 1928
+
+- [Blatt 2 · Wohnebene, 6. April 1928](https://iiif.library.ucla.edu/iiif/2/ark%3A%2F21198%2Fzz001hcnj9%2Fsm04qc2d/full/1600,/0/default.jpg) und [Blatt 4 · Ost-, West- und Südansicht, 6. April 1928](https://iiif.library.ucla.edu/iiif/2/ark%3A%2F21198%2Fzz001h920x/full/1600,/0/default.jpg) tragen das Bezugsdatum der HABS-Bauaufnahme. In der [weiteren Bildfolge](lovell-collections.md) finden sich unter dem gleichen Datum und derselben Blattnummer zwei unterschiedliche Grundrisse. Die Variante mit Gästezimmern entspricht hier HABS 4.
+- [Blatt 9 · Innenansichten und Details, Juni 1928](https://iiif.library.ucla.edu/iiif/2/ark%3A%2F21198%2Fzz001h9cs5/full/1600,/0/default.jpg) passt zeitlich zur Schlussfassung im Findbuch. Das Datum allein ordnet den Scan keiner bestimmten Rolle zu.
+
+Blattnummern und Daten sind den Schriftfeldern entnommen. Die drei Einzelkennungen ergaben bei der Katalogprüfung Fehlerseiten trotz HTTP 200. Die [Auswertung der beiden Mappen](lovell-collections.md) mit 58 Bildpositionen und das [Prüfprotokoll](lovell-review.md) dokumentieren die Zuordnungen. Eine verbindliche Zuordnung der drei Einzelblätter zu Box und Rolle steht aus.
+
+### Fundstellen im Findbuch
 
 | Findstelle | Box | Kennung oder Folder | Datierung im Findbuch | Inhalt und Mengenprüfung |
 |---|---|---|---|---|
@@ -46,7 +64,8 @@ Ergänzend verzeichnet die UCLA in Box 75, Folder 9 Korrespondenz von 1930 und 1
 
 ### Unabhängige Nachweise und Grenzen
 
-* **UC Santa Barbara.** Die [Architecture and Design Collection, Bestand 0000318, FlatFile 1, Seite 2](https://cdn.calisphere.org/data/13030/b4/c8wd41b4/files/c8wd41b4.pdf#page=2) verzeichnet für 1928 **35 Blaupausen einschließlich Dubletten**. Enthalten sind unter anderem Grundrisse, Schnitte, Dach-, Keller- und Stützwandpläne. Das Findbuch nennt keine online verfügbaren Einzelobjekte. Überschneidungen mit den UCLA-Sätzen sind offen. Falls das PDF nicht lädt, führen das [UCSB-Verzeichnis unter N](https://www.museum.ucsb.edu/search-collection/#n) und die [Beschreibung beim Neutra Institute](https://neutra.org/resources/#neutra_archives) zum Bestandsnachweis. Die Mengenangabe stammt aus dem PDF.
-* **Library of Congress.** Die [Bauaufnahme HABS CA-1936](https://www.loc.gov/item/ca0236/) umfasst neun Blätter. Die [Projektseite mit den Direktlinks zu JPG und TIFF](https://open-brick-atlas.github.io/neutra-houses/lovell/?lang=de#habs) führt für jedes Blatt zum Bildserver der Library of Congress. Die Modellgeometrie lässt sich gegen die drei Grundrisse auf Blatt 3–5, die Ansichten auf Blatt 6–7, die Schnitte auf Blatt 8 und den [Erläuterungsbericht](https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca0200/ca0236/data/ca0236data.pdf#page=4) prüfen. Die 1969 gezeichneten Blätter 3–8 berufen sich teilweise auf Pläne vom 6. April 1928. Die zeitliche Differenz zur im UCLA-Findbuch als Schlussfassung bezeichneten Serie vom Juni 1928 bleibt für einen Blattvergleich relevant.
+* **UC Santa Barbara.** Der [OAC-Permalink zu Bestand 0000318](https://oac.cdlib.org/findaid/ark:/13030/c8wd41b4), die [HTML-Druckansicht](https://oac.cdlib.org/findaid/static/ark:/13030/c8wd41b4) und das [Calisphere-PDF, Seite 2](https://cdn.calisphere.org/data/13030/b4/c8wd41b4/files/c8wd41b4.pdf#page=2) erschließen dasselbe Findbuch. FlatFile 1 nennt für 1928 **35 Blaupausen einschließlich Dubletten**, darunter Grundrisse, Schnitte, Dach-, Keller- und Stützwandpläne. Die Angabe für HTML folgt der [Nachprüfung in #15](https://github.com/open-brick-atlas/neutra-houses/issues/15). Die automatisierte Gegenprobe lieferte für OAC leere Antworten mit Status 202 und für das PDF 503. Die Zahl ist im indexierten PDF-Text nachvollziehbar. Überschneidungen mit der UCLA bleiben offen.
+* **Zugangswege.** Das [UCSB-Verzeichnis unter N](https://www.museum.ucsb.edu/search-collection/#n) enthält den richtigen Eintrag. Sein alter Verweis über www.oac.cdlib.org und `entire_text/` endete nach Weiterleitung mit HTTP 429. Daher verweist die Projektseite direkt auf OAC und ergänzend auf die [Beschreibung beim Neutra Institute](https://neutra.org/resources/#neutra_archives).
+* **Library of Congress.** Die [Bauaufnahme HABS CA-1936](https://www.loc.gov/item/ca0236/) umfasst neun Blätter. Die [Projektseite mit JPG und TIFF](https://open-brick-atlas.github.io/neutra-houses/lovell/?lang=de#habs) führt für jedes Blatt zum Bildserver der Library of Congress. Blatt 1 enthält die Übersichtskarte, Blatt 2 die Isometrie. Die Grundrisse auf Blatt 3–5, die Ansichten auf Blatt 6–7, die Schnitte auf Blatt 8 und [Garage und Atelier auf Blatt 9](https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca0200/ca0236/sheet/00009v.jpg) beziehen sich teilweise auf Pläne vom 6. April 1928. Der [Erläuterungsbericht](https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca0200/ca0236/data/ca0236data.pdf#page=4) liefert Maße und Hinweise zur Konstruktion. Alle neun TIFF-Dateien ließen sich dekodieren, Dateigrößen 427.612 bis 597.256 Byte.
 
-Für beide Häuser gilt, dass der UCLA-Katalog zwischen digitalisierten Objekten und physisch anzufordernden Unterlagen unterscheidet. Die sechs oben verlinkten Digitalisate wurden nach der Modellierung zum Vergleich ergänzt. Es wurden weder Reproduktionen bestellt noch Archivabbildungen in das Projekt übernommen.
+Es wurden weder Reproduktionen bestellt noch Archivabbildungen in das Projekt übernommen.

@@ -9,8 +9,8 @@ const colors={
 };
 const en=document.documentElement.lang==='en';
 const tr=(de,english)=>en?english:de;
-const names=en?{base:'Base',garden:'Garden',interior:'Furniture',shelf:'Bookcase and sofa',plants:'Plants',bridge:'Bridge',
- walls:'Walls and windows',floor:'Floor',hearth:'Fireplace',cabinet:'Divider',beams:'Structure',roof:'Flat roof',lights:'Skylight',chimney:'Chimney'}:{cabinet:'Schrankwand',base:'Sockel',garden:'Garten',interior:'Einrichtung',shelf:'Regal und Sofa',plants:'Bepflanzung',bridge:'Brücke',
+const names=en?{base:'Base',garden:'Garden',interior:'Furniture',shelf:'Bookcase and sofa',plants:'Plants',
+ walls:'Walls and windows',floor:'Floor',hearth:'Fireplace',cabinet:'Divider',beams:'Structure',roof:'Flat roof',lights:'Skylight',chimney:'Chimney'}:{cabinet:'Schrankwand',base:'Sockel',garden:'Garten',interior:'Einrichtung',shelf:'Regal und Sofa',plants:'Bepflanzung',
  walls:'Wände und Fenster',floor:'Boden',hearth:'Kamin',beams:'Tragwerk',roof:'Flachdach',lights:'Oberlicht',chimney:'Schornstein'};
 const fmt=n=>n.toLocaleString(en?'en-US':'de-DE'), enabled=id=>$('#'+id).getAttribute('aria-pressed')==='true';
 const setOn=(id,on)=>$('#'+id).setAttribute('aria-pressed',String(on));
@@ -45,13 +45,18 @@ const presets={
  lift:[-2.56,.36,22,27,17,1.08],pads:[0,Math.PI/2,22,25,0,1.07],deck:[0,1.25,22,25,9,1.16]
 };
 let view='garden',az,el,cx,cy,cz,zoom,px,W,H,parts,renderer,pick,display,point,frame=0;
-const labels=en?[['Bedroom',5.5,7],['Bath 1',4,17],['Bath 2',4,23.5],['Studio',6,32],['Living',21,25],
- ['Dining',31,23],['Kitchen',39,23],['Carport',36,42],['Terrace',21,15],['Bridge',17,52],['Utility',35,31]]:[['Schlafen',5.5,7],['Bad 1',4,17],['Bad 2',4,23.5],['Atelier',6,32],['Wohnen',21,25],
- ['Essen',31,23],['Küche',39,23],['Carport',36,42],['Terrasse',21,15],['Brücke',17,52],['HWR',35,31]];
-const tags=labels.map(([s,x,y])=>{
- const node=document.createElement('span');node.textContent=s;$('#tags').append(node);
- return {node,pos:new T.Vector3(x,3,y)};
-});
+const tags=[];
+function setRoomTags(rooms){
+ const container=$('#tags');
+ for(const {id,de,en:english,viewer:[x,y]} of rooms){
+   const node=document.createElement('span');
+   node.dataset.room=id;
+   node.textContent=tr(de,english);
+   if(id==='bridge')names.bridge=node.textContent;
+   container.append(node);
+   tags.push({node,pos:new T.Vector3(x,3,y)});
+ }
+}
 const visible=p=>view==='base'?p.group==='base'&&p.z<Number($('#layer').value):
  building()?p.group===view&&p.z<=detailCourse():
  mode==='corner'?builtIn(p)||behindHearth(p)||behindShelf(p):
@@ -383,8 +388,8 @@ function draw(){
  $('#tags').hidden=!plan;
  if(plan)for(const {node,pos} of tags){
    let [x,y]=projection(pos);node.style.left=x+'px';node.style.top=y+'px';
-   node.style.fontSize=Math.max(9,Math.min(14,px*1.12))+'px';
-   node.hidden=px<5.4||x<22||x>W-25||y<62||y>H-62;
+   node.style.fontSize=Math.max(12,Math.min(14,px*1.12))+'px';
+   node.hidden=px<4.2||x<33||x>W-33||y<62||y>H-62;
  }
 }
 // Orange marks are projected from the tested bearing coordinates, also in Canvas mode.
@@ -539,7 +544,11 @@ function wire(){
  $('#plus').onclick=()=>magnify(1.22);$('#minus').onclick=()=>magnify(1/1.22);
  $('#home').onclick=()=>preset(view,mode);
  $('#expand').onclick=()=>{document.body.classList.toggle('big');resize()};
- $('#showPlan').onclick=()=>{preset('plan');$('#stage').scrollIntoView({block:'center'})};
+ $('#showPlan').onclick=e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   preset('plan');$('#stage').scrollIntoView({block:'center'});
+ };
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.body.classList.remove('big');choose(null)}});
  vp.onkeydown=e=>{
   const op={ArrowLeft:()=>orbit(-.12,0),ArrowRight:()=>orbit(.12,0),ArrowUp:()=>orbit(0,.1),
@@ -575,135 +584,9 @@ function wire(){
  vp.onpointercancel=vp.onlostpointercapture=e=>{start=null;touches.delete(e.pointerId)};
  new ResizeObserver(()=>{if(W!==vp.clientWidth||H!==vp.clientHeight)resize()}).observe(vp);
 }
-function selftest(){
- const assert=(cond,key)=>{if(!cond)throw Error(key)};
- // Synchronous exceptions in click handlers do not propagate to click().
- let interactionError=null;
- window.addEventListener('error',e=>{interactionError=e.message});
- const cpu=params.has('canvas');
- assert(cpu?state.renderer==='canvas':renderer&&renderer.info.render.triangles>1000,'Geometrie');
- assert(W>200&&H>200&&document.body.scrollWidth<=innerWidth+2,'Layout');
- const sheets=$$('#sheets a');
- assert(sheets.length===7,'Planregister');
- for(const tab of [...sheets,sheets[0]]){
-   tab.click();
-   assert(tab.matches('[aria-current=true]')&&$('#sheet').src===tab.href&&$('#svgFile').href===tab.href,'Planwechsel');
- }
- $('#enlarge').click();
- const width=$('#largeSheet').width;
- $('#larger').click();
- assert($('#lightbox').open&&$('#largeSheet').width>width&&$('#largeSheet').src===sheets[0].href,'Planlupe');
- $('#closeBox').click();
- assert(!$('#lightbox').open,'Planlupe schließen');
- $('#openCase').click();
- assert($('#lightbox').open&&$('#largeSheet').src===sheets[4].href&&
-   $('#largeSheet').alt.includes(tr('Ledersofa','leather sofa')),'Regalblatt öffnen');
- $('#closeBox').click();
- $('#openFire').click();
- assert($('#lightbox').open&&$('#largeSheet').src===sheets[5].href&&
-   $('#largeSheet').alt.includes(tr('Gaskamin','Gas fireplace')),'Kaminblatt öffnen');
- $('#closeBox').click();
- $('#openCabinet').click();
- assert($('#lightbox').open&&$('#largeSheet').src===sheets[6].href&&
-   $('#largeSheet').alt.includes(tr('Durchreiche','serving hatch')),'Schrankblatt öffnen');
- $('#closeBox').click();
- let buffer;
- if(cpu){
-   buffer=$('canvas').getContext('2d').getImageData(0,0,W,H).data;
- }else{
-   const gl=renderer.getContext();
-   buffer=new Uint8Array(4*gl.drawingBufferWidth*gl.drawingBufferHeight);
-   gl.readPixels(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,gl.RGBA,gl.UNSIGNED_BYTE,buffer);
-   assert(gl.getError()===gl.NO_ERROR,'WebGL');
- }
- let n=0;
- for(let i=3;i<buffer.length;i+=40)if(buffer[i]>200)n++;
- assert(n>buffer.length/1200,'Leere Darstellung');
- const variants=$$('#variants a');
- assert(variants.length===3,'Fassadenvergleich');
- for(const tab of variants){
-   tab.click();
-   assert(tab.matches('[aria-current=true]')&&$('#elevationDrawing').src===tab.href,'Fassadenwechsel');
- }
- $('[data-view=east]').click();
- const facadePick=(x,y,z)=>pick(...projection(new T.Vector3(x,z*.4,y)));
- assert(!enabled('plants')&&facadePick(24.5,31,15)?.id==='87552'&&
-        facadePick(20.5,31,8)?.color===70,'Ostfassade');
- $('[data-view=front]').click();
- assert(!enabled('plants')&&facadePick(37.5,19,14)?.id==='4215b','Westfassade');
- $('[data-elevation=shelf]').click();
- assert(view==='shelf'&&facadePick(17.5,29,6.5)?.color===320&&
-   facadePick(21.5,29,10.5)?.group==='shelf'&&facadePick(16.5,30,15)?.id==='87552','Bücherregal am Fenster');
- $('#detailSteps').click();
- assert(enabled('detailSteps')&&!$('#detailBuild').hidden&&$('#detailStep').max==='8'&&
-   parts.filter(visible).length===5&&parts.filter(visible).every(shelf),'Einbau beginnen');
- for(const [i,n] of [5,11,25,27,31,33,44,46].entries()){
-   $('#detailStep').value=i+1;$('#detailStep').dispatchEvent(new Event('input'));
-   assert(parts.filter(visible).length===n&&$('#detailProgress').value.includes(quantity(n)),'Einbau Schritt '+(i+1));
- }
- assert(facadePick(17.5,29,11.5)?.id==='6636','Deckfliese');
- $('#detailView').click();
- assert(facadePick(16.5,30,15)?.id==='87552','Zurück zur Ostwand');
- $('[data-elevation=corner]').click();
- assert(enabled('corner')&&parts.filter(visible).filter(builtIn).length===64&&
-   facadePick(18.5,29,6.5)?.group==='shelf'&&facadePick(14,22.5,14)?.group==='hearth','Wohnecke');
- $('[data-view=hearth]').click();
- assert(parts.filter(visible).length===18&&facadePick(13,27.5,7.5)?.id==='3004'&&
-   facadePick(13,22.5,7.5)?.group==='hearth'&&facadePick(14.5,23,6)?.id==='87079','Kaminansicht');
- $('#detailSteps').click();
- assert($('#detailStep').max==='9'&&parts.filter(visible).length===1,'Kaminsockel');
- for(const [i,n] of [1,4,9,10,12,15,16,17,18].entries()){
-   $('#detailStep').value=i+1;$('#detailStep').dispatchEvent(new Event('input'));
-   assert(parts.filter(visible).length===n&&$('#detailProgress').value.includes(quantity(n)),'Kamin Schritt '+(i+1));
- }
- assert(facadePick(14,23,17)?.id==='3001','Kaminhaube');
- $('#corner').click();
- assert(enabled('corner')&&!$('#detailBuild').getClientRects().length&&
-   facadePick(13,27.5,7.5)?.id==='3004','Zurück zur Wohnecke');
- $('[data-elevation=cabinet]').click();
- assert(parts.filter(visible).length===38&&facadePick(35,24,13.5)?.color===19&&
-    !facadePick(36,24.5,10),'Schrankwand Esszimmer');
- $('#corner').click();
- assert(enabled('corner')&&facadePick(37,25,13.5)?.color===15&&
-    facadePick(37,23.5,13.5)?.id==='3023'&&facadePick(37,23.5,16.5)?.id==='4073'&&
-    !facadePick(36,24.5,10),'Küchenseite');
- $('#detailSteps').click();
- for(const [i,n] of [1,10,14,18,19,28,37,38].entries()){
-   $('#detailStep').value=i+1;$('#detailStep').dispatchEvent(new Event('input'));
-   assert(parts.filter(visible).length===n&&$('#detailProgress').value.includes(quantity(n)),'Schrankwand Schritt '+(i+1));
- }
- $('#detailView').click();
- assert(enabled('detailView')&&facadePick(35,23.5,13.5)?.color===19,'Esszimmer');
- $('[data-view=plan]').click();$('#inside').click();
- assert(!parts.filter(visible).some(furniture),'Einbauten ausblenden');
- preset('garden');
- $('#roof').click();assert(!enabled('roof')&&parts.filter(visible).length<parts.length,'Dach');
- $('[data-view=plan]').click();assert(!$('#tags').hidden&&pick(W/2,H/2),'Grundriss');
- $('[data-view=base]').click();assert(parts.filter(visible).every(p=>p.group==='base'),'Sockel');
- $('#layer').value=1;$('#layer').dispatchEvent(new Event('input'));assert(parts.filter(visible).every(p=>p.z===0),'Lage');
- $('[data-view=lift]').click();
- const at=(x,y,z)=>pick(...projection(new T.Vector3(x,z*.4,y)));
- const guides=$('#guides');
- assert(!guides.hasAttribute('hidden')&&guides.querySelectorAll('path').length===6&&
-   at(10,9,24+lift())?.group==='roof','Dachhub und Auswahl');
- $('#height').value=0;$('#height').dispatchEvent(new Event('input'));
- assert(lift()===0&&guides.hasAttribute('hidden')&&at(10,9,24)?.group==='roof','Dach abgesetzt');
- $('[data-mode=pads]').click();
- assert(guides.querySelectorAll('circle').length===6&&joint.pads.every(([x,y,w,d])=>
-   at(x+w/2,y+d/2,21)?.id==='3023'),'Haltepunkte');
- $('[data-mode=deck]').click();
- assert(parts.filter(visible).length===26&&guides.querySelectorAll('polygon').length===26&&
-   at(10,9,22)?.z===21,'Untere Dachlage');
- $('#step').value=$('#step').max;$('#step').dispatchEvent(new Event('input'));
- assert(parts.filter(visible).length===251&&parts.every(p=>visible(p)===lid(p))&&
-   at(10,9,24)?.z===23,'Dach komplett');
- preset('garden');
- assert(interactionError===null,interactionError);
- state.test='passed';
-}
 async function start(){
  const r=await fetch($('#modelFile').href);if(!r.ok)throw Error(tr('Modell fehlt','Missing model'));
- const doc=await r.json();parts=doc.parts;dataPanel(doc.report);
+ const doc=await r.json();parts=doc.parts;dataPanel(doc.report);setRoomTags(doc.rooms);
  W=vp.clientWidth;H=vp.clientHeight;
  let canvas=document.createElement('canvas');vp.append(canvas);
  function fallback(){
@@ -730,6 +613,16 @@ async function start(){
  wire();
  $('#status').hidden=true;
  if(selected&&!location.hash)$('#stage').scrollIntoView({block:'center'});
- if(params.has('test'))selftest();
+ if(params.has('test')){
+   const {selftest}=await import($('#stage').dataset.selftest);
+   selftest({
+     ui:{$,$$,tr,enabled,quantity},
+     model:{parts,rooms:doc.rooms,pads:joint.pads,shelf,builtIn,furniture,lid},
+     W,H,renderer,visible,currentView:()=>view,lift,
+     at:(x,y,z)=>pick(...projection(new T.Vector3(x,z*.4,y))),
+     pickCenter:()=>pick(W/2,H/2)
+   });
+   state.test='passed';
+ }
 }
 start().catch(e=>{state.test='failed';$('#status').hidden=false;$('#status').textContent=tr('Ansicht konnte nicht geladen werden. ','Could not load view. ')+e.message;console.error(e)});

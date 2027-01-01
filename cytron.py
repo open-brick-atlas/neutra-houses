@@ -34,6 +34,9 @@ def rect(x,y,w,d):
     return set(product(range(x,x+w),range(y,y+d)))
 def region(boxes):
     return set().union(*(rect(*r) for r in boxes))
+# Bilingual labels, in plan coordinates. Sheet lettering and screen tags use
+# separate anchors to leave room for furniture, dimensions and adjacent labels.
+ROOM_LABELS = json.loads(Path(__file__).with_name('rooms.json').read_text(encoding='utf-8'))
 ROOMS = region(WINGS)
 OUTLINE = ROOMS | rect(*CARPORT)
 SITE = rect(-6,-8,56,72)
@@ -515,7 +518,9 @@ def outputs():
         b.foundation(offset)
         summary=check(b.parts,inventory(b.parts))
         report['bond' if offset!=(0,0) else 'aligned']=summary
-    return {'cytron.json': json.dumps(dict(scale=50,parts=parts,report=report),separators=(',',':'))+'\n',
+    rooms = [dict(id=key, de=r['de'], en=r['en'], viewer=r['viewer'])
+             for key,r in ROOM_LABELS.items()]
+    return {'cytron.json': json.dumps(dict(scale=50,parts=parts,report=report,rooms=rooms),separators=(',',':'))+'\n',
             'cytron.csv':csv,'cytron.ldr':ldraw(parts),'cytron.mpd':multipart(house,flat),
             'cytron-haus.csv':inventory(house),'cytron-dach.csv':inventory(flat),
             **details}

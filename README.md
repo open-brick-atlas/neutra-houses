@@ -131,11 +131,15 @@ python3 website.py
 python3 -m unittest -v
 ```
 
+Die elf Bezeichnungen im [Grundriss](cytron-a01.svg) und im Viewer stehen auf Deutsch und Englisch in [rooms.json](rooms.json). Die Positionen im Noppenraster sind getrennt festgelegt, damit die Beschriftung auf dem Blatt Platz für Schnittlinien lässt. Nach Änderungen zuerst `python3 cytron.py` für den Viewer-Export ausführen, dann beide Planmappen und die Website wie oben neu erzeugen.
+
 Die [englische Ausgabe](en.html) entsteht aus [index.html](index.html) und [english_site.json](english_site.json). Beide Seiten funktionieren als statische Dokumente. Die Sprachauswahl folgt der URL, der gespeicherten Wahl, dann den Browsersprachen und verwendet sonst Englisch. Die deutschsprachige Ausgabe lässt sich über `?lang=de` fest auswählen.
 
 Nach Änderungen an Modell, Plänen, Skripten oder CSS aktualisiert `python3 website.py` die Versionskennungen der Links in beiden Sprachen. Die 3D-Ansicht und der JSON-Download verwenden dieselbe URL.
 
 Die Perspektive ist eine separate Illustration. Bei Änderungen des Modells sind Blickwinkel, Planbeschriftungen, Hilfslinien und Möblierung redaktionell zu prüfen.
+
+Der Viewer lädt [selftest.js](selftest.js) nur im Testmodus. Lokal lässt er sich für [WebGL](http://127.0.0.1:8000/?lang=de&test=1) oder [Canvas](http://127.0.0.1:8000/?lang=de&test=1&canvas=1) starten. Bei Erfolg trägt das HTML-Wurzelelement `data-test="passed"`. Die Browser-Tests prüfen zusätzlich die statische Ansicht ohne JavaScript.
 
 Der vorhandene GitHub-Actions-Workflow startet bei Push, Pull Request und manuell alle `test_*.py`. Die Tests prüfen unter anderem die folgenden Punkte.
 

@@ -1,4 +1,5 @@
 """Cross-check lettering, drawing geometry and PDF links without a PDF renderer."""
+import json
 import re
 import unittest
 from xml.etree import ElementTree as ET
@@ -66,8 +67,25 @@ class EnglishPlans(unittest.TestCase):
         with self.assertRaises(KeyError):
             en.translate('Unübersetzter Hinweis')
 
+    def test_shared_rooms(self):
+        catalogue = json.loads((en.ROOT/'rooms.json').read_text(encoding='utf-8'))
+        viewer = json.loads((en.ROOT/'cytron.json').read_text(encoding='utf-8'))['rooms']
+        self.assertEqual(len(catalogue), 11)
+        self.assertEqual(viewer, [dict(id=key, de=r['de'], en=r['en'], viewer=r['viewer'])
+                                  for key, r in catalogue.items()])
+        for language, names in [('de', plaene.NAMES), ('en', en.NAMES)]:
+            for n, filename in enumerate(names, 1):
+                with self.subTest(sheet=filename):
+                    labels = ET.parse(en.ROOT/filename).findall('.//*[@data-room]')
+                    if n == 1:
+                        self.assertCountEqual([el.get('data-room') for el in labels], catalogue.keys())
+                    for el in labels:
+                        label = catalogue[el.get('data-room')][language]
+                        self.assertEqual(el.text, label.upper() if n <= 2 else label)
+
     def test_translation_table(self):
-        labels = {item[3] for page in self.originals for item in page.items if item[0] == 'text'}
+        labels = {item[3] for page in self.originals for i, item in enumerate(page.items)
+                  if item[0] == 'text' and i not in page.rooms}
         for key in ('alt', 'neu', 'foto'):
             original = ET.parse(en.ROOT/f'ost-{key}.svg')
             labels.update(n.text for n in original.iter(en.SVG+'text'))

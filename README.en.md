@@ -57,7 +57,11 @@ python3 -m unittest -v
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
+The [floor plan](cytron-a01-en.svg) and viewer share eleven German and English labels from [rooms.json](rooms.json). Each entry has separate positions in studs for the viewer and the printed drawing to keep labels clear of section lines. After editing the catalogue, rebuild the model export, drawings and site in the order above.
+
 Run `python3 website.py` after changing the model, drawings, scripts or styles. This refreshes the content versions in both languages. The viewer and JSON download use the same URL.
+
+The viewer loads [selftest.js](selftest.js) only in test mode. Run it locally with [WebGL](http://127.0.0.1:8000/en.html?lang=en&test=1) or [Canvas](http://127.0.0.1:8000/en.html?lang=en&test=1&canvas=1). A successful run sets `data-test="passed"` on the HTML root element. Browser tests also check the static page with JavaScript disabled.
 
 Open [the English site locally](http://127.0.0.1:8000/en.html). The tests compare the exports, check stud contacts and collisions, and exercise the viewer in WebGL and Canvas. The [model report](cytron.json) records the digital checks. Clutch strength, deflection, physical assembly and part availability in each colour still need verification.
 

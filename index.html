@@ -19,8 +19,8 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <script src="language.js?v=720e7b8cb6b7"></script>
-<noscript><style>#stage,.legend,[data-study],#showPlan,#modules,#metrics,.study .links button{display:none}</style></noscript>
-<link rel="stylesheet" href="atlas.css?v=ea8302034e6d">
+<link rel="stylesheet" href="atlas.css?v=844609986d52">
+<noscript><style>#stage,.legend,[data-study],[data-elevation],#modules,#metrics{display:none}</style></noscript>
 </head>
 <body id="anfang">
 <header>
@@ -71,20 +71,20 @@
    <div class="register">
     <p>Sieben eigene Zeichnungen nach Plänen und Fotos. Die Maße folgen unserem Modellraster.&nbsp;<a class="ref" href="#q1">[1]</a>&nbsp;<a class="ref" href="#q6">[6]</a></p>
     <nav id="sheets" aria-label="Planblatt auswählen">
-     <a href="cytron-a01.svg?v=c7fd98dd507e" aria-current="true"><span>A–01</span><b>Grundriss</b><small>1 : 100</small></a>
-     <a href="cytron-a02.svg?v=bd48315583fb"><span>A–02</span><b>Dach und Garten</b><small>1 : 100</small></a>
-     <a href="cytron-a03.svg?v=2a1fa4d01950"><span>A–03</span><b>West- und Ostansicht</b><small>1 : 100</small></a>
-     <a href="cytron-a04.svg?v=091ca88a45e9"><span>A–04</span><b>Schnitte A und B</b><small>1 : 50</small></a>
+     <a href="cytron-a01.svg?v=428756940b4e" aria-current="true"><span>A–01</span><b>Grundriss</b><small>1 : 100</small></a>
+     <a href="cytron-a02.svg?v=56b25a2bcf08"><span>A–02</span><b>Dach und Garten</b><small>1 : 100</small></a>
+     <a href="cytron-a03.svg?v=fb0b20bcc1a7"><span>A–03</span><b>West- und Ostansicht</b><small>1 : 100</small></a>
+     <a href="cytron-a04.svg?v=dae253edf93e"><span>A–04</span><b>Schnitte A und B</b><small>1 : 50</small></a>
      <a href="cytron-a05.svg?v=dd5730f33685"><span>A–05</span><b>Innenansicht · Regal</b><small>1 : 25</small></a>
      <a href="cytron-a06.svg?v=c340dc07ac40"><span>A–06</span><b>Kamin und Schränke</b><small>1 : 25</small></a>
      <a href="cytron-a07.svg?v=776cc9d39c32"><span>A–07</span><b>Schrankwand</b><small>1 : 25</small></a>
     </nav>
-    <a class="download" href="Cytron-House-Plaene-A3.pdf?v=564e16ba1afa" download>Alle sieben Blätter als PDF <span>↓</span></a>
+    <a class="download" href="Cytron-House-Plaene-A3.pdf?v=cd49b080c27e" download>Alle sieben Blätter als PDF <span>↓</span></a>
     <p class="fine">A3 quer bei 100 % drucken. Die Kontrollstrecke auf jedem Blatt misst 100 mm.</p>
    </div>
    <figure class="preview">
-    <a id="openSheet" href="cytron-a01.svg?v=c7fd98dd507e" aria-label="Planblatt vergrößern"><img loading="lazy" id="sheet" width="420" height="297" src="cytron-a01.svg?v=c7fd98dd507e" alt="A–01 · Grundriss mit Räumen, Schnittlinien und Außenmaßen"></a>
-    <figcaption><span id="sheetName" aria-live="polite">A–01 · Grundriss</span><div><button id="enlarge" hidden>Vergrößern ⤢</button><a id="svgFile" href="cytron-a01.svg?v=c7fd98dd507e" download>SVG ↓</a></div></figcaption>
+    <a id="openSheet" href="cytron-a01.svg?v=428756940b4e" aria-label="Planblatt vergrößern"><img loading="lazy" id="sheet" width="420" height="297" src="cytron-a01.svg?v=428756940b4e" alt="A–01 · Grundriss mit Räumen, Schnittlinien und Außenmaßen"></a>
+    <figcaption><span id="sheetName" aria-live="polite">A–01 · Grundriss</span><div><button id="enlarge" hidden>Vergrößern ⤢</button><a id="svgFile" href="cytron-a01.svg?v=428756940b4e" download>SVG ↓</a></div></figcaption>
    </figure>
   </div>
   <dialog id="lightbox" aria-labelledby="boxTitle">
@@ -181,7 +181,7 @@
  <div class="label">03 &nbsp; / &nbsp; Architekturstudie aus LEGO® Steinen</div>
  <div class="modelhead"><h2>Modell 1 : 50</h2><a href="massstab.html">Maßstabsrechner<span aria-hidden="true" class="arrow">↑</span></a></div>
  <noscript><p>Die 3D-Ansicht benötigt JavaScript. Alle sieben Blätter und die LDraw-Dateien lassen sich direkt öffnen.</p><img src="schrank.svg?v=b753cf4903f2" alt="Schrankwand mit Durchreiche"></noscript>
- <section id="stage" aria-label="Interaktives Modell">
+ <section id="stage" data-selftest="./selftest.js?v=46999cb42674" aria-label="Interaktives Modell">
   <div id="viewport" tabindex="0" role="application" aria-label="Haus drehen mit Pfeiltasten oder Ziehen, zoomen mit Plus und Minus, Startansicht mit Pos1."></div>
   <div id="status" role="status">Die Steine werden geladen …</div>
   <div class="tool views" role="group" aria-label="Ansicht wählen">
@@ -235,7 +235,7 @@
   <article>
    <div class="label">Abmessungen &nbsp; / &nbsp; Vergleich</div>
    <h2>Was das Raster verändert</h2>
-   <p>Eine Noppe steht für 40 cm, eine Plattenlage für 16 cm am Haus. So werden aus den 67 Fuß und 56 Fuß 5 Zoll im Bauantrag 51 × 43 Noppen mit Carport. Im <button id="showPlan" class="link">Grundriss</button> zeigt Norden wie auf der Vorlage nach rechts.&nbsp;<a class="ref" href="#q1">[1]</a>&nbsp;<a class="ref" href="#q3">[3]</a></p>
+   <p>Eine Noppe steht für 40 cm, eine Plattenlage für 16 cm am Haus. So werden aus den 67 Fuß und 56 Fuß 5 Zoll im Bauantrag 51 × 43 Noppen mit Carport. Im <a id="showPlan" class="link" href="cytron-a01.svg?v=428756940b4e">Grundriss</a> zeigt Norden wie auf der Vorlage nach rechts.&nbsp;<a class="ref" href="#q1">[1]</a>&nbsp;<a class="ref" href="#q3">[3]</a></p>
    <p>Ohne Carport ergeben 858 Rasterfelder 137,28 m². Der Registereintrag für Gebäude 1 nennt 137,50 m². Die Nähe beider Werte stützt den Gesamtmaßstab. Einzelne Fenster und Wände können beim Runden um mehrere Zentimeter wandern.&nbsp;<a class="ref" href="#q3">[3]</a></p>
    <p class="links"><a href="https://github.com/open-brick-atlas/neutra-houses/blob/main/cytron.md">Maßprotokoll<span aria-hidden="true" class="arrow">↑</span></a><a href="massstab.html">Maße nachrechnen<span aria-hidden="true" class="arrow">↑</span></a></p>
   </article>
@@ -245,7 +245,7 @@
    <dl id="metrics"></dl>
    <p id="method"></p>
    <p>Die automatische Prüfung zählt Noppenkontakte im Raster. Klemmkräfte, Durchbiegung, die Lieferbarkeit der Farben und der Aufbau am Tisch bleiben offen. Die Teileliste dient der Entwurfsprüfung.</p>
-   <p class="links"><a href="cytron.ldr?v=6e7f8632db0a" download>LDraw ↓</a> <a href="cytron.csv?v=e8fd21132aa3" download>Gesamtliste ↓</a> <a id="modelFile" href="cytron.json?v=022683a40345" download>Modell &amp; Bericht ↓</a> <a href="https://github.com/open-brick-atlas/neutra-houses/actions">CI-Läufe<span aria-hidden="true" class="arrow">↑</span></a></p>
+   <p class="links"><a href="cytron.ldr?v=6e7f8632db0a" download>LDraw ↓</a> <a href="cytron.csv?v=e8fd21132aa3" download>Gesamtliste ↓</a> <a id="modelFile" href="cytron.json?v=65d65a81d73e" download>Modell &amp; Bericht ↓</a> <a href="https://github.com/open-brick-atlas/neutra-houses/actions">CI-Läufe<span aria-hidden="true" class="arrow">↑</span></a></p>
   </article>
  </div>
  </section>
@@ -281,7 +281,7 @@
 <script src="plaene.js?v=32db24e19c2c"></script>
 <script type="module">
 const params=new URLSearchParams(location.search);
-const load=()=>import('./viewer.js?v=47211a2308ac').catch(()=>{document.querySelector('#status').textContent=document.documentElement.lang==='en'?'Viewer unavailable.':'3D-Ansicht nicht verfügbar.'});
+const load=()=>import('./viewer.js?v=76e394c45a13').catch(()=>{document.querySelector('#status').textContent=document.documentElement.lang==='en'?'Viewer unavailable.':'3D-Ansicht nicht verfügbar.'});
 if(['test','ansicht','view'].some(k=>params.has(k))||!('IntersectionObserver' in window))load();
 else{
  const observer=new IntersectionObserver(entries=>{

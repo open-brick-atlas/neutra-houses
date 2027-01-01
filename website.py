@@ -17,7 +17,7 @@ VIEWS = {'regal':'shelf','kamin':'fireplace','wohnecke':'corner','schrank':'cabi
 # GitHub Pages may cache the model, drawings and viewer for different lengths
 # of time. Keep public paths stable and refresh only links to changed files.
 RESOURCE = re.compile(
-    r"""((?:src|href)="|import\('\./)([\w.-]+\.(?:css|js|json|pdf|svg|ldr|mpd|csv))"""
+    r"""((?:src|href)="|data-selftest="\./|import\('\./)([\w.-]+\.(?:css|js|json|pdf|svg|ldr|mpd|csv))"""
     r"""(?:\?v=[0-9a-f]+)?(?=["'])"""
 )
 

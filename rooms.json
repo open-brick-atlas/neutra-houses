@@ -1,0 +1,13 @@
+{
+  "bedroom": {"de": "Schlafen", "en": "Bedroom", "viewer": [5.5, 7],    "plan": [6.2, 2.65]},
+  "bath1":   {"de": "Bad 1",    "en": "Bath 1",  "viewer": [4, 17],     "plan": [2.85, 19.3]},
+  "bath2":   {"de": "Bad 2",    "en": "Bath 2",  "viewer": [4, 23.5],   "plan": [2.85, 25.65]},
+  "studio":  {"de": "Atelier",  "en": "Studio",  "viewer": [6, 32],     "plan": [6, 31.9]},
+  "living":  {"de": "Wohnen",   "en": "Living",  "viewer": [19, 26],    "plan": [19.25, 21.85]},
+  "dining":  {"de": "Essen",    "en": "Dining",  "viewer": [30.5, 21],  "plan": [31, 23.25]},
+  "kitchen": {"de": "Küche",    "en": "Kitchen", "viewer": [39.5, 26.4],"plan": [38.45, 25]},
+  "utility": {"de": "HWR",      "en": "Utility", "viewer": [35, 31.8],  "plan": [35, 31.8]},
+  "carport": {"de": "Carport",  "en": "Carport", "viewer": [36, 42],    "plan": [36, 42.4]},
+  "terrace": {"de": "Terrasse", "en": "Terrace", "viewer": [19, 15],    "plan": [19, 14.95]},
+  "bridge":  {"de": "Brücke",   "en": "Bridge",  "viewer": [17, 52],    "plan": [17, 52.25]}
+}

@@ -138,7 +138,17 @@ function inspect(part){
  }
  draw()
 }
-let pendingFrame
+// Keep controls and links current off screen, but defer the GPU work until
+// the viewer approaches the viewport. The drawings remain usable without it.
+let pendingFrame,nearby=!('IntersectionObserver' in window)
+if(!nearby){
+ const visibility=new IntersectionObserver(([entry])=>{
+  nearby=entry.isIntersecting
+  if(nearby)draw()
+  else cancelAnimationFrame(pendingFrame)
+ },{rootMargin:'400px 0px'})
+ visibility.observe(canvas)
+}
 function draw(){
  const ratio=Math.min(2,devicePixelRatio),W=Math.round(canvas.clientWidth*ratio),H=Math.round(canvas.clientHeight*ratio)
  if(!W||!H)return
@@ -184,7 +194,7 @@ function draw(){
   measure.lastElementChild.textContent=studsWide<5?studsWide*40+' cm':studsWide*.4+' m'
  }
  cancelAnimationFrame(pendingFrame)
- pendingFrame=requestAnimationFrame(()=>{
+ if(nearby)pendingFrame=requestAnimationFrame(()=>{
  if(gpu){
   const key=[mode,context,step.value,studs,roof,cut.value,deck,course.value,pads,inside,plants,up,selected].join('|')
   gpu(pieces,key,w,d,h,c,s,t,v,scale,W,H,studs)

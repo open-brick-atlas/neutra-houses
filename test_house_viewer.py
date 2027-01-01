@@ -171,9 +171,10 @@ class HouseViewer(unittest.TestCase):
                         b = pw.chromium.launch(executable_path=shell, args=args)
                         page = b.new_page()
                         page.goto(url, timeout=90000)
-                        root = page.locator('html[data-test]')
-                        self.assertEqual(root.get_attribute('data-test'), 'passed',
-                                         root.get_attribute('data-detail'))
+                        # The load handler sets both attributes synchronously. Read
+                        # them together without waiting for four frames to repaint.
+                        result = page.evaluate('({...document.documentElement.dataset})')
+                        self.assertEqual(result.get('test'), 'passed', result.get('detail'))
                         b.close()
             finally:
                 server.shutdown()

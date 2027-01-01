@@ -14,9 +14,11 @@ Die zweisprachigen Projektseiten zeigen die Gartenperspektive wahlweise als KI-I
 | Modell | Mit Sockel und Gelände | Teil/Farbe | Sockel | Noppenverbund vorher → jetzt |
 |---|---:|---:|---|---:|
 | Haus Kemper | 3.474 | 78 | 92 × 64 Noppen, 736 × 512 mm | 35 → 1 |
-| Lovell Health House | 5.692 | 83 | 104 × 40 Noppen, 832 × 320 mm | 38 → 1 |
+| Lovell Health House | 5.692 | 82 | 104 × 40 Noppen, 832 × 320 mm | 38 → 1 |
 
 „Vorher“ bezieht sich auf [b585a7a](https://github.com/open-brick-atlas/neutra-houses/commit/b585a7af28eec23eab2109ce2f4ebe2897e093e1). Ein Verbund umfasst alle Teile, die direkt oder indirekt durch vertikal übereinanderliegende Noppen verbunden sind. Beide Häuser bleiben auch nach dem digitalen Ausblenden der Dachteile zusammenhängend. Die Dachfunktion ist eine Sichtbarkeitswahl. Die Platten können im realen Modell über viele Noppen fest mit den Wänden verbunden sein.
+
+Im [dreilagigen Sockel](plinth.md) bleiben die Außenkanten sandgrün. Die 118 vollständig verdeckten 8 × 8-Platten der Mittellage verwenden Dark Bluish Gray. Die Zahl der Teile und ihre Lage bleiben gleich. Die Gesamtstücklisten für [Kemper](../kemper/kemper.csv) und [Lovell](../lovell/lovell.csv) berücksichtigen den Wechsel.
 
 ## Gelände und Gartenperspektiven
 
@@ -69,7 +71,7 @@ python3 -m studies.measure
 python3 -m studies.garden
 python3 -m studies.print_folio
 python3 -m studies.projects
-python3 -m unittest -v test_studies test_garden test_kemper_site test_lovell_site test_study_validation test_study_sheets test_projects test_study_exports test_detail_sheet test_kemper_interior test_lovell_interior test_house_viewer
+python3 -m unittest -v test_studies test_plinth test_catalog_evidence test_geolinks test_kemper_samples test_garden test_kemper_site test_lovell_site test_study_validation test_study_sheets test_projects test_study_exports test_detail_sheet test_kemper_interior test_lovell_interior test_house_viewer
 ```
 
 Die Modellgeneratoren und die Prüfung der gespeicherten Dateien verwenden die Standardbibliothek von Python 3. Die Projektionen benötigen Playwright und Chromium mit WebGL 2. Für neue PDFs benötigt studies.print_folio zusätzlich pypdf, Playwright und Chromium. Die PDF-Quelldaten sind über einen Fingerabdruck prüfbar. Nach Änderungen an den PDFs, an den Modellen oder am Viewer die Projektseiten mit studies.projects neu erzeugen. Der Browsertest der Einzelprojekte läuft in Chrome oder Chromium mit WebGL 2 und prüft auch den Canvas-Modus. Die optionale Prüfung des Vergleichsviewers benötigt Playwright und Chromium. Bei Bedarf verweist `CHROME_HEADLESS_SHELL` auf die lokale Browserdatei.
@@ -80,9 +82,11 @@ python3 -m studies.preview /tmp/neutra-preview
 
 Der Viewer exportiert LDraw und CSV immer vollständig. Negative LDraw-Y-Werte bezeichnen Höhen. STEP gruppiert nach Unterkante. Die Browserprüfung liest alle Platzierungen, Drehungen und Mengen wieder ein und vergleicht sie mit dem Python-Export. Die Baufolge ist ungetestet. In der 3D-Ansicht wird Glas zur besseren Lesbarkeit blau getönt. Die Noppenoption setzt WebGL 2 voraus.
 
-Die Farbauswahl ist auf einen [festen Nachweisstand aus der Cytron-Prüfung](https://github.com/open-brick-atlas/neutra-houses/blob/36be3710c33550773123dc4297dbe334459c279e/catalog/evidence.csv) begrenzt. [catalog.csv](catalog.csv) ist ein Auszug der dabei in beiden Katalogen belegten Kombinationen einschließlich Alternativen. Jeder verwendete Eintrag braucht eine positive Rebrickable-Setanzahl, Beispielset, Katalogkennungen und einen positiven BrickLink-Farbnachweis. Diese Auswertung verwendet vorhandene Nachweise. Es gab keine neue Abfrage von Händlerangeboten. Die reale Verfügbarkeit der Mengen, Klemmkraft, Durchbiegung und Montierbarkeit sind offen. Keine Bestellfreigabe.
+Die Farbauswahl ist auf einen [festen Nachweisstand der Cytron-Prüfung](../catalog/evidence.csv) begrenzt. [catalog.csv](catalog.csv) ist ein Auszug der dabei in beiden Katalogen belegten Kombinationen einschließlich Alternativen. Jeder verwendete Eintrag braucht eine positive Rebrickable-Setanzahl, Beispielset, Katalogkennungen und einen positiven BrickLink-Farbnachweis. Diese Auswertung verwendet vorhandene Nachweise. Es gab keine neue Abfrage von Händlerangeboten. Die reale Verfügbarkeit der Mengen, Klemmkraft, Durchbiegung und Montierbarkeit sind offen. Keine Bestellfreigabe.
 
+
+[Herkunft und Prüfsummen](../catalog/sources.md) dokumentieren den übernommenen Katalogstand mit 217 Einträgen und das Manifest für sechs Rebrickable-Tabellen. Der Offline-Test gleicht alle 97 Zeilen des Auszugs mit dem gesicherten Stand ab.
 
 ### Prüfung der Archivlinks
 
-Der [separate Workflow](../.github/workflows/archives.yml) ruft dienstags um 06:23 UTC und bei manuellem Start die verlinkten Bilddateien der UCLA, die Zeichnungen der Neutra-Gesellschaft, die HABS-Dateien und zwei Bestandsseiten ab. Lokal läuft derselbe Test mit `python3 -m studies.check_archives`. Status und Dateisignaturen beziehungsweise charakteristische Textstellen werden geprüft. Die regulären Modelltests laufen offline. Die Katalogseiten der UCLA, OAC, Calisphere und der Katalog der Library of Congress benötigen eine manuelle Prüfung. Ein erfolgreicher Dateiaufruf belegt keine inhaltliche Zuordnung.
+Der [separate Workflow](../.github/workflows/archives.yml) ruft dienstags um 06:23 UTC und bei manuellem Start die verlinkten Bilddateien der UCLA, die Zeichnungen der Neutra-Gesellschaft, die HABS-Dateien und zwei Bestandsseiten ab. Aus den beiden Geländenotizen kommen zwölf Geodatenquellen hinzu. Bei GeoTIFF, ZIP, LAZ und dem Lizenz-PDF genügen die ersten 4.096 Bytes zur Prüfung der Dateisignatur. Der Test liest die USGS-Metadaten als XML und den Punktwolkenindex als JSON. OpenStreetMap-Links werden nur zur manuellen Kontrolle ausgegeben. Lokal läuft derselbe Test mit `python3 -m studies.check_archives`. Status und Dateisignaturen beziehungsweise charakteristische Textstellen werden geprüft. Die regulären Modelltests laufen offline. Die Katalogseiten der UCLA, OAC, Calisphere und der Katalog der Library of Congress benötigen eine manuelle Prüfung. Ein erfolgreicher Dateiaufruf belegt keine inhaltliche Zuordnung.

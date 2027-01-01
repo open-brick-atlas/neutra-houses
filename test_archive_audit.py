@@ -7,7 +7,7 @@ from studies import build, check_archives, measure
 class ArchiveAudit(TestCase):
     def test_selected_dimensions(self):
         for name, count in (('kemper',7), ('lovell',5)):
-            parts = getattr(build,name)()
+            parts = getattr(build,name)(terrain=False)
             rows = list(measure.comparison(parts,name))
             self.assertEqual(len(rows),count)
             for i, (label,target,before,after) in enumerate(rows):

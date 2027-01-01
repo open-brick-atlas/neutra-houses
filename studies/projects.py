@@ -7,7 +7,7 @@ import hashlib
 import json
 from html import escape
 from pathlib import Path
-from . import build, sheets, detail_sheet, exports, validation, measure
+from . import build, sheets, detail_sheet, exports, validation, measure, terrain_sheet
 
 ROOT=Path(__file__).resolve().parents[1]
 WEB='https://open-brick-atlas.github.io/neutra-houses/'
@@ -70,7 +70,7 @@ DATA={
             ('Ann-Kathrin Speicher · TU Darmstadt, 2018','https://www.ebk.architektur.tu-darmstadt.de/lehre_ebk/auszeichnungen_ebk/stillger_preis_ebk/index.de.jsp','Vergleich der Grundrissvarianten','Comparison of design variants'),
             ('Frank Peterschroeder · Schüco Profile 26','https://www.schueco.com/resource/blob/2506468/5a1770aefc833c8b3b505d4455877471/Profile_26.pdf?domain=il#page=26','Hof und Innenräume nach der Restaurierung, S. 26–29','Court and rooms after restoration, pp. 26–29')]),
     'lovell':dict(
-        title='Lovell Health House',number='03',year='1927–29',height=845,
+        title='Lovell Health House',number='03',year='1927–29',height=846,
         city=('Los Angeles, Kalifornien','Los Angeles, California'),
         label=('Kalifornische Wohnhäuser','California houses'),
         alt=('Lovell Health House am Hang mit auskragender Schlafebene, zweigeschossiger Treppenverglasung und Schwimmbecken.',
@@ -117,7 +117,7 @@ def version(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
 
-def edition(name,parts,details,files,en):
+def edition(name,parts,details,files,en,terrain):
     d=DATA[name]
     def t(de,english):
         return english if en else de
@@ -156,6 +156,8 @@ def edition(name,parts,details,files,en):
     pdf+='?v='+version(ROOT/name/pdf)
     planames=[text.split('|')[en] for text in sheets.TITLES[name]+sheets.VIEWS]+[det['title'][en] for det in details]
     codes=['A–0'+str(i+1) for i in range(6)]+['I–0'+str(i+1) for i in range(3)]
+    planames.append(t('Geländerelief','Site relief'))
+    codes.append('G–01')
     def plate(i):
         return local(codes[i].lower().replace('–','')+('-en' if en else '')+'.svg')
     current=' aria-current="true"'
@@ -224,12 +226,14 @@ def edition(name,parts,details,files,en):
     def metres(value,signed=False):
         result=(f'{value:+.2f}' if signed and abs(value)>=.005 else f'{value:.2f}').replace('-','−')
         return result if en else result.replace('.',',')
+    land={id(p) for p in terrain}
+    structure=[p for p in parts if id(p) not in land]
     rows=''.join(f'<tr><th scope="row">{t(*labels)}</th><td>{metres(ref)}</td>'
                  f'<td>{metres(old)}</td><td>{metres(now)}</td><td>{metres(now-ref,True)}</td></tr>'
-                 for labels,ref,old,now in measure.comparison(parts,name))
+                 for labels,ref,old,now in measure.comparison(structure,name))
     if name=='kemper':
-        basis=t('Die ersten beiden Zeilen zeigen Breiten, abgelesen am 10-m-Balken der Grundrisse. Die übrigen Werte sind Höhen aus den Schnitten. Der flache Sockel vereinfacht den Geländesprung. Für die spätere Schwimmhalle fehlen gesicherte Maße.',
-                'The first two widths use the 10 m scale bar on the plans. Heights come from the sections. The flat base simplifies the change in ground level. Dimensions of the later pool hall remain uncertain.')
+        basis=t('Die ersten beiden Zeilen zeigen Breiten, abgelesen am 10-m-Balken der Grundrisse. Die übrigen Werte sind Höhen aus den Schnitten. Unter dem Wohnpavillon bleibt der Geländesprung vereinfacht. Für die spätere Schwimmhalle fehlen gesicherte Maße.',
+                'The first two widths use the 10 m scale bar on the plans. Heights come from the sections. The change in level beneath the pavilion is simplified. Dimensions of the later pool hall remain uncertain.')
         result=t('Der Boden des oberen Querflügels liegt jetzt drei Platten tiefer. Die Gartenansicht von 1967 zeigt den auskragenden Fenstersturz, die Aufnahme von Südwesten die Pergola. Im Wohnraum sitzt die Feuerstelle unter einer hellen Haube.',
                  'The upper floor of the cross wing now sits three plates lower. The 1967 garden photograph shows the projecting lintel, the southwest view the pergola. A pale hood hangs above the living room hearth.')
     else:
@@ -258,7 +262,7 @@ def edition(name,parts,details,files,en):
     facts=''.join(fact(k,v) for k,v in [
         (t('Architekt','Architect'),'Richard J. Neutra'),(t('Ort','Location'),city),
         (t('Projektzeitraum','Project period'),year),(t('Maßstab','Scale'),'1 : 50'),
-        (t('Sockel','Base'),f'{w*8} × {depth*8} mm'),(t('Teile mit Sockel','Pieces with base'),total),
+        (t('Sockel','Base'),f'{w*8} × {depth*8} mm'),(t('Mit Sockel und Gelände','With base and terrain'),total),
         (t('Teile-Farb-Kombinationen','Part and colour pairs'),pairs)])
     roof=[p for p in parts if p[8]]
     roof_groups=validation.analyze(roof)['components']
@@ -271,10 +275,35 @@ def edition(name,parts,details,files,en):
         (t('Überlappungen','Overlaps'),audit['overlaps']),
         (t('Teile ohne direkte Auflage','Pieces without direct support'),audit['unsupported'])])
     titleline=f'{title}, {year} · Richard J. Neutra'
-    desc=t(f'{title} in {city}. Gartenperspektive, neun Planblätter und ein interaktives Modell mit drei Einbauten im Maßstab 1:50.',
-           f'{title} in {city}. Garden perspective, nine drawings and an interactive 1:50 model with three fitted interiors.')
+    desc=t(f'{title} in {city}. Gartenperspektive, zehn Planblätter und ein interaktives Modell mit drei Einbauten im Maßstab 1:50.',
+           f'{title} in {city}. Garden perspective, ten drawings and an interactive 1:50 model with three fitted interiors.')
     deactive=' aria-current="page"' if not en else ''
     enactive=' aria-current="page"' if en else ''
+    projection='modell.webp?v='+version(ROOT/name/'modell.webp')
+    if name=='kemper':
+        map_view='16/51.236/7.177'
+        site_title=t('Vom Nordhang auf die Wiese','From the northern bank to the meadow')
+        site_text=t('Die Zufahrt fällt um zwei Platten zum Hof ab. Westlich davon liegt die Böschung am Nordrand bis zu 2,72 m über dem Hof. Vor dem Wohnraum geht die Terrasse in die flache Wiese über.',
+                    'The drive drops two plates to the court. To its west, the bank along the north edge rises up to 2.72 m above the court. The living room terrace opens onto a gently sloping meadow.')
+        evidence=t('Das Geländemodell DGM1 von Geobasis NRW liefert Höhen im Meterraster. Die Daten von 2020 zeigen den späteren Garten. Am Haus sind die Anschlüsse vereinfacht, auf der Wiese die Höhenunterschiede verkleinert. Der Modellnorden liegt rund 36° östlich von Gitternord.',
+                   'The 2020 Geobasis NRW DGM1 grid gives ground elevations at one-metre intervals. It records the later garden. The model simplifies the edges around the house and reduces the changes in height on the lawn. Model north is about 36° east of grid north.')
+    else:
+        map_view='17/34.1182/-118.2878'
+        site_title=t('Vom Beckenweg zum Dundee Drive','From the pool walk to Dundee Drive')
+        site_text=t('Vom südlichen Beckenweg steigt das Gelände über den Patio bis zur Straße um 52 Platten an. Das sind 8,32 m im Maßstab des Hauses. Die Bauaufnahme von 1969 ergibt 8,38 m.',
+                    'The ground rises 52 plates from the south pool walk past the patio to the road. This represents 8.32 m at full scale. The 1969 survey gives 8.38 m.')
+        evidence=t('In zwei USGS-Laserscans fehlen am Südhang direkt vor dem Haus Bodenmesspunkte. Die Stufen folgen dort der historischen Ansicht. Der Sockel endet auf Höhe des Beckenwegs. Der Modellnorden liegt rund 25° östlich von Gitternord.',
+                   'Two USGS lidar surveys lack ground returns in the strip just south of the house. The steps there follow the historic elevation drawing. The base cuts off the hillside at pool walk level. Model north is about 25° east of grid north.')
+    site_html=f'''<section class="section" id="gelaende" data-count="{len(terrain)}">
+ <div class="label">02 D &nbsp; / &nbsp; {t('Gelände','Terrain')}</div>
+ <h2>{site_title}</h2>
+ <div class="comparison"><figure><a class="interiorSheet" href="{plate(9)}"><img loading="lazy" src="{plate(9)}" width="1200" height="800" alt="{t('Höhenstufen, Dachumriss und Höhenprofil','Terrain bands, roof outline and height profile')}"></a>
+ <figcaption><span>G–01 · {planames[9]}</span><a href="{plate(9)}" download>SVG ↓</a></figcaption></figure>
+ <div><p>{site_text}</p><p>{evidence}</p>
+ <a class="download" href="?lang={lang}&amp;view=terrain#modell" id="showTerrain">{t('Gelände mit Sockel in 3D','Terrain and base in 3D')} ↓</a>
+ <p class="fine">{num(len(terrain))} {t('Geländeteile im Gesamtmodell, ohne Sockel','terrain pieces in the full model, excluding the base')}</p>
+ <div class="links">{download('terrain.ldr','LDraw')}{download('terrain.csv',t('Stückliste','Parts list'))}<a href="{GIT}/blob/main/studies/{name}-site.md">{t('Höhendaten und Methode','Heights and method (German)')} ↗</a></div>
+ <p class="fine"><a href="https://www.openstreetmap.org/#map={map_view}">{t('Umgebung auf OpenStreetMap','Surroundings on OpenStreetMap')} ↗</a> · <a href="https://www.openstreetmap.org/copyright">{t('© OpenStreetMap-Mitwirkende','© OpenStreetMap contributors')}</a></p></div></div></section>'''
     picture='garten.webp?v='+version(ROOT/name/'garten.webp')
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -303,8 +332,9 @@ def edition(name,parts,details,files,en):
  <div class="intro"><div><div class="label">{t(*d['label'])} &nbsp; / &nbsp; {t('Studie','Study')} {d['number']}</div>
  <h1>{title}</h1></div><div class="byline"><b>Richard J. Neutra</b><span>{city}</span></div><span class="year">{year}</span></div>
  <figure class="garden"><img fetchpriority="high" src="{picture}" width="1860" height="{d['height']}" alt="{t(*d['alt'])}">
- <figcaption><span><b>{t('Abb.','Fig.')} 01</b>{t(*d['caption'])} · {t('KI-Illustration des früheren Modellstands','AI illustration of the earlier model')}</span>
- <div><a href="#plaene">{t('Planmappe','Plan set')} ↓</a><a href="#modell">{t('Modell','Model')} 1 : 50 ↓</a></div></figcaption></figure>
+ <figcaption><span><b>{t('Abb.','Fig.')} 01</b>{t(*d['caption'])}</span>
+ <div class="gardenChoice"><a href="{picture}" id="gardenArt" aria-current="true" data-alt="{a(t(*d['alt']))}">{t('KI-Illustration','AI illustration')}</a><a href="{projection}" id="gardenModel" data-alt="{title} · {t('Modell mit Gelände aus der Gartenperspektive','Garden view of the model with terrain')}">{t('Modellansicht','Model view')}</a></div>
+ <div><a href="#gelaende">{t('Gelände','Terrain')} ↓</a><a href="#modell">{t('Modell','Model')} 1 : 50 ↓</a></div></figcaption></figure>
  <section class="pair section" id="haus"><div><div class="label">01 &nbsp; / &nbsp; {t('Das Haus','The house')}</div>
  <h2>{t(*d['headline'])}</h2><p>{t(*d['intro'][0])} <a class="ref" href="#quellen">[1]</a></p>
  <p>{t(*d['intro'][1])} <a class="ref" href="#quellen">{'[2]' if name=='lovell' else '[3]'}</a></p></div>
@@ -312,7 +342,7 @@ def edition(name,parts,details,files,en):
  <section id="plaene" class="section">
  <div class="label">02 &nbsp; / &nbsp; {t('Zeichnungen','Drawings')}</div><h2>{t('Planmappe','Plan set')}</h2>
  <div class="folio"><div class="register">
- <p>{t('Sechs Zeichnungen zum Haus und drei zu den Einbauten. Die Maßlinien schließen den Modellsockel ein.','Six drawings of the house and three of the fittings. Overall dimensions include the plinth.')}</p>
+ <p>{t('Sechs Zeichnungen zum Haus, drei zu den Einbauten und ein Geländeplan. Die Maßlinien schließen den Modellsockel ein.','Six drawings of the house, three of the fittings and one terrain plan. Overall dimensions include the plinth.')}</p>
  <nav id="sheets" aria-label="{t('Planblatt auswählen','Select a sheet')}">{choices}</nav>
  <a class="download" href="{pdf}" download>{t('Planmappe','Plan set')} · PDF A3<span>↓</span></a></div>
  <figure class="preview"><a id="openSheet" href="{plate(0)}"><img id="sheet" width="1200" height="800" src="{plate(0)}" alt="{planames[0]}"></a>
@@ -326,6 +356,7 @@ def edition(name,parts,details,files,en):
  <div><p>{t(*d['readings'])}</p><p>{t(*d['notes'])}</p>
  <a href="{GIT}/blob/main/studies/README.md">{t('Maßvergleich und Quellen','Measurements and sources')} ↗</a></div></div></section>
  {comparison_html}
+ {site_html}
  <div id="einbauten"></div>{interiors}
  <section id="modell" class="section">
  <div class="label">03 &nbsp; / &nbsp; {t('Architekturstudie aus LEGO® Steinen','Architectural study in LEGO® bricks')}</div>
@@ -335,13 +366,13 @@ def edition(name,parts,details,files,en):
   <div class="tool views">{views}</div>
   <canvas tabindex="0" aria-label="{t('Drehen durch Ziehen oder Pfeiltasten. Stein per Klick auswählen.','Drag or use arrows to rotate. Click to inspect a piece.')}"></canvas>
   <div class="tool zoom"><button id="plus" aria-label="{t('Vergrößern','Zoom in')}">+</button><button id="minus" aria-label="{t('Verkleinern','Zoom out')}">−</button><button id="home" aria-label="{t('Zurücksetzen','Reset')}">↺</button><button id="expand" aria-label="{t('Großansicht','Expand')}">⤢</button></div>
-  <div class="compass"><svg width="33" height="33" viewBox="-20 -20 40 40"><circle r="19" fill="#faf9f2cc" stroke="#69847c"/><g id="north"><path d="M0 -16L5 0L-5 0Z" fill="#b44321"/><path d="M0 16L5 0H-5Z" fill="#193f39"/></g></svg><span>{t('Nord','North')}</span></div>
+  <div class="compass"><svg width="33" height="33" viewBox="-20 -20 40 40"><circle r="19" fill="#faf9f2cc" stroke="#69847c"/><g id="north"><path d="M0 -16L5 0L-5 0Z" fill="#b44321"/><path d="M0 16L5 0H-5Z" fill="#193f39"/></g></svg><span>{t('Modell-N','Model N')}</span></div>
   <div id="measure"><span></span><b></b></div>
   <div id="detail" aria-live="polite" hidden><button id="dismiss" aria-label="{t('Schließen','Close')}">×</button><strong></strong><span></span></div>
   <div class="workbar">
-   <div class="controls" id="houseTools"><button id="roof">{t('Dach','Roof')}</button><button id="studs">{t('Noppen','Studs')}</button><button id="inside">{t('Einbauten','Built-ins')}</button><button id="plants">{t('Grünflächen','Planting')}</button><button id="rooms">{t('Räume','Rooms')}</button>
+   <div class="controls" id="houseTools"><button id="roof">{t('Dach','Roof')}</button><button id="studs">{t('Noppen','Studs')}</button><button id="inside">{t('Einbauten','Built-ins')}</button><button id="terrain">{t('Gelände','Terrain')}</button><button id="plants">{t('Grünflächen','Lawn')}</button><button id="rooms">{t('Räume','Rooms')}</button>
    <label>{t('Höhe','Height')} <input type="range" id="cut" min="1"></label></div>
-   <div class="controls" id="floorTools">{''.join(control(k,t(de,eng)) for k,de,eng,_ in d['floors'])}</div>
+   <div class="controls" id="floorTools">{''.join(control(k,t(de,eng)) for k,de,eng,_ in d['floors'])}{control('terrain',t('Nur Gelände','Terrain only'))}</div>
    <div class="controls" id="buildSteps" hidden><button id="context">{t('Im Haus','In place')}</button>
    <button id="prev" aria-label="{t('Zurück','Previous')}">−</button><input id="step" min="1" type="range" aria-label="{t('Bauschritt','Step')}"><button id="next" aria-label="{t('Weiter','Next')}">+</button><output id="stepTitle"></output></div>
    <div class="controls" id="roofs" hidden><button id="deck">{t('Dach allein','Roof only')}</button><button id="pads">{t('Auflager','Supports')}</button><label id="layers" hidden>{t('Dachlage','Course')} <input type="range" min="1" id="course"></label><label id="distance">{t('Hub','Lift')} <input id="lift" type="range" min="0" max="24" value="12"></label></div>
@@ -360,7 +391,7 @@ def edition(name,parts,details,files,en):
  <p>{t(f'Die drei Einbauten setzen sich aus {fittings} Teilen in {steps} Schritten zusammen. Sie sind in den {total} Teilen des Hauses bereits enthalten. „Im Haus“ zeigt die Lage des gewählten Einbaus farbig im Grundriss.',f'The three fittings use {fittings} pieces in {steps} steps. All of them are included in the {total} pieces of the house. “In place” highlights the selected fitting on the plan.')}</p>
  <p>{t('Die nummerierten Schritte gelten für die einzelnen Einbauten. Beim Gesamtmodell gruppiert LDraw nach Unterkante. Die Tragfähigkeit der Auskragungen und die Montagefolge des Hauses sind offen.','The numbered steps apply to individual fittings. LDraw groups the complete house by base height. The strength of cantilevers and assembly order of the house remain unverified.')}</p></article>
  <article><h2>{t('Dateien zum Modell','Model files')}</h2>
- <p>{t('LDraw enthält alle Teile in ihrer Position. Die MPD-Datei gliedert Haus, Dach und Einbauten. Die Stückliste zählt jedes Teil einmal.','LDraw contains every piece in its position. The MPD separates the house, roof and fittings. The inventory counts each piece once.')}</p>
+ <p>{t('LDraw enthält alle Teile in ihrer Position. Die MPD-Datei gliedert Haus, Dach, Gelände und Einbauten. Die Stückliste zählt jedes Teil einmal.','LDraw contains every piece in its position. The MPD separates the house, roof, terrain and fittings. The inventory counts each piece once.')}</p>
  <div class="links">{download(name+'.ldr','LDraw')}{download(name+'.mpd','MPD')}{download(name+'.csv',t('Stückliste','Inventory'))}{download('model.json','JSON')}</div></article></div></section>
  <section class="section" id="quellen"><div class="label">04 &nbsp; / &nbsp; {t('Nachweise','References')}</div>
  <h2>{t('Quellen und Bildnachweis','Sources and credits')}</h2><div class="pair"><ol class="sources">{examples}
@@ -368,9 +399,9 @@ def edition(name,parts,details,files,en):
  <p>{link(UCLA,t('Bestand 1179 und Zugang','Collection 1179 and access'))} · {link(GIT+'/blob/main/studies/archive.md',t('Findbuch und Signaturen','Finding aid and references'))}</p>
  {images}</li></ol>
  <article class="credit"><h3>{t('Was die Zeichnungen zeigen','Reading the drawings')}</h3>
- <p>{t('Die Gartenperspektive illustriert den früheren Modellstand mit KI. Vegetation, Licht, Verglasung und Ausstattung sind zeichnerische Ergänzungen. Die Pläne zeigen die tatsächlichen Positionen der Steine.','The AI garden illustration shows an earlier version of the model. Planting, light, glazing and furnishing are illustrative. The drawings use the actual brick positions.')}</p>
+ <p>{t('Die KI-Illustration folgt der Gartenansicht des Modells. Vegetation, Materialien, Licht und bauliche Einzelheiten sind frei interpretiert. Für die Lage der Steine sind die direkt aus den Modelldaten erzeugte Ansicht und die Planblätter maßgeblich.','The AI illustration follows the garden view of the model. Planting, materials, lighting and architectural details are interpretations. The model view and drawings use the actual brick positions.')}</p>
  <p>{t('Die überarbeiteten Modellpläne nutzen die hier verlinkten Archivquellen. Die Bilddateien bleiben bei den Sammlungen.','The revised model drawings reflect the archive comparisons. Images remain with the collections.')}</p>
- <div class="links"><a href="{picture}" download>{t('Gartenperspektive','Garden view')} ↓</a><a href="{GIT}/tree/main/studies">{t('Zeichnungscode','Drawing code')} ↗</a></div></article></div></section>
+ <div class="links"><a href="{picture}" download>{t('Gartenperspektive','Garden view')} ↓</a><a href="{projection}" download>{t('Modellansicht','Model view')} ↓</a><a href="{GIT}/tree/main/studies">{t('Zeichnungscode','Drawing code')} ↗</a></div></article></div></section>
  <p class="fine notice">{t('LEGO® ist eine Marke der LEGO Gruppe. Diese unabhängige Studie wurde von der LEGO Gruppe weder unterstützt noch autorisiert.','LEGO® is a trademark of the LEGO Group, which does not sponsor or endorse this independent study.')}</p>
 </main><footer><span>Open Brick Atlas · 2027</span><a href="#anfang">{t('Nach oben','Top')} ↑</a></footer>
 <script defer src="{asset('studies/renderer.js')}"></script>
@@ -382,22 +413,24 @@ def edition(name,parts,details,files,en):
 
 def generate(name):
     details=[]
+    terrain=[]
     study_seat=[]
-    parts=build.lovell(details,study_seat) if name=='lovell' else build.kemper(details)
-    files=exports.outputs(name,parts,details)
-    data=dict(name=name,parts=parts,details=details,studySeat=study_seat,levels=DATA[name]['floors'],
+    parts=build.lovell(details,study_seat,terrain=terrain) if name=='lovell' else build.kemper(details,terrain=terrain)
+    files=exports.outputs(name,parts,details,terrain=terrain)
+    data=dict(name=name,parts=parts,terrain=build.terrain_indices(parts,terrain),details=details,studySeat=study_seat,levels=DATA[name]['floors'],
               rooms=[sheets.MARKS[name][i] for i in range(len(DATA[name]['floors']))])
     files['model.json']=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()
     files['model.js']=b'const atlasModel='+files['model.json']+b';\n'
     for en in (False,True):
         ext='-en.svg' if en else '.svg'
+        files['g01'+ext]=terrain_sheet.draw(name,parts,terrain,en).encode()
         for i in range(6):
             files[f'a0{i+1}'+ext]=sheets.draw(parts,name,i,en).encode()
         if name=='kemper':
             files['north'+ext]=sheets.draw(parts,name,3,en,north=True).encode()
         for i,det in enumerate(details,1):
             files[f'i0{i}'+ext]=detail_sheet.draw(det,name,i,en).encode()
-        files['en.html' if en else 'index.html']=edition(name,parts,details,files,en).encode()
+        files['en.html' if en else 'index.html']=edition(name,parts,details,files,en,terrain).encode()
     return files
 
 

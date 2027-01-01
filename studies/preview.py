@@ -22,7 +22,11 @@ def check(dest):
         for name in ('kemper','lovell'):
             page.click('#a' if name=='kemper' else '#b')
             page.wait_for_function('document.querySelector("h1").textContent.includes("'+name.title()+'")')
-            parts=getattr(build,name)()
+            terrain=[]
+            parts=getattr(build,name)(terrain=terrain)
+            page.click('#terrain')
+            assert str(len(parts)-len(terrain)) in page.inner_text('output')
+            page.click('#terrain')
             assert str(len(parts)) in page.inner_text('output')
             page.locator("canvas").screenshot(path=dest/f"{name}-studs.png")
             page.click("#stud")

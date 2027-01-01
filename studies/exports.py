@@ -1,5 +1,4 @@
 """LDraw downloads in world coordinates, shared by both house pages."""
-from collections import Counter
 import re
 
 if __package__:
@@ -37,31 +36,46 @@ def _mpd(name, models):
     return ''.join(rows)
 
 
-def outputs(name, parts, details):
-    """Map filenames to UTF-8 bytes. No external files are needed by the MPD."""
+def outputs(name, parts, details, terrain=()):
+    """Keep the site in the overall inventory and split it out once in the MPD."""
     details = list(details)
     parts = list(parts)
+    terrain = list(terrain)
     ids = [name, name+'-main', name+'-shell', name+'-roof'] + [d['id'] for d in details]
+    if terrain:
+        ids.append('terrain')
     if len(set(ids)) != len(ids) or not all(re.fullmatch('[a-z0-9_-]+', key) for key in ids):
         raise ValueError('Unsafe or duplicate export name')
     files = {name+'.ldr': validation.ldraw(parts, name),
              name+'.csv': validation.inventory(parts)}
-    interior = []
-    remaining = Counter(tuple(row) for row in parts if not row[8])
+    # The roof flag is not part of a physical placement in LDraw.
+    if len({tuple(p[:8]) for p in parts}) != len(parts):
+        raise ValueError('Duplicate placement in the complete model')
+    remaining = {tuple(p) for p in parts if not p[8]}
+
+    def claim(slug, rows):
+        for p in rows:
+            key = tuple(p)
+            if key not in remaining:
+                raise ValueError(f'{slug} contains a missing or duplicated part')
+            remaining.remove(key)
+
+    modules = []
+    if terrain:
+        claim('terrain', terrain)
+        files['terrain.ldr'] = validation.ldraw(terrain, 'terrain')
+        files['terrain.csv'] = validation.inventory(terrain)
+        modules.append(('terrain.ldr', files['terrain.ldr']))
     for detail in details:
         slug = detail['id']
         rows = [p for step in detail['steps'] for p in step]
-        for p in rows:
-            key = tuple(p)
-            if remaining[key] != 1:
-                raise ValueError(f'{slug} contains a missing or duplicated part')
-            remaining[key] -= 1
+        claim(slug, rows)
         files[slug+'.ldr'] = _detail(slug, detail['steps'])
         files[slug+'.csv'] = validation.inventory(rows)
-        interior.append((slug+'.ldr', files[slug+'.ldr']))
-    shell = [p for p in parts if not p[8] and remaining[tuple(p)]]
+        modules.append((slug+'.ldr', files[slug+'.ldr']))
+    shell = [p for p in parts if tuple(p) in remaining]
     roof = [p for p in parts if p[8]]
     models = [(name+'-shell.ldr', validation.ldraw(shell, name+'-shell')),
-              *interior, (name+'-roof.ldr', validation.ldraw(roof, name+'-roof'))]
+              *modules, (name+'-roof.ldr', validation.ldraw(roof, name+'-roof'))]
     files[name+'.mpd'] = _mpd(name, models)
     return {path: text.encode('utf8') for path, text in files.items()}

@@ -1,0 +1,11 @@
+{
+  "model": "e90f285ba7dc75c8592e7c02fbbf0c64110b510269533165f401760ba6fac656",
+  "renderer": "55b2fe13c86a059d71c8127d2f1fc6c6fd3273356bdca2c73641696fe46c822a",
+  "settings": "1189c9043c31924fbf328a3816e41f509e7c5caceaefc56989a9ca4f1a9feb0b",
+  "camera": [
+    0.42,
+    0.225
+  ],
+  "projection": "a97dc71638fbc020dfcd173cf367ead849477ebb503bcce03d5aeb114d2dd046",
+  "illustration": "7f5cfeb73412434ae4b97325bf1dac93ccd4146085a8c9b5c21957bce507c35d"
+}

@@ -8,7 +8,7 @@ class LovellReview(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.study = []
-        cls.parts = build.lovell(study_seat=cls.study)
+        cls.parts = build.lovell(study_seat=cls.study,terrain=False)
         cls.cells = {(i-16, j-4, k-3): c
                      for x, y, z, w, d, h, c, *_ in cls.parts
                      for i in range(x, x+w) for j in range(y, y+d) for k in range(z, z+h)}

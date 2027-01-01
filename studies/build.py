@@ -125,11 +125,19 @@ class House:
             if n:
                 run(i+1,n,z+sill,glass,GLASS)
 
-    def finish(self):
+    def finish(self,site,terrain):
+        # Add site courses last so the tiling of the building is independent
+        # of its surroundings. Preserve identity for separating the exports.
+        if terrain is False:
+            return sorted(self.parts,key=lambda p:p[2])
+        first=len(self.parts)
+        site.add(self)
+        if terrain is not None:
+            terrain.extend(self.parts[first:])
         return sorted(self.parts,key=lambda p:p[2])
 
 
-def lovell(details=None, study_seat=None):
+def lovell(details=None, study_seat=None, terrain=None):
     """UCLA 2, 4, 9 and HABS CA-1936, sheets 3–8. See lovell-review.md."""
     model = House()
     model.foundation(104,40)
@@ -178,11 +186,8 @@ def lovell(details=None, study_seat=None):
     b(83,21,0,1,10,22,STONE)
     for i in (56,68,76):
         b(i,22,0,1,9,22,STONE)
-    # Stepped display terrain masks the supports under the south patio.
+    # The patio retaining wall belongs to the building.
     for x in range(48,84,6):
-        height=min(22,4+(x-48)//6*5)
-        b(x,32,0,6,2,height,STONE)
-        b(x,32,height,6,2,1,GREEN)
         b(x,31,0,6,1,22,STONE)
     b(82,20,24,2,4,18,STONE)
     b(82,24,24,1,4,9,STONE)
@@ -336,23 +341,24 @@ def lovell(details=None, study_seat=None):
     b(10,22,70,6,1,1,WHITE,True)
     if __package__:
         from .lovell_interior import furnish
+        from . import lovell_site
     else:
         from lovell_interior import furnish
+        import lovell_site
     assemblies = furnish(model)
     if details is not None:
         details.extend(assemblies)
-    return model.finish()
+    return model.finish(lovell_site,terrain)
 
 
-def kemper(details=None):
+def kemper(details=None, terrain=None):
     """Study after the Neutra-Gesellschaft variant and UCLA photos, see kemper-review.md."""
     model = House()
     model.foundation(92,64)
     b,r = model.box,model.window
-    # Forecourt garden and the sunken-looking water surfaces (tile height).
-    for x,y,w,d in [(0,56,92,8),(86,0,6,56),(0,0,2,56),(2,0,48,4),
-                    (2,36,14,20),(70,52,16,4),(18,4,10,6)]:
-        model.slab(region((x,y,x+w,y+d)),3,GREEN)
+    # Give the two outer pergola columns their own footings.
+    for y in (44,51):
+        b(10,y,3,1,1,1,STONE)
     b(18,21,3,10,12,1,WATER)
     b(6,10,3,10,20,1,WATER)
     # West addition, originally the swimming hall.
@@ -421,8 +427,10 @@ def kemper(details=None):
     # The hearth is also part of the bearing line for the pavilion deck.
     if __package__:
         from .kemper_interior import furnish
+        from . import kemper_site
     else:
         from kemper_interior import furnish
+        import kemper_site
     assemblies = furnish(model)
     if details is not None:
         details.extend(assemblies)
@@ -484,16 +492,27 @@ def kemper(details=None):
     b(82,48,20,1,1,15,SLATE)
     b(75,48,20,7,1,2,GREEN)
     model.deck(region((46,34,84,52)),35,True)
-    return model.finish()
+    return model.finish(kemper_site,terrain)
+
+
+def terrain_indices(parts,land):
+    selected = {id(p) for p in land}
+    indices = [i for i,p in enumerate(parts) if id(p) in selected]
+    if len(indices)!=len(land):
+        raise ValueError('Missing or duplicated terrain part')
+    return indices
 
 
 def render():
-    models = [kemper(), lovell()]
+    relief = [[],[]]
+    models = [kemper(terrain=relief[0]),lovell(terrain=relief[1])]
+    indices = [terrain_indices(parts,land) for parts,land in zip(models,relief)]
     pages = [[[sheets.draw(parts, name, kind, en) for kind in range(6)]
               for parts,name in zip(models, ('kemper','lovell'))] for en in (False,True)]
     plans = (HERE/'plans.js').read_text(encoding='utf8')
     page = (HERE/'template.htm').read_text(encoding='utf8')
     return (page.replace('/*DATA*/',json.dumps(models,separators=(',',':')))
+            .replace('/*TERRAIN*/',json.dumps(indices,separators=(',',':')))
             .replace('/*RENDERER*/',(HERE/'renderer.js').read_text(encoding='utf8'))
             .replace('/*PLANS*/',plans.replace('/*SHEETS*/',json.dumps(pages,ensure_ascii=False))))
 

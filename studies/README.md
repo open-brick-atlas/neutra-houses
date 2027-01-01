@@ -2,7 +2,7 @@
 
 [Haus Kemper](https://open-brick-atlas.github.io/neutra-houses/kemper/?lang=de) · [Lovell Health House](https://open-brick-atlas.github.io/neutra-houses/lovell/?lang=de)
 
-Die zweisprachigen Projektseiten zeigen je eine als KI-Illustration gekennzeichnete Gartenansicht, sechs Architekturzeichnungen und drei Detailblätter. Die Einbauten lassen sich schrittweise aufbauen und im Haus lokalisieren. Die einzelnen LDraw-Modelle und Stücklisten sind Teilmengen des jeweiligen Hauses. Die MPD trennt Baukörper, Dach und Einbauten. Alle Teilmodelle verwenden denselben Ursprung.
+Die zweisprachigen Projektseiten zeigen die Gartenperspektive wahlweise als KI-Illustration oder als direkt aus den Steinen gerenderte Ansicht, sechs Architekturzeichnungen, drei Detailblätter und einen Geländeplan. Die Einbauten lassen sich schrittweise aufbauen und im Haus lokalisieren. Die einzelnen LDraw-Modelle und Stücklisten sind Teilmengen des jeweiligen Hauses. Die MPD trennt Baukörper, Dach, Gelände und Einbauten. Alle Teilmodelle verwenden denselben Ursprung.
 
 - Kemper hat eine Küche, eine Sitzecke und einen Kamin mit Schrankwand mit zusammen 125 Teilen in 21 Bauschritten. Für die Möblierung dienen Fotos nach der Restaurierung als Anhaltspunkte, insbesondere [Schüco Profile 26, S. 28](https://www.schueco.com/resource/blob/2506468/5a1770aefc833c8b3b505d4455877471/Profile_26.pdf?domain=il#page=28). Die Schwimmhalle zeigt dagegen den älteren Zustand.
 - Lovell enthält Kamin, Einbausofa und Bibliothek mit zusammen 117 Teilen in 25 Bauschritten. Das zusätzliche L-Sofa im Arbeitszimmer umfasst 25 Teile. Grundlage ist die [Bauaufnahme HABS CA-1936, S. 7](https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca0200/ca0236/data/ca0236data.pdf#page=8). Abmessungen, Bücher und Polster sind Annäherungen im Noppenraster.
@@ -11,12 +11,23 @@ Die zweisprachigen Projektseiten zeigen je eine als KI-Illustration gekennzeichn
 
 [Maßprüfung Kemper](kemper-review.md) · [Maßprüfung Lovell](lovell-review.md) · [Lovell-Mappen](lovell-collections.md) · [UCLA-Findstellen](archive.md) · [Koordinaten der Vergleichsstrecken](targets.csv) · [Teile- und Farbnachweise](catalog.csv)
 
-| Modell | Teile mit Sockel | Teil/Farbe | Sockel | Noppenverbund vorher → jetzt |
+| Modell | Mit Sockel und Gelände | Teil/Farbe | Sockel | Noppenverbund vorher → jetzt |
 |---|---:|---:|---|---:|
-| Haus Kemper | 2.644 | 72 | 92 × 64 Noppen, 736 × 512 mm | 35 → 1 |
-| Lovell Health House | 4.323 | 75 | 104 × 40 Noppen, 832 × 320 mm | 38 → 1 |
+| Haus Kemper | 3.474 | 78 | 92 × 64 Noppen, 736 × 512 mm | 35 → 1 |
+| Lovell Health House | 5.692 | 83 | 104 × 40 Noppen, 832 × 320 mm | 38 → 1 |
 
 „Vorher“ bezieht sich auf [b585a7a](https://github.com/open-brick-atlas/neutra-houses/commit/b585a7af28eec23eab2109ce2f4ebe2897e093e1). Ein Verbund umfasst alle Teile, die direkt oder indirekt durch vertikal übereinanderliegende Noppen verbunden sind. Beide Häuser bleiben auch nach dem digitalen Ausblenden der Dachteile zusammenhängend. Die Dachfunktion ist eine Sichtbarkeitswahl. Die Platten können im realen Modell über viele Noppen fest mit den Wänden verbunden sein.
+
+## Gelände und Gartenperspektiven
+
+Blatt G–01 zeigt den Dachumriss, die Becken am Boden und die Höhe der Geländesteine über dem Sockel. Das Profil darunter folgt dem höchsten Geländepunkt jeder Noppenspalte. Die Höhe ist im gleichen Maßstab wie die Breite gezeichnet. Die Höhenwerte des Modells sind gerastert. Eine Noppe steht für 40 cm, eine Platte für 16 cm. Die Himmelsrichtungen der Zeichnungen und des 3D-Modells beziehen sich auf die Hausachsen.
+
+- [Haus Kemper](kemper-site.md) · 877 Geländeteile für Nordhang, Einfahrt, Hof und Wiese. 210 Stützwerte aus dem DGM1 von Geobasis NRW beschreiben das heutige Gelände. Das DOM1 hilft bei der Ausrichtung. [Gelände in 3D](https://open-brick-atlas.github.io/neutra-houses/kemper/?lang=de&view=terrain#modell)
+- [Lovell Health House](lovell-site.md) · 1.477 Geländeteile vom Beckenweg bis zum Dundee Drive. Vergleich der Bauaufnahme mit OpenStreetMap und zwei USGS-Höhenrastern. [Gelände in 3D](https://open-brick-atlas.github.io/neutra-houses/lovell/?lang=de&view=terrain#modell)
+
+„Gelände“ blendet den ganzen Teilbestand ein oder aus. „Nur Gelände“ lässt den Sockel sichtbar. Die separaten Dateien `terrain.ldr` und `terrain.csv` enthalten ausschließlich die Geländeteile. Bei Lovell stützt das östliche Widerlager des Hauses den Straßenanschluss. Die Maßprüfung der Architektur verwendet die Steine ohne diesen Geländebestand. Für beide Häuser prüfen Tests den Verbund mit und ohne Gelände, jeweils mit und ohne Dach.
+
+Die WebGL-Projektionen `modell.webp` geben die Geometrie im Modell wieder. Die separat erstellten KI-Illustrationen `garten.webp` nutzen diese Ansichten als Vorlagen. Sie ergänzen Umgebung und Materialien frei. Bei Modelländerungen zuerst die Projektion aktualisieren, anschließend die Illustration überprüfen und bei Bedarf anpassen. Das Manifest `garden.json` hält die Prüfsummen von Bauteilen, Darstellungsparametern und beiden Bildern fest. Der automatisierte Vergleich der Prüfsummen ersetzt die Sichtprüfung nicht.
 
 ## 02 · Haus Kemper, Wuppertal-Ronsdorf, 1961–67
 
@@ -55,12 +66,13 @@ Die mit [measure.py](measure.py) generierten Tabellen auf beiden Projektseiten v
 ```sh
 python3 studies/build.py
 python3 -m studies.measure
+python3 -m studies.garden
 python3 -m studies.print_folio
 python3 -m studies.projects
-python3 -m unittest -v test_studies test_study_validation test_study_sheets test_projects test_study_exports test_detail_sheet test_kemper_interior test_lovell_interior test_house_viewer
+python3 -m unittest -v test_studies test_garden test_kemper_site test_lovell_site test_study_validation test_study_sheets test_projects test_study_exports test_detail_sheet test_kemper_interior test_lovell_interior test_house_viewer
 ```
 
-Die Modellgeneratoren und die Prüfung der gespeicherten Dateien verwenden die Standardbibliothek von Python 3. Für neue PDFs benötigt studies.print_folio zusätzlich pypdf, Playwright und Chromium. Die PDF-Quelldaten sind über einen Fingerabdruck prüfbar. Nach Änderungen an den PDFs, an den Modellen oder am Viewer die Projektseiten mit studies.projects neu erzeugen. Der Browsertest der Einzelprojekte läuft in Chrome oder Chromium mit WebGL 2 und prüft auch den Canvas-Modus. Die optionale Prüfung des Vergleichsviewers benötigt Playwright und Chromium. Bei Bedarf verweist `CHROME_HEADLESS_SHELL` auf die lokale Browserdatei.
+Die Modellgeneratoren und die Prüfung der gespeicherten Dateien verwenden die Standardbibliothek von Python 3. Die Projektionen benötigen Playwright und Chromium mit WebGL 2. Für neue PDFs benötigt studies.print_folio zusätzlich pypdf, Playwright und Chromium. Die PDF-Quelldaten sind über einen Fingerabdruck prüfbar. Nach Änderungen an den PDFs, an den Modellen oder am Viewer die Projektseiten mit studies.projects neu erzeugen. Der Browsertest der Einzelprojekte läuft in Chrome oder Chromium mit WebGL 2 und prüft auch den Canvas-Modus. Die optionale Prüfung des Vergleichsviewers benötigt Playwright und Chromium. Bei Bedarf verweist `CHROME_HEADLESS_SHELL` auf die lokale Browserdatei.
 
 ```sh
 python3 -m studies.preview /tmp/neutra-preview

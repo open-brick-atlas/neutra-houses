@@ -10,6 +10,14 @@ const choice=(selector,active)=>all(selector).forEach(el=>{
 })
 const pressed=(el,on)=>el.setAttribute('aria-pressed',String(!!on))
 const otherTab=e=>e.metaKey||e.ctrlKey||e.altKey||e.shiftKey
+for(const link of all('.gardenChoice a'))link.onclick=e=>{
+ if(otherTab(e))return
+ e.preventDefault()
+ const image=$('.garden img')
+ image.src=link.href
+ image.alt=link.dataset.alt
+ choice('.gardenChoice a',link)
+}
 const dialog=$('#lightbox'),scroll=dialog.querySelector('.scroll'),large=$('#largeSheet')
 let mag=1
 function magnify(value){
@@ -60,6 +68,9 @@ const ctx=gpu?null:canvas.getContext('2d')
 document.documentElement.dataset.renderer=gpu?'webgl':'canvas'
 const step=$('#step'), cut=$('#cut'), lift=$('#lift')
 const height=Math.max(...model.parts.map(p=>p[2]+p[5]))
+const terrain=new Set(model.terrain.map(i=>model.parts[i]))
+const siteHeight=Math.max(...Array.from(terrain,p=>p[2]+p[5]))
+let showTerrain=true
 cut.max=height
 const modules=new Map(model.details.map(d=>[d.id,d]))
 const course=$('#course')
@@ -89,9 +100,10 @@ function selectView(next,number,locate=false){
  mode=next;detail=modules.get(mode);level=floors.get(mode)??-1;context=!!detail&&locate
  roof=mode!=='plan'&&level<0;labels=level>=0||mode==='plan'
  pads=false;deck=false;cut.disabled=false;lift.value=12;course.value=course.max
- if(mode==='garden'){inside=plants=true}
- cut.max=mode==='base'?3:height
- cut.value=level>=0?model.levels[level][3]:((mode==='cut'||mode==='base')&&number)||cut.max
+ if(mode==='garden'){inside=plants=showTerrain=true}
+ if(mode==='terrain'){showTerrain=plants=true}
+ cut.max=mode==='base'?3:mode==='terrain'?siteHeight:height
+ cut.value=level>=0?model.levels[level][3]:(['cut','base','terrain'].includes(mode)&&number)||cut.max
  if(detail){
   step.max=detail.steps.length
   step.value=Math.max(1,Math.min(+step.max,number||+step.max))
@@ -103,7 +115,7 @@ function saveView(){
  const url=new URL(location.href)
  for(const key of ['view','step','context'])url.searchParams.delete(key)
  if(mode!=='garden')url.searchParams.set('view',mode)
- if(mode==='cut'||mode==='base')url.searchParams.set('cut',cut.value)
+ if(['cut','base','terrain'].includes(mode))url.searchParams.set('cut',cut.value)
  else url.searchParams.delete('cut')
  if(detail)url.searchParams.set('step',step.value)
  if(context)url.searchParams.set('context',1)
@@ -117,10 +129,11 @@ function update(){
  $('#buildSteps').hidden=!detail;$('#roofs').hidden=!liftMode
  $('#houseTools').hidden=!!detail||liftMode
  $('#floorTools').hidden=!!detail||liftMode||mode==='base'
- for(const id of ['roof','rooms','inside','plants'])$('#'+id).hidden=mode==='base'
+ for(const id of ['roof','rooms','inside','plants','terrain'])$('#'+id).hidden=mode==='base'||mode==='terrain'
+ $('#plants').disabled=!showTerrain
  $('#layers').hidden=!deck;$('#distance').hidden=deck||pads
  $('#studs').hidden=!gpu
- for(const [id,b] of Object.entries({roof,studs,plants,inside,rooms:labels,deck,pads,context}))pressed($('#'+id),b)
+ for(const [id,b] of Object.entries({roof,studs,plants:plants&&showTerrain,terrain:showTerrain,inside,rooms:labels,deck,pads,context}))pressed($('#'+id),b)
  if(detail){
   $('#stepTitle').textContent=step.value+' / '+step.max+' · '+detail.labels[+step.value-1][lang]
   $('#prev').disabled=step.value==='1';$('#next').disabled=step.value===step.max
@@ -160,21 +173,22 @@ function draw(){
  const accent=keys(context?shown:[])
  const complete=keys(context?assembly:[])
  const source=isolated?shown:model.parts.filter(p=>{
+  if(mode==='terrain')return (terrain.has(p)||p[2]<3)&&p[2]+p[5]<=+cut.value
   if(context){
    // The top course of the cabinet and chimney extends beyond the plan cut.
    if(complete.has(p.join()))return accent.has(p.join())
    return p[2]<(k?18:42)&&!p[8]
   }
   if(mode==='lift')return pads?!p[8]:deck?p[8]&&p[2]<=courses[+course.value-1]:true
+  if(terrain.has(p)&&(!showTerrain||(!plants&&p[6]===378)))return false
   if(!inside&&interior.has(p.join()))return false
-  if(!plants&&p[6]===378&&p[2]>=3&&!interior.has(p.join()))return false
   return p[2]+p[5]<=+cut.value&&(roof||!p[8])
  })
  const scene=isolated?assembly:model.parts
  const lower=[0,1,2].map(i=>Math.min(...scene.map(p=>p[i])))
  const [w,d,z]=lower.map((a,i)=>Math.max(...scene.map(p=>p[i]+p[i+3]))-a)
  const up=mode==='lift'&&!pads&&!deck?+lift.value:0
- const h=(z+up+.6)*.4
+ const h=((mode==='terrain'?siteHeight:z)+up+.6)*.4
  const pieces=source.map(p=>{
   const [x,y,u,a,b,f,color,id,top]=p
   const mark=p===selected||accent.has(p.join())||pads&&atRoof.has(p.join())
@@ -196,7 +210,7 @@ function draw(){
  cancelAnimationFrame(pendingFrame)
  if(nearby)pendingFrame=requestAnimationFrame(()=>{
  if(gpu){
-  const key=[mode,context,step.value,studs,roof,cut.value,deck,course.value,pads,inside,plants,up,selected].join('|')
+  const key=[mode,context,step.value,studs,roof,cut.value,deck,course.value,pads,inside,plants,showTerrain,up,selected].join('|')
   gpu(pieces,key,w,d,h,c,s,t,v,scale,W,H,studs)
  }else{
   ctx.clearRect(0,0,W,H)
@@ -250,9 +264,15 @@ function draw(){
  }
  const count=detail?shown.length:source.length
  $('#count').textContent=(detail?detail.title[lang]+' · ':'')+count.toLocaleString(en?'en-US':'de-DE')+tr(' Teile',' pieces')+
-   (mode==='base'?' · '+cut.value+' / 3':mode==='lift'?pads?' · '+atRoof.size+tr(' Auflagerteile',' supports'):deck?' · '+course.value+' / '+course.max:' · '+up+tr(' Platten Hub',' plates lifted'):!detail?' · '+cut.value+' / '+height+tr(' Platten',' plates'):'')
+   (mode==='base'?' · '+cut.value+' / 3':mode==='lift'?pads?' · '+atRoof.size+tr(' Auflagerteile',' supports'):deck?' · '+course.value+' / '+course.max:' · '+up+tr(' Platten Hub',' plates lifted'):!detail?' · '+cut.value+' / '+cut.max+tr(' Platten',' plates'):'')
 }
 for(const el of all('[data-view]'))el.onclick=()=>selectView(el.dataset.view)
+$('#showTerrain').onclick=e=>{
+ if(otherTab(e))return
+ e.preventDefault()
+ selectView('terrain')
+ location.hash='modell';$('#modell').scrollIntoView()
+}
 for(const el of all('[data-focus],[data-locate]'))el.onclick=e=>{
  if(otherTab(e))return
  e.preventDefault()
@@ -266,6 +286,7 @@ $('#roof').onclick=()=>{
 }
 $('#inside').onclick=()=>{inside=!inside;update()}
 $('#plants').onclick=()=>{plants=!plants;update()}
+$('#terrain').onclick=()=>{showTerrain=!showTerrain;update()}
 course.oninput=update
 for(const el of all('[data-roof]'))el.onclick=()=>{
  selectView('lift')
@@ -284,7 +305,7 @@ $('#dismiss').onclick=()=>inspect(null)
 $('#home').onclick=()=>selectView('garden')
 step.oninput=update
 lift.oninput=()=>{if(deck||pads){deck=pads=false;camera()}update()}
-cut.oninput=()=>{if(mode!=='base'){level=-1;mode='cut'}update()}
+cut.oninput=()=>{if(mode!=='base'&&mode!=='terrain'){level=-1;mode='cut'}update()}
 function size(m){zoom=Math.min(5,Math.max(.5,zoom*m));draw()}
 $('#plus').onclick=()=>size(1.25)
 $('#minus').onclick=()=>size(.8)
@@ -324,6 +345,6 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classLi
 window.addEventListener('resize',()=>{if(dialog.open)magnify(mag);draw()})
 const view=query.get('view')
 const first=view==='cut'||all('[data-view]').some(el=>el.dataset.view===view)?view:'garden'
-selectView(first,+query.get(first==='cut'||first==='base'?'cut':'step'),query.get('context')==='1')
+selectView(first,+query.get(['cut','base','terrain'].includes(first)?'cut':'step'),query.get('context')==='1')
 new ResizeObserver(draw).observe(canvas)
 })()

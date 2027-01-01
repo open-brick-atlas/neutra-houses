@@ -238,9 +238,9 @@ def draw(parts, name, kind, en=False, *, north=False):
         line('M1131 201V153m-7 14 7-14 7 14', INK, 2)
         text(1131, 147, 'N', 16, INK, 'middle', True)
     text(908, 166, tr('LEGENDE|KEY'), 16, RUST, bold=True)
-    direction = ('Norden oben|North up' if plan else
-                 'Blick nach Norden|Looking north' if kind == 3 else 'Blick nach Osten|Looking east')
-    text(908, 195, tr('Blick nach Süden|Looking south' if north else direction), 17, MUTED)
+    direction = ('Modellnord oben|Model north up' if plan else
+                 'Blick nach Modell-N|Facing model N' if kind == 3 else 'Blick nach Modell-O|Facing model E')
+    text(908, 195, tr('Blick nach Modell-S|Facing model S' if north else direction), 17, MUTED)
     for i, (a, b, label) in enumerate(marks):
         mark(round(x0+a*u), round(y0+(b if plan else height-b)*v), i+1)
         mark(921, 238+i*41, i+1)

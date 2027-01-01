@@ -62,8 +62,14 @@ window.addEventListener('load', () => {
       check(surface && surface.width > 0 && surface.height > 0 && surface.clientWidth > 0,
             'missing canvas');
 
+      for (const id of ['gardenModel','gardenArt']) {
+        const link = one('#'+id);
+        link.click();
+        check(one('.garden img').src === link.href && one('.garden img').alt === link.dataset.alt &&
+              link.getAttribute('aria-current') === 'true','garden comparison '+id);
+      }
       const sheets = all('#sheets a');
-      check(sheets.length === 9 && new Set(sheets.map(a => a.href)).size === 9, 'nine sheets');
+      check(sheets.length === 10 && new Set(sheets.map(a => a.href)).size === 10, 'ten sheets');
       for (const sheet of sheets) {
         sheet.click();
         check(all('#sheets a[aria-current]:not([aria-current="false"])').length === 1 &&
@@ -97,6 +103,18 @@ window.addEventListener('load', () => {
         one('#'+id).click();
         check(total() === full, 'restore ' + id);
       }
+      const terrain = +one('#gelaende').dataset.count;
+      one('#terrain').click();
+      check(terrain > 0 && total() === full - terrain, 'hide terrain');
+      one('[data-view="base"]').click();
+      const plinth = total();
+      one('#showTerrain').click();
+      check(total() === plinth + terrain && one('[data-view="terrain"]').getAttribute('aria-pressed') === 'true', 'terrain and base');
+      one('#cut').value = 3;
+      one('#cut').dispatchEvent(new frame.contentWindow.Event('input'));
+      check(total() === plinth, 'cut terrain');
+      one('[data-view="garden"]').click();
+      check(total() === full, 'restore full assembly');
       one('[data-view="base"]').click();
       check(one('#cut').max === '3' && total() < full, 'base');
       one('[data-roof="deck"]').click();

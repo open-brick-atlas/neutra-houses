@@ -68,13 +68,13 @@ def _cladding(s, left, top, w, h, face, west):
             x = left+i*w/round(w/1.6)
             s.line(x,top,x,bottom,.12,'dim')
         # Die Oberkante jeder Brüstung folgt der sichtbaren Holzfläche.
-        room = {19:'Küche',-37:'Atelier',-31:'Wohnraum'}[depth]
+        room = {19:'kitchen',-37:'studio',-31:'living'}[depth]
         level = f'+{h/10:.2f}'.replace('.',',')
         x,y = left+w/2,top+h/2
         s.rect(x-17.5,y-2.85,35,5.7,'bg','none')
         s.rect(x-2,top+.2,4,h/2-.2,'bg','none')
         s.poly([(x,top),(x-1.6,top+2.25),(x+1.6,top+2.25)],'ink','none')
-        s.text(x-15.2,y+1.06,room,3.05)
+        s.room(x-15.2,y+1.06,room,3.05)
         s.text(x+15.2,y+1.06,level,3.05,'end',mono=True)
     elif group == 'beams' and color == WOOD:
         s.rect(left,top,w,h,'shade','ink',.35)

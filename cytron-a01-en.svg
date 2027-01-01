@@ -253,16 +253,30 @@
 <circle cx="221.4" cy="131" r="1.12" fill="none" stroke="#cce2ed" stroke-width="0.22"/>
 <circle cx="224.8" cy="131" r="1.12" fill="none" stroke="#cce2ed" stroke-width="0.22"/>
 <rect x="125.8" y="99.6" width="18.4" height="4.2" fill="#2a587b" stroke="none" stroke-width="0.22"/>
-<text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(83.8 53.6) rotate(0)">BEDROOM</text>
-<text font-family="Arial,Helvetica,sans-serif" font-size="2.55" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(70.4 120.2) rotate(0)">BATH 1</text>
-<text font-family="Arial,Helvetica,sans-serif" font-size="2.55" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(70.4 145.6) rotate(0)">BATH 2</text>
-<text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(83 170.6) rotate(0)">STUDIO</text>
-<text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(136 130.4) rotate(0)">LIVING</text>
-<text font-family="Arial,Helvetica,sans-serif" font-size="2.55" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(183 136) rotate(0)">DINING</text>
-<text font-family="Arial,Helvetica,sans-serif" font-size="2.15" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(212.8 143) rotate(0)">KITCHEN</text>
-<text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(199 170.2) rotate(0)">UTILITY</text>
-<text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(203 212.6) rotate(0)">CARPORT</text>
-<text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" letter-spacing="0.15" font-weight="bold" transform="translate(135 102.8) rotate(0)">TERRACE</text>
+<rect x="111" y="227" width="32" height="4" fill="#2a587b" stroke="#88aec8" stroke-width="0.2"/>
+<rect x="111" y="231" width="32" height="4" fill="#2a587b" stroke="#88aec8" stroke-width="0.2"/>
+<rect x="111" y="235" width="32" height="4" fill="#2a587b" stroke="#88aec8" stroke-width="0.2"/>
+<rect x="111" y="239" width="32" height="4" fill="#2a587b" stroke="#88aec8" stroke-width="0.2"/>
+<rect x="111" y="243" width="32" height="4" fill="#2a587b" stroke="#88aec8" stroke-width="0.2"/>
+<rect x="111" y="247" width="32" height="4" fill="#2a587b" stroke="#88aec8" stroke-width="0.2"/>
+<rect x="111" y="251" width="32" height="4" fill="#2a587b" stroke="#88aec8" stroke-width="0.2"/>
+<rect x="111" y="255" width="32" height="4" fill="#2a587b" stroke="#88aec8" stroke-width="0.2"/>
+<rect x="111" y="259" width="32" height="4" fill="#2a587b" stroke="#88aec8" stroke-width="0.2"/>
+<rect x="111" y="263" width="32" height="4" fill="#2a587b" stroke="#88aec8" stroke-width="0.2"/>
+<rect x="111" y="267" width="32" height="4" fill="#2a587b" stroke="#88aec8" stroke-width="0.2"/>
+<rect x="111" y="271" width="32" height="4" fill="#2a587b" stroke="#88aec8" stroke-width="0.2"/>
+<text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" data-room="bedroom" letter-spacing="0.15" font-weight="bold" transform="translate(83.8 53.6) rotate(0)">BEDROOM</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="2.55" fill="#fcfbeb" text-anchor="middle" data-room="bath1" letter-spacing="0.15" font-weight="bold" transform="translate(70.4 120.2) rotate(0)">BATH 1</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="2.55" fill="#fcfbeb" text-anchor="middle" data-room="bath2" letter-spacing="0.15" font-weight="bold" transform="translate(70.4 145.6) rotate(0)">BATH 2</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" data-room="studio" letter-spacing="0.15" font-weight="bold" transform="translate(83 170.6) rotate(0)">STUDIO</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" data-room="living" letter-spacing="0.15" font-weight="bold" transform="translate(136 130.4) rotate(0)">LIVING</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="2.55" fill="#fcfbeb" text-anchor="middle" data-room="dining" letter-spacing="0.15" font-weight="bold" transform="translate(183 136) rotate(0)">DINING</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="2.15" fill="#fcfbeb" text-anchor="middle" data-room="kitchen" letter-spacing="0.15" font-weight="bold" transform="translate(212.8 143) rotate(0)">KITCHEN</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" data-room="utility" letter-spacing="0.15" font-weight="bold" transform="translate(199 170.2) rotate(0)">UTILITY</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" data-room="carport" letter-spacing="0.15" font-weight="bold" transform="translate(203 212.6) rotate(0)">CARPORT</text>
+<text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" data-room="terrace" letter-spacing="0.15" font-weight="bold" transform="translate(135 102.8) rotate(0)">TERRACE</text>
+<rect x="118" y="248" width="18" height="6" fill="#2a587b" stroke="none" stroke-width="0.22"/>
+<text font-family="Arial,Helvetica,sans-serif" font-size="2.98" fill="#fcfbeb" text-anchor="middle" data-room="bridge" letter-spacing="0.15" font-weight="bold" transform="translate(127 252) rotate(0)">BRIDGE</text>
 <line x1="145" y1="83" x2="145" y2="199" stroke-dasharray="4 1 1 1" fill="none" stroke="#88aec8" stroke-width="0.18"/>
 <circle cx="145" cy="83" r="3.4" fill="#113e64" stroke="#fcfbeb" stroke-width="0.3"/>
 <text font-family="Arial,Helvetica,sans-serif" font-size="3.2" fill="#fcfbeb" text-anchor="middle" font-weight="bold" transform="translate(145 84.16) rotate(0)">A</text>
@@ -309,7 +323,8 @@
 <text font-family="Courier New,monospace" font-size="3.05" fill="#fcfbeb" text-anchor="middle" transform="translate(203 36.35) rotate(0)">5.60</text>
 <line x1="58" y1="43" x2="31" y2="43" fill="none" stroke="#88aec8" stroke-width="0.15"/>
 <line x1="58" y1="191" x2="31" y2="191" fill="none" stroke="#88aec8" stroke-width="0.15"/>
-<line x1="174" y1="247" x2="31" y2="247" fill="none" stroke="#88aec8" stroke-width="0.15"/>
+<line x1="174" y1="247" x2="144" y2="247" fill="none" stroke="#88aec8" stroke-width="0.15"/>
+<line x1="110" y1="247" x2="31" y2="247" fill="none" stroke="#88aec8" stroke-width="0.15"/>
 <line x1="40" y1="42" x2="40" y2="192" fill="none" stroke="#cce2ed" stroke-width="0.18"/>
 <line x1="38.4" y1="43" x2="41.6" y2="43" fill="none" stroke="#cce2ed" stroke-width="0.2"/>
 <line x1="41" y1="42" x2="39" y2="44" fill="none" stroke="#fcfbeb" stroke-width="0.47"/>
@@ -355,7 +370,7 @@
 <polygon points="247 41.75 263 44 250 44" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.22"/>
 <text font-family="Arial,Helvetica,sans-serif" font-size="4" fill="#fcfbeb" text-anchor="start" font-weight="bold" transform="translate(266 45.5) rotate(0)">N</text>
 <text font-family="Courier New,monospace" font-size="3.4" fill="#cce2ed" text-anchor="middle" letter-spacing="0.65" transform="translate(200 63) rotate(0)">WEST GARDEN</text>
-<text font-family="Courier New,monospace" font-size="3.4" fill="#cce2ed" text-anchor="middle" letter-spacing="0.65" transform="translate(135 226) rotate(0)">EAST GARDEN</text>
+<text font-family="Courier New,monospace" font-size="3.4" fill="#cce2ed" text-anchor="middle" letter-spacing="0.65" transform="translate(135 222) rotate(0)">EAST GARDEN</text>
 <rect x="10" y="10" width="400" height="277" fill="none" stroke="#fcfbeb" stroke-width="0.42"/>
 <line x1="286" y1="10" x2="286" y2="287" fill="none" stroke="#fcfbeb" stroke-width="0.55"/>
 <line x1="7.4" y1="10" x2="12.6" y2="10" fill="none" stroke="#fcfbeb" stroke-width="0.22"/>
@@ -418,11 +433,11 @@
 <rect x="88" y="277" width="10" height="2.1" fill="#113e64" stroke="#fcfbeb" stroke-width="0.2"/>
 <rect x="98" y="277" width="10" height="2.1" fill="#fcfbeb" stroke="#fcfbeb" stroke-width="0.2"/>
 <rect x="108" y="277" width="10" height="2.1" fill="#113e64" stroke="#fcfbeb" stroke-width="0.2"/>
-<text font-family="Courier New,monospace" font-size="2.65" fill="#fcfbeb" text-anchor="middle" transform="translate(18 275.1) rotate(0)">0</text>
-<text font-family="Courier New,monospace" font-size="2.65" fill="#fcfbeb" text-anchor="middle" transform="translate(38 275.1) rotate(0)">2</text>
-<text font-family="Courier New,monospace" font-size="2.65" fill="#fcfbeb" text-anchor="middle" transform="translate(58 275.1) rotate(0)">4</text>
-<text font-family="Courier New,monospace" font-size="2.65" fill="#fcfbeb" text-anchor="middle" transform="translate(78 275.1) rotate(0)">6</text>
-<text font-family="Courier New,monospace" font-size="2.65" fill="#fcfbeb" text-anchor="middle" transform="translate(98 275.1) rotate(0)">8</text>
-<text font-family="Courier New,monospace" font-size="2.65" fill="#fcfbeb" text-anchor="middle" transform="translate(118 275.1) rotate(0)">10 m</text>
+<text font-family="Courier New,monospace" font-size="2.65" fill="#fcfbeb" text-anchor="middle" transform="translate(18 283.1) rotate(0)">0</text>
+<text font-family="Courier New,monospace" font-size="2.65" fill="#fcfbeb" text-anchor="middle" transform="translate(38 283.1) rotate(0)">2</text>
+<text font-family="Courier New,monospace" font-size="2.65" fill="#fcfbeb" text-anchor="middle" transform="translate(58 283.1) rotate(0)">4</text>
+<text font-family="Courier New,monospace" font-size="2.65" fill="#fcfbeb" text-anchor="middle" transform="translate(78 283.1) rotate(0)">6</text>
+<text font-family="Courier New,monospace" font-size="2.65" fill="#fcfbeb" text-anchor="middle" transform="translate(98 283.1) rotate(0)">8</text>
+<text font-family="Courier New,monospace" font-size="2.65" fill="#fcfbeb" text-anchor="middle" transform="translate(118 283.1) rotate(0)">10 m</text>
 <text font-family="Courier New,monospace" font-size="2.75" fill="#fcfbeb" text-anchor="end" letter-spacing="0.2" transform="translate(279 279.5) rotate(0)">CHECK BAR   100 mm     /     A3  LANDSCAPE</text>
 </svg>

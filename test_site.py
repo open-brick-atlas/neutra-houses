@@ -79,7 +79,8 @@ class Website(unittest.TestCase):
                 self.assertTrue(html == versioned(html), 'Refresh versions with python3 website.py')
                 assets = ['atlas.css', 'language.js']
                 if file in ('index.html','en.html'):
-                    assets.extend(['viewer.js','plaene.js','cytron.json','cytron.csv','cytron.mpd'])
+                    assets.extend(['viewer.js','selftest.js','plaene.js','cytron.json','cytron.csv','cytron.mpd'])
+                    self.assertIn('data-selftest="./selftest.js?v=', html)
                     self.assertIn('id="modelFile" href="cytron.json?v=', html)
                 else:
                     assets.extend(['scale.css', 'scale.js'])

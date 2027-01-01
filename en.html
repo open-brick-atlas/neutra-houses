@@ -19,8 +19,8 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <script src="language.js?v=720e7b8cb6b7"></script>
-<noscript><style>#stage,.legend,[data-study],#showPlan,#modules,#metrics,.study .links button{display:none}</style></noscript>
-<link rel="stylesheet" href="atlas.css?v=ea8302034e6d">
+<link rel="stylesheet" href="atlas.css?v=844609986d52">
+<noscript><style>#stage,.legend,[data-study],[data-elevation],#modules,#metrics{display:none}</style></noscript>
 </head>
 <body id="anfang">
 <header>
@@ -71,20 +71,20 @@
    <div class="register">
     <p>Seven original drawings based on plans and photographs. Dimensions follow our model grid. <a class="ref" href="#q1">[1]</a>&nbsp;<a class="ref" href="#q6">[6]</a></p>
     <nav id="sheets" aria-label="Select a sheet">
-     <a href="cytron-a01-en.svg?v=cd760b4d0f71" aria-current="true"><span>A–01</span><b>Plan</b><small>1 : 100</small></a>
-     <a href="cytron-a02-en.svg?v=b60750dbbb7f"><span>A–02</span><b>Roof and garden</b><small>1 : 100</small></a>
-     <a href="cytron-a03-en.svg?v=776cef47f57d"><span>A–03</span><b>West and east elevations</b><small>1 : 100</small></a>
-     <a href="cytron-a04-en.svg?v=ac16c133f056"><span>A–04</span><b>Sections A and B</b><small>1 : 50</small></a>
+     <a href="cytron-a01-en.svg?v=7946b926747a" aria-current="true"><span>A–01</span><b>Plan</b><small>1 : 100</small></a>
+     <a href="cytron-a02-en.svg?v=bb7029135e27"><span>A–02</span><b>Roof and garden</b><small>1 : 100</small></a>
+     <a href="cytron-a03-en.svg?v=3c0eecb50c65"><span>A–03</span><b>West and east elevations</b><small>1 : 100</small></a>
+     <a href="cytron-a04-en.svg?v=d909848d2a0d"><span>A–04</span><b>Sections A and B</b><small>1 : 50</small></a>
      <a href="cytron-a05-en.svg?v=514ead27d73d"><span>A–05</span><b>Interior · Bookcase</b><small>1 : 25</small></a>
      <a href="cytron-a06-en.svg?v=f68779787963"><span>A–06</span><b>Fireplace and cabinets</b><small>1 : 25</small></a>
      <a href="cytron-a07-en.svg?v=f52f17276787"><span>A–07</span><b>Cabinet divider</b><small>1 : 25</small></a>
     </nav>
-    <a class="download" href="Cytron-House-Plans-A3.pdf?v=238639f871d2" download>All seven sheets as PDF <span>↓</span></a>
+    <a class="download" href="Cytron-House-Plans-A3.pdf?v=152e34c156c9" download>All seven sheets as PDF <span>↓</span></a>
     <p class="fine">Print on landscape A3 at 100%. The check line on each sheet should measure 100 mm.</p>
    </div>
    <figure class="preview">
-    <a id="openSheet" href="cytron-a01-en.svg?v=cd760b4d0f71" aria-label="Enlarge sheet"><img loading="lazy" id="sheet" width="420" height="297" src="cytron-a01-en.svg?v=cd760b4d0f71" alt="A–01 · Plan with rooms, section lines and overall dimensions"></a>
-    <figcaption><span id="sheetName" aria-live="polite">A–01 · Plan</span><div><button id="enlarge" hidden>Enlarge ⤢</button><a id="svgFile" href="cytron-a01-en.svg?v=cd760b4d0f71" download>SVG ↓</a></div></figcaption>
+    <a id="openSheet" href="cytron-a01-en.svg?v=7946b926747a" aria-label="Enlarge sheet"><img loading="lazy" id="sheet" width="420" height="297" src="cytron-a01-en.svg?v=7946b926747a" alt="A–01 · Plan with rooms, section lines and overall dimensions"></a>
+    <figcaption><span id="sheetName" aria-live="polite">A–01 · Plan</span><div><button id="enlarge" hidden>Enlarge ⤢</button><a id="svgFile" href="cytron-a01-en.svg?v=7946b926747a" download>SVG ↓</a></div></figcaption>
    </figure>
   </div>
   <dialog id="lightbox" aria-labelledby="boxTitle">
@@ -181,7 +181,7 @@
  <div class="label">03   /   Architectural study in LEGO® bricks</div>
  <div class="modelhead"><h2>1 : 50 model</h2><a href="scale.html">Scale calculator<span aria-hidden="true" class="arrow">↑</span></a></div>
  <noscript><p>The 3D viewer requires JavaScript. You can open all seven sheets and the LDraw files directly.</p><img src="schrank.svg?v=b753cf4903f2" alt="Divider with serving hatch"></noscript>
- <section id="stage" aria-label="Interactive model">
+ <section id="stage" data-selftest="./selftest.js?v=46999cb42674" aria-label="Interactive model">
   <div id="viewport" tabindex="0" role="application" aria-label="Rotate with the arrow keys or drag, zoom with plus and minus, reset with Home."></div>
   <div id="status" role="status">Loading bricks …</div>
   <div class="tool views" role="group" aria-label="Choose view">
@@ -235,7 +235,7 @@
   <article>
    <div class="label">Dimensions   /   Comparison</div>
    <h2>What the grid changes</h2>
-   <p>One stud represents 40 cm and one plate course represents 16 cm at full scale. The 67 feet by 56 feet 5 inches on the building permit application become 51 × 43 studs including the carport. The <button id="showPlan" class="link">Plan</button> places north on the right, as in the original drawing. <a class="ref" href="#q1">[1]</a>&nbsp;<a class="ref" href="#q3">[3]</a></p>
+   <p>One stud represents 40 cm and one plate course represents 16 cm at full scale. The 67 feet by 56 feet 5 inches on the building permit application become 51 × 43 studs including the carport. The <a id="showPlan" class="link" href="cytron-a01-en.svg?v=7946b926747a">Plan</a> places north on the right, as in the original drawing. <a class="ref" href="#q1">[1]</a>&nbsp;<a class="ref" href="#q3">[3]</a></p>
    <p>Excluding the carport, 858 grid cells give 137.28 m². The register lists 137.50 m² for Building 1. This agreement supports the overall scale. Rounding can still shift individual windows and walls by several centimetres. <a class="ref" href="#q3">[3]</a></p>
    <p class="links"><a href="https://github.com/open-brick-atlas/neutra-houses/blob/main/cytron.md">Scale notes (German)<span aria-hidden="true" class="arrow">↑</span></a><a href="scale.html">Check the dimensions<span aria-hidden="true" class="arrow">↑</span></a></p>
   </article>
@@ -245,7 +245,7 @@
    <dl id="metrics"></dl>
    <p id="method"></p>
    <p>Automated checks count stud contacts on the grid. Clutch strength, deflection, colour availability and physical assembly still need testing. The inventory is for design review.</p>
-   <p class="links"><a href="cytron.ldr?v=6e7f8632db0a" download>LDraw ↓</a> <a href="cytron.csv?v=e8fd21132aa3" download>Full inventory ↓</a> <a id="modelFile" href="cytron.json?v=022683a40345" download>Model &amp; report ↓</a> <a href="https://github.com/open-brick-atlas/neutra-houses/actions">CI runs<span aria-hidden="true" class="arrow">↑</span></a></p>
+   <p class="links"><a href="cytron.ldr?v=6e7f8632db0a" download>LDraw ↓</a> <a href="cytron.csv?v=e8fd21132aa3" download>Full inventory ↓</a> <a id="modelFile" href="cytron.json?v=65d65a81d73e" download>Model &amp; report ↓</a> <a href="https://github.com/open-brick-atlas/neutra-houses/actions">CI runs<span aria-hidden="true" class="arrow">↑</span></a></p>
   </article>
  </div>
  </section>
@@ -281,7 +281,7 @@
 <script src="plaene.js?v=32db24e19c2c"></script>
 <script type="module">
 const params=new URLSearchParams(location.search);
-const load=()=>import('./viewer.js?v=47211a2308ac').catch(()=>{document.querySelector('#status').textContent=document.documentElement.lang==='en'?'Viewer unavailable.':'3D-Ansicht nicht verfügbar.'});
+const load=()=>import('./viewer.js?v=76e394c45a13').catch(()=>{document.querySelector('#status').textContent=document.documentElement.lang==='en'?'Viewer unavailable.':'3D-Ansicht nicht verfügbar.'});
 if(['test','ansicht','view'].some(k=>params.has(k))||!('IntersectionObserver' in window))load();
 else{
  const observer=new IntersectionObserver(entries=>{

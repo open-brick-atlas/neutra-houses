@@ -32,7 +32,7 @@ figcaption button{font-weight:bold;font-size:15px}
 #haus p:not(.fine){font-size:clamp(17px,1.35vw,21px);line-height:1.52;letter-spacing:-.014em}
 #haus p:last-child,#modell .notes p:last-child{margin-bottom:0}
 .fine{font-size:14px;color:#425355}
-.ref{white-space:nowrap;letter-spacing:0;text-decoration:none;font-size:.81em}
+.ref{white-space:nowrap;letter-spacing:0;text-decoration:none;font-size:max(12px,.81em)}
 .ref:hover{text-decoration:underline}
 .facts{margin:0;border-top:1px solid}
 .facts div{font-size:clamp(14px,1.07vw,17px);padding:10px 0;align-items:baseline}
@@ -132,7 +132,7 @@ body:has(#lightbox[open]){overflow:hidden}
 #viewport{cursor:grab}#viewport:active{cursor:grabbing}
 #status{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);padding:10px 16px}
 #tags{pointer-events:none}
-#tags span{position:absolute;transform:translate(-50%,-50%);background:#143631ed;color:white;line-height:1.55;border-radius:2px;white-space:nowrap;padding:1px 5px}
+#tags span{position:absolute;transform:translate(-50%,-50%);background:#143631ed;color:white;line-height:1.4;border-radius:2px;white-space:nowrap;padding:1px 4px}
 button{border:none;background:none;padding:0}
 button:focus-visible,a:focus-visible,#viewport:focus-visible{outline:2px solid var(--red)}
 .tool,#levels,#detail{position:absolute;gap:1px;padding:4px;border:1px solid #163b3320;background:#fdfcf8f5;box-shadow:0 2px 6px #313c310a;border-radius:0}
@@ -145,7 +145,7 @@ button:focus-visible,a:focus-visible,#viewport:focus-visible{outline:2px solid v
 .options button[aria-pressed=true]:before{background:#e5c074;box-shadow:none}
 .zoom{right:16px;bottom:16px;flex-direction:column}
 .zoom button{width:37px;display:grid;place-items:center;padding:0;font-size:22px}
-.compass{position:absolute;top:17px;right:20px;text-align:center;font-size:10px}
+.compass{position:absolute;top:17px;right:20px;text-align:center}
 .compass span{display:block}
 #measure{position:absolute;right:86px;bottom:24px;text-align:center;color:var(--ink);letter-spacing:0;font-weight:400;text-transform:none;background:#f9f8f3c7;padding:3px 6px}
 #measure span{display:block;height:6px;border:solid var(--ink);border-width:0 1px 1px;margin-bottom:3px}
@@ -156,7 +156,7 @@ button:focus-visible,a:focus-visible,#viewport:focus-visible{outline:2px solid v
 #layer{vertical-align:middle;accent-color:var(--ink)}
 .legend,footer{font-size:13px;padding:13px 0 20px;color:#49615a}
 .legend span:last-child{text-align:right}
-#count{color:var(--ink);font-size:11px;letter-spacing:.025em}
+#count{color:var(--ink);letter-spacing:.025em}
 .notes{display:grid;grid-template-columns:1fr 1fr;gap:8%;border-top:1px solid;padding:36px 0}
 p{max-width:65ch}
 dl div{padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -182,7 +182,7 @@ body.big #stage{position:fixed;inset:0;width:100%;height:100dvh;z-index:10}
  #measure{bottom:62px;left:10px;right:auto;font-size:11px}
  #detail{bottom:66px;max-width:calc(100% - 68px);z-index:2}#detail span{font-size:11px}
  #levels{max-width:calc(100% - 64px);font-size:12px}#layer{width:90px}
- #count{font-size:10px}.legend{font-size:12px}
+ .legend{font-size:12px}
 }
 .study{display:grid;grid-template-columns:1fr 1fr;gap:8%;border-top:1px solid;padding:30px 0}
 .study dl{margin:0}.study .link{font-size:14px;color:var(--red)}

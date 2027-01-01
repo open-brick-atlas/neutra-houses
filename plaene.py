@@ -10,7 +10,7 @@ from hashlib import sha256
 import json
 import sys
 from ansichten import ansichten
-from cytron import FLOOR, GLASS, WOOD, LEATHER
+from cytron import FLOOR, GLASS, WOOD, LEATHER, ROOM_LABELS
 from regalblatt import innenansicht, modellansicht
 import kaminblatt
 import schrankblatt
@@ -33,6 +33,7 @@ class Sheet:
     def __init__(self,index,scale):
         self.index,self.scale,self.items,self.links=index,scale,[],[]
         self.title=TITLES[index-1]
+        self.rooms={}  # text item index -> (catalogue key, uppercase)
         self.rect(0,0,420,297,'bg','none')
     def line(self,x1,y1,x2,y2,w=.22,c='ink',dash=None):
         self.items.append(('line',(x1,y1,x2,y2),'none',c,w,dash))
@@ -44,6 +45,10 @@ class Sheet:
         self.items.append(('circle',(x,y,r),fill,stroke,sw,None))
     def text(self,x,y,string,size=3,anchor='start',c='ink',bold=False,mono=False,rotate=0,space=0):
         self.items.append(('text',(x,y),c,str(string),size,(anchor,bold,mono,rotate,space)))
+    def room(self,x,y,key,size,anchor='start',*,caps=False,**options):
+        self.rooms[len(self.items)]=(key,caps)
+        label=ROOM_LABELS[key]['de']
+        self.text(x,y,label.upper() if caps else label,size,anchor,**options)
     def link(self,x,y,string,url):
         self.links.append((len(self.items),x,y,string,url))
         self.text(x,y,string,3.05,c='soft')
@@ -59,6 +64,7 @@ class Sheet:
                 anchor,bold,mono,angle,space=opt
                 family='Courier New,monospace' if mono else 'Arial,Helvetica,sans-serif'
                 attrs=f'font-family="{family}" font-size="{num(w)}" fill="{BLUE[fill]}" text-anchor="{anchor}"'
+                if i in self.rooms:attrs+=f' data-room="{self.rooms[i][0]}"'
                 if space:attrs+=f' letter-spacing="{num(space)}"'
                 if bold:attrs+=' font-weight="bold"'
                 attrs+=f' transform="translate({num(p[0])} {num(p[1])}) rotate({num(angle)})"'
@@ -111,8 +117,9 @@ def frame(s,notes,sources):
     # The complete bar must measure exactly 100 mm on every sheet.
     for i in range(10):
         s.rect(18+i*10,277,10,2.1,'ink' if i%2==0 else 'bg','ink',.2)
+    baseline=283.1 if n==1 else 275.1  # Clear the bridge on A–01.
     for i in (0,2,4,6,8,10):
-        s.text(18+10*i,275.1,num(i*s.scale/100).replace('.',',')+(' m' if i==10 else ''),2.65,'middle',mono=True)
+        s.text(18+10*i,baseline,num(i*s.scale/100).replace('.',',')+(' m' if i==10 else ''),2.65,'middle',mono=True)
     s.text(279,279.5,'KONTROLLSTRECKE   100 mm     /     A3  QUER',2.75,'end',mono=True,space=.2)
 
 
@@ -201,11 +208,16 @@ def plan(s,parts):
     for v in (21,22):
         for u in (40.6,41.45):s.circle(X(u),Y(v),1.12,'none','soft')
     box(16.7,14.15,4.6,1.05,'shade','none')
-    for a,b,word in [(6.2,2.65,'SCHLAFEN'),(2.85,19.3,'BAD 1'),(2.85,25.65,'BAD 2'),
-                     (6,31.9,'ATELIER'),(19.25,21.85,'WOHNEN'),(31,23.25,'ESSEN'),(38.45,25,'KÜCHE'),
-                     (35,31.8,'HWR'),(36,42.4,'CARPORT'),(19,14.95,'TERRASSE')]:
-        size=2.55 if word in ['KÜCHE','ESSEN','BAD 1','BAD 2'] else 2.98
-        s.text(X(a),Y(b),word,size,'middle',bold=True,space=.15)
+    # East approach. Project the twelve deck tiles from the model, as on A–02.
+    for p in parts:
+        if p['group']=='bridge' and not p['top']:
+            box(p['x'],p['y'],p['w'],p['d'],'shade','dim',.2)
+    for key,room in ROOM_LABELS.items():
+        a,b=room['plan']
+        size=2.55 if key in ('kitchen','dining','bath1','bath2') else 2.98
+        if key=='bridge':
+            box(a-2.25,b-1,4.5,1.5,'shade','none')
+        s.room(X(a),Y(b),key,size,'middle',caps=True,bold=True,space=.15)
     for u,lo,hi,name in [(21.5,10,39,'A'),(4.5,9,29,'B')]:
         line(u,lo,u,hi,.18,'dim','4 1 1 1')
         for v in (lo,hi):
@@ -221,7 +233,10 @@ def plan(s,parts):
     for u,v in [(0,0),(12,0),(29,19),(43,19)]:s.line(X(u),Y(v)-1,X(u),24,.15,'dim')
     dim(s,X(0),X(43),26,'17,20')
     for a,b,t in [(0,12,'4,80'),(12,29,'6,80'),(29,43,'5,60')]:dim(s,X(a),X(b),38,t)
-    for u,v in [(0,0),(0,37),(29,51)]:s.line(X(u)-1,Y(v),31,Y(v),.15,'dim')
+    for v in (0,37):s.line(X(0)-1,Y(v),31,Y(v),.15,'dim')
+    # Break the carport extension line at the edges of the bridge.
+    s.line(X(29)-1,Y(51),X(21)+1,Y(51),.15,'dim')
+    s.line(X(13)-1,Y(51),31,Y(51),.15,'dim')
     dim(s,Y(0),Y(37),40,'14,80',True)
     dim(s,Y(37),Y(51),40,'5,60',True)
     dim(s,Y(0),Y(51),33,'20,40',True)
@@ -237,7 +252,7 @@ def plan(s,parts):
             s.text(X(u),Y(v+2.4),name,2.9,'middle',mono=True)
     north(s,252,44)
     s.text(200,63,'WESTGARTEN',3.4,'middle','soft',mono=True,space=.65)
-    s.text(135,226,'OSTGARTEN',3.4,'middle','soft',mono=True,space=.65)
+    s.text(135,222,'OSTGARTEN',3.4,'middle','soft',mono=True,space=.65)
     frame(s,[
       (95,'Grundriss in 1,12 m Höhe',[
        'Der Wohnraum verbindet den Schlaftrakt im Süden',
@@ -300,8 +315,9 @@ def site(s,parts):
         line(u,v-1.4,u,v+1.4,.14)
     for a,b,w,d in [(1.2,5,9.5,2.4),(17,26,10,2.4),(30.75,41,10,2.4)]:
         box(a,b,w,d,'bg','none')
-    for a,b,label in [(6,6.45,'SÜDFLÜGEL'),(22,27.5,'WOHNBEREICH'),(36,42.5,'CARPORT')]:
+    for a,b,label in [(6,6.45,'SÜDFLÜGEL'),(22,27.5,'WOHNBEREICH')]:
         s.text(X(a),Y(b),label,3,'middle',bold=True,space=.2)
+    s.room(X(36),Y(42.5),'carport',3,'middle',caps=True,bold=True,space=.2)
     for u,v,r in [(21,41,20),(38,3,19),(-3,8,7),(-3,15,8),(-3,29,6),(6,44,8),
                   (25,39,7),(22,7,8),(29,10,7),(45,13,7),(46,28,6),(46,37,8),(3,47,5)]:
         cx,cy=X(u),Y(v)
@@ -415,7 +431,8 @@ def sections(s,parts):
         if tag=='A':
             dim(s,X(16),X(19),ground-70,'1,20')
             for u in (16,19):s.line(X(u),ground-71,X(u),Z(24)-1,.15,'soft')
-            for u,label in [(14,'Terrasse'),(22.5,'Tisch'),(34,'Zugang')]:
+            s.room(X(14),ground-19,'terrace',3.2,'middle',c='soft')
+            for u,label in [(22.5,'Tisch'),(34,'Zugang')]:
                 s.text(X(u),ground-19,label,3.2,'middle',c='soft')
             s.text(X(27.5),ground-29,'Regal',3.2,'middle',c='soft')
             s.line(X(28.6),ground-29.8,X(29.5),Z(10.5),.2,'soft')
@@ -430,8 +447,8 @@ def sections(s,parts):
                 s.poly([(52,y-2.3),(56,y-2.3),(54,y)],'soft','none')
                 s.text(33,y-1.2,label,3.1,mono=True)
         else:
-            for u,label in [(16,'Bad 1'),(23,'Bad 2')]:
-                s.text(X(u),ground-26,label,3.75,'middle',bold=True)
+            for u,key in [(16,'bath1'),(23,'bath2')]:
+                s.room(X(u),ground-26,key,3.75,'middle',bold=True)
                 s.text(X(u),ground-73,'Oberlicht',3.3,'middle',c='soft')
                 for t in (u-1,u+1):
                     s.line(X(t),ground-61,X(t),ground-31,.15,'dim','1.5 1.3')

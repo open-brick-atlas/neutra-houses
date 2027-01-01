@@ -36,15 +36,6 @@ LABELS = {
     'Grundriss': 'Floor plan',
     'KAMIN   /   A–06': 'HEARTH   /   A–06',
     'REGAL   /   A–05': 'SHELF   /   A–05',
-    'SCHLAFEN': 'BEDROOM',
-    'BAD 1': 'BATH 1',
-    'BAD 2': 'BATH 2',
-    'ATELIER': 'STUDIO',
-    'WOHNEN': 'LIVING',
-    'ESSEN': 'DINING',
-    'KÜCHE': 'KITCHEN',
-    'HWR': 'UTILITY',
-    'TERRASSE': 'TERRACE',
     'EINGANG': 'ENTRY',
     'ZUFAHRT': 'DRIVE',
     'WESTGARTEN': 'WEST GARDEN',
@@ -93,14 +84,11 @@ LABELS = {
     'West und Ost': 'West and east',
     'WESTANSICHT': 'WEST ELEVATION',
     'GARTEN   /   NORDEN LINKS': 'GARDEN   /   NORTH TO THE LEFT',
-    'Küche': 'Kitchen',
     'Balkenköpfe': 'Beam ends',
     'Schornstein': 'Chimney',
     'Badoberlichter': 'Bathroom skylights',
     'OSTANSICHT': 'EAST ELEVATION',
     'EINGANG   /   NORDEN RECHTS': 'ENTRANCE   /   NORTH TO THE RIGHT',
-    'Atelier': 'Studio',
-    'Wohnraum': 'Living room',
     'Eingang': 'Entrance',
     'Küchenoberlicht': 'Kitchen skylight',
     '01    Westansicht': '01    West elevation',
@@ -122,14 +110,11 @@ LABELS = {
     # A–04
     'Schnitte A und B': 'Sections A and B',
     'TERRASSE  /  WOHNRAUM  /  EINGANG': 'TERRACE  /  LIVING ROOM  /  ENTRANCE',
-    'Terrasse': 'Terrace',
     'Tisch': 'Table',
     'Zugang': 'Approach',
     'Regal': 'Shelf',
     'SCHLAFZIMMER  /  BÄDER  /  ATELIER': 'BEDROOM  /  BATHROOMS  /  STUDIO',
-    'Bad 1': 'Bath 1',
     'Oberlicht': 'Skylight',
-    'Bad 2': 'Bath 2',
     'A    Vom Garten zum Eingang': 'A    From the garden to the entrance',
     'Die Schnittlinie verläuft zwischen zwei Trägern.': 'The section runs between two beams. West is to',
     'Westen liegt links. Hinter der hohen Verglasung': 'the left. A table and sofa sit behind the full-height',
@@ -241,7 +226,7 @@ LABELS = {
 }
 
 UNCHANGED = {
-    'CARPORT', 'Sofa', 'N', 'A', 'B', 'C', 'A – A', 'B – B',
+    'Sofa', 'N', 'A', 'B', 'C', 'A – A', 'B – B',
     'CH   /   01', 'LOS ANGELES     /     1961', 'Cytron House', 'Richard J. Neutra',
     '2249 North Benedict Canyon Drive', 'Julius Shulman · Getty, Job 3679, 1964',
 }
@@ -262,11 +247,17 @@ class EnglishSheet(plaene.Sheet):
         super().__init__(source.index, source.scale)
         self.title = translate(source.title)
         self.items = []
-        for tag, p, fill, value, size, style in source.items:
-            if tag == 'text':
+        self.rooms = source.rooms.copy()
+        for i, (tag, p, fill, value, size, style) in enumerate(source.items):
+            if i in self.rooms:
+                key, caps = self.rooms[i]
+                value = plaene.ROOM_LABELS[key]['en']
+                if caps:
+                    value = value.upper()
                 # The kitchen aisle in the plan is only 12 mm wide.
-                if value == 'KÜCHE':
+                if self.index == 1 and key == 'kitchen':
                     size = 2.15
+            elif tag == 'text':
                 value = translate(value)
             self.items.append((tag, p, fill, value, size, style))
         self.links = [(i, x, y, translate(label), url) for i, x, y, label, url in source.links]

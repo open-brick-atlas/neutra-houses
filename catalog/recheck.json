@@ -1,0 +1,29 @@
+{
+  "changed_fields": 167,
+  "changed_rows": 166,
+  "evidence_rows": 217,
+  "external_minifigure_inventories": 17482,
+  "gzip_span_seconds": 24,
+  "gzip_utc": {
+    "colors": "2027-01-01T16:50:14+00:00",
+    "elements": "2027-01-01T16:50:17+00:00",
+    "inventories": "2027-01-01T16:50:18+00:00",
+    "inventory_parts": "2027-01-01T16:50:38+00:00",
+    "parts": "2027-01-01T16:50:15+00:00",
+    "sets": "2027-01-01T16:50:19+00:00"
+  },
+  "historical_bricklink_pairs": 216,
+  "mapped_rows": 216,
+  "missing_previous_examples": [],
+  "positive_set_count": 207,
+  "rows": {
+    "colors": 275,
+    "elements": 116271,
+    "inventories": 48542,
+    "inventory_parts": 1600870,
+    "parts": 66130,
+    "sets": 29034
+  },
+  "set_count_increases": 166,
+  "status_changes": 0
+}

@@ -82,10 +82,9 @@ python3 -m studies.preview /tmp/neutra-preview
 
 Der Viewer exportiert LDraw und CSV immer vollständig. Negative LDraw-Y-Werte bezeichnen Höhen. STEP gruppiert nach Unterkante. Die Browserprüfung liest alle Platzierungen, Drehungen und Mengen wieder ein und vergleicht sie mit dem Python-Export. Die Baufolge ist ungetestet. In der 3D-Ansicht wird Glas zur besseren Lesbarkeit blau getönt. Die Noppenoption setzt WebGL 2 voraus.
 
-Die Farbauswahl ist auf einen [festen Nachweisstand der Cytron-Prüfung](../catalog/evidence.csv) begrenzt. [catalog.csv](catalog.csv) ist ein Auszug der dabei in beiden Katalogen belegten Kombinationen einschließlich Alternativen. Jeder verwendete Eintrag braucht eine positive Rebrickable-Setanzahl, Beispielset, Katalogkennungen und einen positiven BrickLink-Farbnachweis. Diese Auswertung verwendet vorhandene Nachweise. Es gab keine neue Abfrage von Händlerangeboten. Die reale Verfügbarkeit der Mengen, Klemmkraft, Durchbiegung und Montierbarkeit sind offen. Keine Bestellfreigabe.
+Der [vollständige Katalog](../catalog/evidence.csv) enthält 217 Kombinationen. Die [97 Zeilen der beiden Studien](catalog.csv) einschließlich Alternativen haben je eine positive Rebrickable-Setanzahl, ein Beispielset, Katalogkennungen und einen historischen BrickLink-Farbnachweis. Der [Prüfbericht](../catalog/sources.md) beschreibt den Rebrickable-Abzug vom 1. Januar 2027 um 16:50 UTC, die sechs Prüfsummen und den Vergleich zum früheren Stand. Der Offline-Test gleicht alle 97 Zeilen mit dem neuen Nachweis ab.
 
-
-[Herkunft und Prüfsummen](../catalog/sources.md) dokumentieren den übernommenen Katalogstand mit 217 Einträgen und das Manifest für sechs Rebrickable-Tabellen. Der Offline-Test gleicht alle 97 Zeilen des Auszugs mit dem gesicherten Stand ab.
+Die Prüfung trifft keine Aussage über Lagerbestände, Klemmkraft, Durchbiegung oder Montierbarkeit. Keine Bestellfreigabe.
 
 ### Prüfung der Archivlinks
 

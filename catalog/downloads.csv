@@ -1,0 +1,7 @@
+filename,bytes,records,gzip_utc,last_modified_utc,response_utc,url
+colors.csv.gz,4896,275,2027-01-01T16:50:14Z,2027-01-01T16:50:14Z,2027-01-01T22:52:52Z,https://cdn.rebrickable.com/media/downloads/colors.csv.gz?version=2027-01-01T22
+elements.csv.gz,1149937,116271,2027-01-01T16:50:17Z,2027-01-01T16:50:17Z,2027-01-01T22:52:52Z,https://cdn.rebrickable.com/media/downloads/elements.csv.gz?version=2027-01-01T22
+inventories.csv.gz,271291,48542,2027-01-01T16:50:18Z,2027-01-01T16:50:18Z,2027-01-01T22:52:56Z,https://cdn.rebrickable.com/media/downloads/inventories.csv.gz?version=2027-01-01T22
+inventory_parts.csv.gz,14439427,1600870,2027-01-01T16:50:38Z,2027-01-01T16:50:45Z,2027-01-01T22:52:56Z,https://cdn.rebrickable.com/media/downloads/inventory_parts.csv.gz?version=2027-01-01T22
+parts.csv.gz,1071101,66130,2027-01-01T16:50:15Z,2027-01-01T16:50:15Z,2027-01-01T22:52:56Z,https://cdn.rebrickable.com/media/downloads/parts.csv.gz?version=2027-01-01T22
+sets.csv.gz,624560,29034,2027-01-01T16:50:19Z,2027-01-01T16:50:19Z,2027-01-01T22:52:52Z,https://cdn.rebrickable.com/media/downloads/sets.csv.gz?version=2027-01-01T22

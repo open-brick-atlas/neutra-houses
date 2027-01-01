@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neutra · 02 / 03 — Open Brick Atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1360px;padding:2vw 4vw;background:#f8f6ef;color:#223938;font:16px/1.5 system-ui}
+header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #aeb9af;padding-bottom:12px}
+b,small{font:600 12px monospace;letter-spacing:.1em;text-transform:uppercase}small{color:#a24525}h1{font:normal clamp(32px,5vw,68px)/1.08 Georgia;margin:12px 0}
+button,a{color:inherit}button{background:none;border:1px solid #aeb9af;padding:9px 13px;border-radius:4px;cursor:pointer;font:inherit;font-size:14px}
+button:hover,button[aria-pressed=true]{background:#214743;color:white}canvas{width:100%;height:clamp(270px,58vh,640px);display:block;touch-action:none;cursor:grab;background:#e8e9df}
+nav{margin:14px 0}article{display:grid;grid-template-columns:1fr 1fr;gap:4vw;border-top:1px solid #aeb9af;margin-top:18px}p{max-width:65ch}
+footer{padding-bottom:24px}output{margin-left:auto;font:13px monospace}input{accent-color:#a24525;max-width:24vw}
+@media(max-width:650px){canvas{height:clamp(240px,72vw,375px)}article{display:block}button{font-size:13px;padding:9px}output{width:100%}header{padding-top:8px}}
+#plates{margin:18px 0;border-top:1px solid #aeb9af;padding-top:18px}
+#plate{border:1px solid #bdc3b9;background:#f8f6ef;overflow:auto}
+#plate svg{display:block;width:100%;height:auto}
+#plate.big svg{width:180%;min-width:1050px}
+#plate:empty{display:none}
+#plates nav{margin-top:8px}#plans{font-family:Georgia,serif;font-size:26px}
+#hint{margin:.5em 0;max-width:none;color:#46605c;font-size:14px}
+#readout{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:12px}
+#readout output{margin:0}#figures{font-size:14px}#tag{color:#7b4129}
+#about{margin:16px 0;color:#3b5f59}a{text-underline-offset:3px}
+#paper{display:none}
+@page{size:A3 landscape;margin:0}
+@media print{
+ html,body{margin:0;padding:0;max-width:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body>*:not(#paper){display:none}
+ #paper{display:block}
+ #paper svg{display:block;width:420mm;height:296.8mm;break-after:page}
+ #paper svg:last-child{break-after:auto}
+}
+</style>
+<header><b>Open Brick Atlas / Neutra</b><button id="lang">English</button></header>
+<nav><a id="cytron" href="../index.html?lang=de">01 · Cytron House</a><button id="a">02 · Haus Kemper</button><button id="b">03 · Lovell Health House</button></nav>
+<small id="place"></small><h1></h1>
+<div id="readout"><span id="figures"></span><output></output></div>
+<canvas tabindex="0" aria-label="3D"></canvas>
+<nav><button id="reset"></button><button id="plan"></button><button id="roof"></button>
+<button id="minus">−</button><button id="plus">+</button>
+<label><span id="cut"></span> <input type="range" min="1" id="level"></label><button id="stud"></button></nav>
+<nav id="views"></nav><p id="hint"></p>
+<article><p id="desc"></p><p id="note"></p></article>
+<footer><button id="ldr">LDraw ↓</button><button id="csv">CSV ↓</button><a id="source"></a> · <a id="archives" href="https://oac.cdlib.org/findaid/static/ark:/13030/tf7d5nb4js">UCLA · 1179 ↗</a></footer>
+<section id="plates"><div id="plans"></div><nav id="sheets"></nav><div id="plate"></div>
+<nav><button id="expand"></button><button id="svg">SVG ↓</button><button id="print"></button></nav></section>
+<p id="about"></p><small>Open Brick Atlas · 02 + 03 / 2027</small>
+<div id="paper"></div>
+<script>
+const models=/*DATA*/, $=s=>document.querySelector(s)
+let canvas=$('canvas')
+const palette={15:'#fffdf4',28:'#d1bea1',72:'#51585a',70:'#845439',47:'#8eb7be',3:'#319499',378:'#8aab8e',19:'#e6ceaa',0:'#292928'}
+/*RENDERER*/
+let renderer=null
+if(!location.search.includes('canvas')){
+ try{renderer=makeRenderer(canvas)}
+ catch(error){
+  console.warn(error)
+  const replacement=canvas.cloneNode()
+  canvas.replaceWith(replacement)
+  canvas=replacement
+ }
+}
+const ctx=renderer?null:canvas.getContext('2d')
+let showStuds=true,which=0
+function selectedHouse(){
+ const id=location.hash.slice(1)
+ if(id==='kemper'||id==='lovell')return Number(id==='lovell')
+ return Number(new URLSearchParams(location.search).get('house')==='lovell')
+}
+const query=new URLSearchParams(location.search)
+let en=query.has('en')||query.get('lang')==='en'||(!query.has('lang')&&navigator.language.startsWith('en')), n=selectedHouse(), angle, tilt, zoom, hide, drag
+const tr=(de,english)=>en?english:de
+function labels(){
+ document.documentElement.lang=en?'en':'de'
+ const home=location.protocol==='file:'?'https://open-brick-atlas.github.io/neutra-houses/':'../'
+ $('#cytron').href=home+tr('index.html?lang=de','en.html?lang=en')
+ $('#lang').textContent=tr('English','Deutsch')
+ $('#a').setAttribute('aria-pressed',!n);$('#b').setAttribute('aria-pressed',!!n)
+ $('h1').textContent=n?'Lovell Health House':'Haus Kemper'
+ $('#place').textContent=(n?'Los Angeles · 1927–29':'Wuppertal–Ronsdorf · 1961–67')+tr(' / Entwurf 1:50',' / Study 1:50')
+ $('#reset').textContent=tr('Perspektive','Reset view')
+ $('#plan').textContent=tr('Draufsicht','Top view')
+ $('#roof').textContent=tr('Ohne Dach','Roof off')
+ $('#roof').setAttribute('aria-pressed',hide)
+ $('#stud').hidden=!renderer
+ $('#stud').textContent=tr('Noppen','Studs')
+ $('#stud').setAttribute('aria-pressed',showStuds)
+ $('#figures').textContent=(n?'104 × 40':'92 × 64')+tr(' Noppen · Sockel ',' studs · Base ')+(n?'832 × 320':'736 × 512')+' mm'
+ $('#hint').textContent=tr('Ziehen oder Pfeiltasten zum Drehen. Die Höhenwahl blendet vollständige Steine bis zur gewählten Lage ein.','Drag or use the arrow keys to rotate. The height slider shows complete pieces up to the selected level.')
+ $('#cut').textContent=tr('Höhe','Height')
+ canvas.ariaLabel=tr('Ziehen oder Pfeiltasten zum Drehen','Drag or use arrows to rotate')
+ $('#desc').textContent=n?tr('Die Eingangsterrasse führt von Osten direkt ins oberste Geschoss. Hinter der zweigeschossigen Glasfront wechselt die Treppe die Richtung. Der Westflügel kragt über die zurückgesetzte Wohnebene aus.','The eastern terrace leads straight into the upper floor. The stair turns behind a double-height glass wall. The west end projects beyond the recessed living floor.'):tr('Der Hof liegt im Winkel zweier versetzter Obergeschosse. Auf der Hofseite verdeckt Schiefer die Räume über dem Carport. Zum Garten hin öffnet sich die Fassade mit einem langen Fensterband und einer tiefen Loggia.','Two staggered upper wings frame the court. Slate screens the rooms above the carport. Facing the garden, a window ribbon meets a deep covered balcony.')
+ $('#note').textContent=n?tr('HABS CA-1936, Blätter 3–8. Über dem Beckenweg liegen die Böden bei 24 und 44 Platten, die Attika bei 67. Gelände und Stützen sind vereinfacht.','HABS CA-1936, sheets 3–8. Floors at 24 and 44 plates and parapet at 67 above the pool walk. Terrain and supports are simplified.'):tr('Die Proportionen folgen einem Planvergleich der TU Darmstadt und Fotografien. Flügellängen und Höhen bleiben geschätzt. Die westliche Halle zeigt die frühere Nutzung als Schwimmbad.','Proportions follow a TU Darmstadt plan comparison and photographs. Wing dimensions and heights remain estimates. The west hall is shown in its earlier use as a pool.')
+ $('#about').textContent=tr('Die Downloads enthalten auch ausgeblendete Teile. Pro Haus ist ein zusammenhängender Noppenverbund geprüft. Gläser sind zur besseren Lesbarkeit blau getönt. Montagefolge, Belastbarkeit und Lieferbarkeit bleiben offen.','Downloads include hidden pieces. The stud connections form one component per house. Glazing is tinted blue for readability. Assembly sequence, load capacity and availability remain unverified.')
+ $('#source').href=n?'https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca0200/ca0236/data/ca0236data.pdf#page=4':'https://www.ebk.architektur.tu-darmstadt.de/lehre_ebk/auszeichnungen_ebk/stillger_preis_ebk/index.de.jsp'
+ $('#source').textContent=n?'HABS · Library of Congress ↗':'TU Darmstadt · Speicher ↗'
+ const views=n?[[tr('Pool','Pool'),23],[tr('Wohnen','Living'),41],[tr('Eingang','Entrance'),59]]:[[tr('Erdgeschoss','Ground floor'),17],[tr('Obergeschoss','Upper floor'),36]]
+ $('#views').replaceChildren()
+ for(const [text,level] of views){
+   const el=document.createElement('button');el.textContent=text
+   el.onclick=()=>{angle=0;tilt=Math.PI/2;zoom=1;hide=false;$('#roof').setAttribute('aria-pressed',false);$('#level').value=level;draw()}
+   $('#views').append(el)
+ }
+ for(const [text,az] of [[tr('Süd','South'),0],[tr('West','West'),Math.PI/2],[tr('Nord','North'),Math.PI],[tr('Ost','East'),-Math.PI/2]]){
+   const el=document.createElement('button');el.textContent=text
+   el.onclick=()=>{angle=az;tilt=0;zoom=1;draw()}
+   $('#views').append(el)
+ }
+ planLabels()
+}
+function reset(){
+ angle=n?.54:-.53;tilt=.42;zoom=1;hide=false
+ $('#level').max=Math.max(...models[n].map(p=>p[2]+p[5]))
+ $('#level').value=$('#level').max
+ labels();draw()
+}
+function draw(){
+ const ratio=Math.min(2,devicePixelRatio), W=Math.round(canvas.clientWidth*ratio),H=Math.round(canvas.clientHeight*ratio)
+ if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+ if(ctx)ctx.clearRect(0,0,W,H)
+ const c=Math.cos(angle),s=Math.sin(angle),u=Math.sin(tilt),v=Math.cos(tilt)
+ const w=n?104:92,d=n?40:64,h=n?30:16.8
+ const scale=.9*zoom*Math.min(W/(w*Math.abs(c)+d*Math.abs(s)),H/((w*Math.abs(s)+d*Math.abs(c))*u+h*v))
+ function point(x,y,z){
+   x-=w/2;y-=d/2
+   return [W/2+scale*(x*c+y*s),H/2+scale*((y*c-x*s)*u-(z*.4-h/2)*v)]
+ }
+ function face(pts,shade){
+   ctx.beginPath();for(const p of pts)ctx.lineTo(...p);ctx.closePath()
+   ctx.fillStyle=shade;ctx.fill();ctx.strokeStyle='#1b373634';ctx.lineWidth=.55*ratio;ctx.stroke()
+ }
+ const level=+$('#level').value
+ const parts=models[n].filter(p=>p[2]+p[5]<=level&&!(hide&&p[8]))
+ $('output').textContent=level+' / '+$('#level').max+tr(' Platten · ',' plates · ')+parts.length+tr(' Teile',' parts')
+ if(renderer)return renderer(parts,[n,level,hide,showStuds].join(),w,d,h,c,s,u,v,scale,W,H,showStuds)
+ const depth=([x,y,z,a,b])=>(y+b/2)*c-(x+a/2)*s
+ parts.sort((a,b)=>a[2]+a[5]-b[2]-b[5]||depth(a)-depth(b))
+ for(const [x,y,z,a,b,t,color] of parts){
+   const X=x+a,Y=y+b,Z=z+t,i=s>0?x:X,j=c>0?Y:y
+   const base=palette[color],rgb=parseInt(base.slice(1),16)
+   const dim=f=>'rgb('+[16,8,0].map(k=>Math.round(((rgb>>k)&255)*f)).join(',')+')'
+   face([point(i,y,z),point(i,Y,z),point(i,Y,Z),point(i,y,Z)],dim(.69))
+   face([point(x,j,z),point(X,j,z),point(X,j,Z),point(x,j,Z)],dim(.88))
+   face([point(x,y,Z),point(X,y,Z),point(X,Y,Z),point(x,Y,Z)],base)
+ }
+ $('output').textContent=level+' / '+$('#level').max+tr(' Platten · ',' plates · ')+parts.length+tr(' Teile',' parts')
+}
+function download(format){
+ const name=n?'lovell':'kemper', rows=['0 '+name+' - 1:50 study','0 Name: '+name+'.ldr','0 Author: Open Brick Atlas']
+ const counts={}
+ let last=-1
+ for(const [x,y,z,w,d,t,c,id] of [...models[n]].sort((a,b)=>a[2]-b[2])){
+   if(last>=0&&last!==z)rows.push('0 STEP')
+   last=z
+   const rotation=w<d?'0 0 1 0 1 0 -1 0 0':'1 0 0 0 1 0 0 0 1'
+   rows.push([1,c,20*x+10*w,-8*(z+t),20*y+10*d,rotation,id+'.dat'].join(' '))
+   const key=id+','+c;counts[key]=(counts[key]||0)+1
+ }
+ const data=format==='ldr'?rows:['part_ldraw,color_ldraw,quantity',...Object.entries(counts).sort(([a],[b])=>parseInt(a)-parseInt(b)||+a.split(",")[1]-b.split(",")[1]).map(([k,v])=>k+','+v)]
+ const a=document.createElement('a');a.download=name+'.'+format
+ a.href=URL.createObjectURL(new Blob([data.join('\r\n')+'\r\n'],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+$('#stud').onclick=()=>{showStuds=!showStuds;$('#stud').setAttribute('aria-pressed',showStuds);draw()}
+$('#ldr').onclick=()=>download('ldr');$('#csv').onclick=()=>download('csv')
+$('#a').onclick=()=>{if(location.hash==='#kemper')reset();else location.hash='kemper'}
+$('#b').onclick=()=>{if(location.hash==='#lovell')reset();else location.hash='lovell'}
+onhashchange=()=>{
+ n=selectedHouse()
+ const params=new URLSearchParams(location.search)
+ if(location.protocol!=='file:'&&params.has('lang'))en=params.get('lang')==='en'
+ which=0;reset()
+}
+$('#lang').onclick=()=>{
+ en=!en
+ if(location.protocol==='https:'||location.protocol==='http:'){
+   const url=new URL(location.href)
+   url.searchParams.delete('en')
+   url.searchParams.set('lang',en?'en':'de')
+   history.replaceState(null,'',url)
+ }
+ labels();draw()
+}
+$('#plan').onclick=()=>{angle=0;tilt=Math.PI/2;zoom=1;draw()}
+$('#reset').onclick=reset
+$('#roof').onclick=()=>{hide=!hide;labels();draw()}
+$('#level').oninput=draw
+$('#minus').onclick=()=>{zoom=Math.max(.5,zoom/1.2);draw()}
+$('#plus').onclick=()=>{zoom=Math.min(4,zoom*1.2);draw()}
+function rotate(x,y){angle+=x;tilt=Math.max(.05,Math.min(Math.PI/2,tilt+y));draw()}
+canvas.onpointerdown=e=>{drag=e;canvas.setPointerCapture(e.pointerId)}
+canvas.onpointermove=e=>{if(drag){rotate((e.clientX-drag.clientX)/95,(e.clientY-drag.clientY)/95);drag=e}}
+canvas.onlostpointercapture=()=>drag=null
+canvas.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();rotate(({ArrowLeft:-.15,ArrowRight:.15})[e.key]||0,({ArrowUp:.1,ArrowDown:-.1})[e.key]||0)}}
+/*PLANS*/
+onresize=draw;reset()
+</script></html>

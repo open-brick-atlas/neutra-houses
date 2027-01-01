@@ -1,6 +1,10 @@
-# Richard Neutra · Wohnhäuser in Kalifornien
+# Richard Neutra · Wohnhäuser
 
 [English](README.en.md) · [Projektseite](https://open-brick-atlas.github.io/neutra-houses/) · [Planmappe](https://open-brick-atlas.github.io/neutra-houses/#plaene) · [Bücherregal](regal.md) · [Kaminecke](kamin.md) · [Schrankwand](schrank.md) · [3D-Modell](https://open-brick-atlas.github.io/neutra-houses/#modell) · [Maßprotokoll](cytron.md) · [Quellen](https://open-brick-atlas.github.io/neutra-houses/#quellen) · [CI](https://github.com/open-brick-atlas/neutra-houses/actions)
+
+## Studien 02 und 03 · Haus Kemper und Lovell Health House
+
+[Interaktive Entwürfe](studies/index.html) lokal im Browser öffnen. [Maße und Quellen](studies/README.md) · [UCLA-Findstellen](studies/archive.md) · LDraw, CSV und je sechs Planblätter in beiden Sprachen im Viewer.
 
 ## Studie 01 · Cytron House, 1961
 

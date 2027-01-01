@@ -11,7 +11,7 @@ import io
 from collections import Counter
 
 
-def _inventory(csv_text):
+def read_inventory(csv_text):
     if not isinstance(csv_text, str):
         raise ValueError("CSV-Text fehlt")
     rows = csv.reader(io.StringIO(csv_text, newline=""), strict=True)
@@ -55,7 +55,7 @@ def check(parts, csv_text):
                         raise ValueError(f"Kollision {pos}: Teile {cells[pos]} und {i}")
                     cells[pos] = i
 
-    actual = _inventory(csv_text)
+    actual = read_inventory(csv_text)
     if expected != actual:
         raise ValueError(f"Stückliste: fehlt {dict(expected-actual)}, zu viel {dict(actual-expected)}")
 

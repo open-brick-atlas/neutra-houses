@@ -21,6 +21,14 @@ Ein Weg über den Bach führt zur Platane am Eingang. Zwei versetzte Flügel fas
 | Flächenvergleich | Registereintrag „Building 1“ mit 1.480 ft² ≈ 137,50 m². Modell ohne Carport 137,28 m². Der Bauantrag nennt zusätzlich 2.500 ft² mit unklarer Abgrenzung. | [Gebäuderegister](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=79) · [Bauantrag](https://planning.lacity.gov/StaffRpt/CHC/2017/7-20-2017/CytronHouse_2249NorthBenedictCanyonDr_Final.pdf#page=54) · [Auswertung](cytron.md) |
 | Denkmalschutz | Historic-Cultural Monument Nr. 1148 der Stadt Los Angeles seit 4. Oktober 2017 | [Denkmalliste](https://planning.lacity.gov/odocument/24f6fce7-f73d-4bca-87bc-c77ed3fc5d4f/Historical%20Cultural%20Monuments%20List.pdf#page=21) |
 
+## Stückliste und Katalogprüfung
+
+Die [Prüfung aller 212 Kombinationen](catalog/README.md) ergibt zehn Ersatzvorschläge für 31 Teile. Die [separate Bauvariante](catalog/proposal.ldr) umfasst 1.720 Teile in 207 Positionen. Die drei Oberlichter werden dabei eckig. Die Originalliste bleibt unverändert.
+
+[Prüftabelle](catalog/audit.csv) · [BrickLink Wanted List](catalog/bricklink.xml) · [Rebrickable CSV](catalog/rebrickable.csv)
+
+Beide Importdateien enthalten dieselbe vollständige Variante. Nur eine verwenden. Lieferbarkeit und Aufbau am Tisch bleiben offen.
+
 ## Eigene Planmappe
 
 [**Alle sieben Blätter als A3-PDF**](https://open-brick-atlas.github.io/neutra-houses/Cytron-House-Plaene-A3.pdf) · [PDF im Repository](Cytron-House-Plaene-A3.pdf) · [Interaktive Lupe](https://open-brick-atlas.github.io/neutra-houses/#plaene)

@@ -1,13 +1,20 @@
 # Richard Neutra · Haus Kemper und Lovell Health House
 
-[Viewer und Planmappe](index.html) herunterladen und als lokale HTML-Datei im Browser öffnen. Die Datei enthält beide Modelle und je sechs Zeichnungen in Deutsch und Englisch. Die Pläne lassen sich einzeln als SVG sichern oder pro Haus als A3-Satz drucken. Der Modellmaßstab beträgt nominell 1:50. Die Druckgröße der Ansichten variiert. Maßgeblich ist jeweils der grafische Maßstab.
+[Haus Kemper](https://open-brick-atlas.github.io/neutra-houses/kemper/?lang=de) · [Lovell Health House](https://open-brick-atlas.github.io/neutra-houses/lovell/?lang=de)
+
+Die zweisprachigen Projektseiten zeigen je eine als KI-Illustration gekennzeichnete Gartenansicht, sechs Architekturzeichnungen und drei Detailblätter. Die Einbauten lassen sich schrittweise aufbauen und im Haus lokalisieren. Die einzelnen LDraw-Modelle und Stücklisten sind Teilmengen des jeweiligen Hauses. Die MPD trennt Baukörper, Dach und Einbauten. Alle Teilmodelle verwenden denselben Ursprung.
+
+- Kemper hat eine Küche, eine Sitzecke und eine Schrankwand mit zusammen 87 Teilen in 21 Bauschritten. Für die Möblierung dienen Fotos nach der Restaurierung als Anhaltspunkte, insbesondere [Schüco Profile 26, S. 28](https://www.schueco.com/resource/blob/2506468/5a1770aefc833c8b3b505d4455877471/Profile_26.pdf?domain=il#page=28). Die Schwimmhalle zeigt dagegen den älteren Zustand.
+- Lovell enthält Kamin, Einbausofa und Bibliothek mit zusammen 86 Teilen in 25 Bauschritten. Grundlage ist die [Bauaufnahme HABS CA-1936, S. 7](https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca0200/ca0236/data/ca0236data.pdf#page=8). Abmessungen, Bücher und Polster sind Annäherungen im Noppenraster.
+
+[Vergleichsviewer](index.html) herunterladen und als lokale HTML-Datei im Browser öffnen. Die Datei enthält beide Modelle und je sechs Zeichnungen in Deutsch und Englisch. Die Pläne lassen sich einzeln als SVG sichern oder pro Haus als A3-Satz drucken. Der Modellmaßstab beträgt nominell 1:50. Die Druckgröße der Ansichten variiert. Maßgeblich ist jeweils der grafische Maßstab.
 
 [UCLA-Findstellen](archive.md) · [Koordinaten der Vergleichsstrecken](targets.csv) · [Teile- und Farbnachweise](catalog.csv)
 
 | Modell | Teile mit Sockel | Teil/Farbe | Sockel | Noppenverbund vorher → jetzt |
 |---|---:|---:|---|---:|
-| Haus Kemper | 2.569 | 62 | 92 × 64 Noppen, 736 × 512 mm | 35 → 1 |
-| Lovell Health House | 4.324 | 63 | 104 × 40 Noppen, 832 × 320 mm | 38 → 1 |
+| Haus Kemper | 2.632 | 71 | 92 × 64 Noppen, 736 × 512 mm | 35 → 1 |
+| Lovell Health House | 4.393 | 71 | 104 × 40 Noppen, 832 × 320 mm | 38 → 1 |
 
 „Vorher“ bezieht sich auf [b585a7a](https://github.com/open-brick-atlas/neutra-houses/commit/b585a7af28eec23eab2109ce2f4ebe2897e093e1). Ein Verbund umfasst alle Teile, die direkt oder indirekt durch vertikal übereinanderliegende Noppen verbunden sind. Beide Häuser bleiben auch nach dem digitalen Ausblenden der Dachteile zusammenhängend. Die Dachfunktion ist eine Sichtbarkeitswahl. Die Platten können im realen Modell über viele Noppen fest mit den Wänden verbunden sein.
 
@@ -45,10 +52,12 @@ Die in [targets.csv](targets.csv) erfassten Pixelstrecken beziehen sich auf die 
 ```sh
 python3 studies/build.py
 python3 -m studies.measure
-python3 -m unittest -v test_studies test_study_validation test_study_sheets
+python3 -m studies.print_folio
+python3 -m studies.projects
+python3 -m unittest -v test_studies test_study_validation test_study_sheets test_projects test_study_exports test_detail_sheet test_kemper_interior test_lovell_interior test_house_viewer
 ```
 
-Der Generator und die Tests benötigen nur Python 3 mit Standardbibliothek. Die optionale Browserprüfung setzt Playwright und Chromium mit WebGL 2 voraus. Bei Bedarf verweist `CHROME_HEADLESS_SHELL` auf die lokale Browserdatei.
+Die Modellgeneratoren und die Prüfung der gespeicherten Dateien verwenden die Standardbibliothek von Python 3. Für neue PDFs benötigt studies.print_folio zusätzlich pypdf, Playwright und Chromium. Die PDF-Quelldaten sind über einen Fingerabdruck prüfbar. Nach Änderungen an den PDFs, an den Modellen oder am Viewer die Projektseiten mit studies.projects neu erzeugen. Der Browsertest der Einzelprojekte läuft in Chrome oder Chromium mit WebGL 2 und prüft auch den Canvas-Modus. Die optionale Prüfung des Vergleichsviewers benötigt Playwright und Chromium. Bei Bedarf verweist `CHROME_HEADLESS_SHELL` auf die lokale Browserdatei.
 
 ```sh
 python3 -m studies.preview /tmp/neutra-preview

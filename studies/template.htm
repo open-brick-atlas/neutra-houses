@@ -33,6 +33,7 @@ footer{padding-bottom:24px}output{margin-left:auto;font:13px monospace}input{acc
 <header><b>Open Brick Atlas / Neutra</b><button id="lang">English</button></header>
 <nav><a id="cytron" href="../index.html?lang=de">01 · Cytron House</a><button id="a">02 · Haus Kemper</button><button id="b">03 · Lovell Health House</button></nav>
 <small id="place"></small><h1></h1>
+<a id="project"></a>
 <div id="readout"><span id="figures"></span><output></output></div>
 <canvas tabindex="0" aria-label="3D"></canvas>
 <nav><button id="reset"></button><button id="plan"></button><button id="roof"></button>
@@ -74,6 +75,8 @@ function labels(){
  document.documentElement.lang=en?'en':'de'
  const home=location.protocol==='file:'?'https://open-brick-atlas.github.io/neutra-houses/':'../'
  $('#cytron').href=home+tr('index.html?lang=de','en.html?lang=en')
+ $('#project').href=home+(n?'lovell/':'kemper/')+tr('index.html?lang=de','en.html?lang=en')
+ $('#project').textContent=tr('Projektseite mit Gartenansicht und Einbauten ↗','Project page with garden view and built-ins ↗')
  $('#lang').textContent=tr('English','Deutsch')
  $('#a').setAttribute('aria-pressed',!n);$('#b').setAttribute('aria-pressed',!!n)
  $('h1').textContent=n?'Lovell Health House':'Haus Kemper'

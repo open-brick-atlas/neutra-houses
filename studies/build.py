@@ -106,8 +106,11 @@ class House:
         self.slab(mask,0,SLATE)
         for x in range(-4,w,8):
             for y in range(-4,d,8):
+                # Only perimeter plates expose the sand-green stripe. Preserve
+                # the offset grid and use dark grey for enclosed 8 × 8 fields.
+                edge = x<=0 or y<=0 or x+8>=w or y+8>=d
                 self.box(max(0,x),max(0,y),1,min(x+8,w)-max(x,0),
-                         min(y+8,d)-max(y,0),1,GREEN)
+                         min(y+8,d)-max(y,0),1,GREEN if edge else SLATE)
         self.slab(mask,2,STONE)
 
     def window(self,x,y,z,length,h,vertical=False,sill=0,frame=SLATE,pitch=4):

@@ -145,6 +145,9 @@ def edition(name,parts,details,files,en,terrain):
     entry=t('index.html?lang=de','en.html?lang=en')
     w,depth,height=(max(p[k]+p[k+3] for p in parts) for k in range(3))
     total=num(len(parts))
+    cores=sum(p[2]==1 and p[6]==build.SLATE for p in parts)
+    base_note=t(f'In der mittleren Sockellage bilden sandgrüne Platten die sichtbare Außenkante. Die {cores} verdeckten 8 × 8-Platten sind dunkelgrau.',
+                f'Sand green plates form the visible rim of the middle base layer. Its {cores} concealed 8 × 8 plates are dark bluish gray.')
     pairs=len({(p[6],p[7]) for p in parts})
     steps=sum(len(det['steps']) for det in details)
     fittings=sum(len(s) for det in details for s in det['steps'])
@@ -392,6 +395,7 @@ def edition(name,parts,details,files,en,terrain):
  <p>{t('Die nummerierten Schritte gelten für die einzelnen Einbauten. Beim Gesamtmodell gruppiert LDraw nach Unterkante. Die Tragfähigkeit der Auskragungen und die Montagefolge des Hauses sind offen.','The numbered steps apply to individual fittings. LDraw groups the complete house by base height. The strength of cantilevers and assembly order of the house remain unverified.')}</p></article>
  <article><h2>{t('Dateien zum Modell','Model files')}</h2>
  <p>{t('LDraw enthält alle Teile in ihrer Position. Die MPD-Datei gliedert Haus, Dach, Gelände und Einbauten. Die Stückliste zählt jedes Teil einmal.','LDraw contains every piece in its position. The MPD separates the house, roof, terrain and fittings. The inventory counts each piece once.')}</p>
+ <p>{base_note} <a href="{GIT}/blob/main/studies/plinth.md">{t('Teilewahl und Verbund','Parts and connections (German)')} ↗</a></p>
  <div class="links">{download(name+'.ldr','LDraw')}{download(name+'.mpd','MPD')}{download(name+'.csv',t('Stückliste','Inventory'))}{download('model.json','JSON')}</div></article></div></section>
  <section class="section" id="quellen"><div class="label">04 &nbsp; / &nbsp; {t('Nachweise','References')}</div>
  <h2>{t('Quellen und Bildnachweis','Sources and credits')}</h2><div class="pair"><ol class="sources">{examples}
